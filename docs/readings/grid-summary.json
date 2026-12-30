@@ -1,0 +1,184 @@
+{
+ "explanation": "Four delivery rules, same eight episodes. Actions matched the pads77 reference under both payloads. Payload is the uncompressed sensor array only.",
+ "stock_tasks": 130,
+ "stock_zero_state_error": 130,
+ "delivery": {
+  "A": {
+   "map": {
+    "n": 8,
+    "passed": 8,
+    "mean_calls": 33,
+    "mean_bytes": 41241024,
+    "mean_touch_packets": 33,
+    "mean_steps": 522
+   },
+   "summary": {
+    "n": 8,
+    "passed": 8,
+    "mean_calls": 33,
+    "mean_bytes": 41039856,
+    "mean_touch_packets": 33,
+    "mean_steps": 522
+   }
+  },
+  "B": {
+   "map": {
+    "n": 8,
+    "passed": 8,
+    "mean_calls": 34,
+    "mean_bytes": 12044736,
+    "mean_touch_packets": 33,
+    "mean_steps": 522
+   },
+   "summary": {
+    "n": 8,
+    "passed": 8,
+    "mean_calls": 34,
+    "mean_bytes": 11843568,
+    "mean_touch_packets": 33,
+    "mean_steps": 522
+   }
+  },
+  "C": {
+   "map": {
+    "n": 8,
+    "passed": 8,
+    "mean_calls": 51.5,
+    "mean_bytes": 1374912,
+    "mean_touch_packets": 3,
+    "mean_steps": 522
+   },
+   "summary": {
+    "n": 8,
+    "passed": 8,
+    "mean_calls": 51.5,
+    "mean_bytes": 1356624,
+    "mean_touch_packets": 3,
+    "mean_steps": 522
+   }
+  },
+  "E": {
+   "map": {
+    "n": 8,
+    "passed": 8,
+    "mean_calls": 35,
+    "mean_bytes": 1374912,
+    "mean_touch_packets": 3,
+    "mean_steps": 522
+   },
+   "summary": {
+    "n": 8,
+    "passed": 8,
+    "mean_calls": 35,
+    "mean_bytes": 1356624,
+    "mean_touch_packets": 3,
+    "mean_steps": 522
+   }
+  }
+ },
+ "delivery_pairs": 8,
+ "matched_repeats": 64,
+ "field_audit": {
+  "samples": 2571,
+  "nonzero_frames": 1843,
+  "contacts": 12669,
+  "in_fov": 12307,
+  "flipped_components": 6652,
+  "both_pads_contact_frames": 1342,
+  "external_pad_frames": 501,
+  "native_different_frames": 1843,
+  "max_plugin_to_independent_N": 1.7763568394002505e-15,
+  "max_original_to_reconstructed_N": 1.7763568394002505e-15,
+  "max_plugin_to_direct_N": 3.198342177768154e-07,
+  "max_original_to_direct_N": 23.336465531825425,
+  "median_bins_per_active_pad": 4.0,
+  "max_bins_per_pad": 4,
+  "max_rebin_N": 4.4511502750310683e-07,
+  "max_summary_round_N": 4.4511502750310683e-07
+ },
+ "m3l_native": [
+  {
+   "seed": 20100,
+   "steps": 107,
+   "terminal": 0,
+   "time_s": 2.354000000000786,
+   "site": [
+    "touch_left",
+    "touch_right"
+   ],
+   "native_error": 1.7763568394002505e-15,
+   "forces_primitive": 25798,
+   "inside_field": 25798,
+   "reversed_contacts": 0,
+   "different_frames": 0,
+   "max_total_difference": 2.842170943040401e-14,
+   "normal_range": [
+    104.948299608767,
+    105.68208655826437
+   ],
+   "native_normal": [
+    104.94829960876699,
+    105.68208655826437
+   ],
+   "max_block_error": 1.636600558185819e-06
+  },
+  {
+   "seed": 20101,
+   "steps": 83,
+   "terminal": 1,
+   "time_s": 1.8260000000006098,
+   "site": [
+    "touch_left",
+    "touch_right"
+   ],
+   "native_error": 3.552713678800501e-15,
+   "forces_primitive": 21441,
+   "inside_field": 21441,
+   "reversed_contacts": 0,
+   "different_frames": 0,
+   "max_total_difference": 5.684341886080802e-14,
+   "normal_range": [
+    186.34196711188807,
+    186.55333738042367
+   ],
+   "native_normal": [
+    186.34196711188807,
+    186.55333738042367
+   ],
+   "max_block_error": 4.1188862667240755e-06
+  },
+  {
+   "seed": 20102,
+   "steps": 107,
+   "terminal": 0,
+   "time_s": 2.354000000000786,
+   "site": [
+    "touch_left",
+    "touch_right"
+   ],
+   "native_error": 1.7763568394002505e-15,
+   "forces_primitive": 25055,
+   "inside_field": 25055,
+   "reversed_contacts": 0,
+   "different_frames": 0,
+   "max_total_difference": 4.263256414560601e-14,
+   "normal_range": [
+    104.20062312226544,
+    105.43668272891026
+   ],
+   "native_normal": [
+    104.20062312226543,
+    105.43668272891026
+   ],
+   "max_block_error": 1.9609798300734838e-06
+  }
+ ],
+ "m3l_native_frames": 300,
+ "bridge": {
+  "cases": 10,
+  "checks": 768,
+  "history": 20,
+  "m3l_rgb_map": 34,
+  "m3l_format": 33
+ }
+}

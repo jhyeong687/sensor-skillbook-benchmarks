@@ -1,0 +1,483 @@
+{
+ "heldout": {
+  "prevalence": {
+   "n": 540,
+   "positives": 386,
+   "correct": 386,
+   "accuracy": 0.7148148148148148,
+   "balanced_accuracy": 0.5,
+   "brier": 0.18326584362139917,
+   "true_positive": 386,
+   "true_negative": 0
+  },
+  "proprio": {
+   "n": 540,
+   "positives": 386,
+   "correct": 475,
+   "accuracy": 0.8796296296296297,
+   "balanced_accuracy": 0.8279893681448085,
+   "brier": 0.09005455857573427,
+   "true_positive": 366,
+   "true_negative": 109
+  },
+  "rgb": {
+   "n": 540,
+   "positives": 386,
+   "correct": 491,
+   "accuracy": 0.9092592592592592,
+   "balanced_accuracy": 0.8565204225825988,
+   "brier": 0.07567461647055168,
+   "true_positive": 378,
+   "true_negative": 113
+  },
+  "moments": {
+   "n": 540,
+   "positives": 386,
+   "correct": 475,
+   "accuracy": 0.8796296296296297,
+   "balanced_accuracy": 0.833843617522374,
+   "brier": 0.09883143471856236,
+   "true_positive": 363,
+   "true_negative": 112
+  },
+  "uniform": {
+   "n": 540,
+   "positives": 386,
+   "correct": 477,
+   "accuracy": 0.8833333333333333,
+   "balanced_accuracy": 0.830580041719938,
+   "brier": 0.09563885395158059,
+   "true_positive": 368,
+   "true_negative": 109
+  },
+  "end": {
+   "n": 540,
+   "positives": 386,
+   "correct": 474,
+   "accuracy": 0.8777777777777778,
+   "balanced_accuracy": 0.8169369490613014,
+   "brier": 0.10334904744631847,
+   "true_positive": 370,
+   "true_negative": 104
+  },
+  "event": {
+   "n": 540,
+   "positives": 386,
+   "correct": 471,
+   "accuracy": 0.8722222222222222,
+   "balanced_accuracy": 0.8247594374537379,
+   "brier": 0.09865893432596534,
+   "true_positive": 361,
+   "true_negative": 110
+  },
+  "event_time": {
+   "n": 540,
+   "positives": 386,
+   "correct": 469,
+   "accuracy": 0.8685185185185185,
+   "balanced_accuracy": 0.8221687638786084,
+   "brier": 0.09776860546731742,
+   "true_positive": 359,
+   "true_negative": 110
+  },
+  "peak": {
+   "n": 540,
+   "positives": 386,
+   "correct": 477,
+   "accuracy": 0.8833333333333333,
+   "balanced_accuracy": 0.8442399569342575,
+   "brier": 0.09924150732667272,
+   "true_positive": 361,
+   "true_negative": 116
+  }
+ },
+ "by_task": {
+  "front": {
+   "train_positive": 126,
+   "test": {
+    "prevalence": {
+     "n": 180,
+     "positives": 91,
+     "correct": 91,
+     "accuracy": 0.5055555555555555,
+     "balanced_accuracy": 0.5,
+     "brier": 0.25293333333333334,
+     "true_positive": 91,
+     "true_negative": 0
+    },
+    "proprio": {
+     "n": 180,
+     "positives": 91,
+     "correct": 140,
+     "accuracy": 0.7777777777777778,
+     "balanced_accuracy": 0.7772564514137548,
+     "brier": 0.14455211599873163,
+     "true_positive": 75,
+     "true_negative": 65
+    },
+    "rgb": {
+     "n": 180,
+     "positives": 91,
+     "correct": 151,
+     "accuracy": 0.8388888888888889,
+     "balanced_accuracy": 0.8379429559204841,
+     "brier": 0.12940589616678527,
+     "true_positive": 84,
+     "true_negative": 67
+    },
+    "moments": {
+     "n": 180,
+     "positives": 91,
+     "correct": 143,
+     "accuracy": 0.7944444444444444,
+     "balanced_accuracy": 0.79398691196444,
+     "brier": 0.15430799184373178,
+     "true_positive": 76,
+     "true_negative": 67
+    },
+    "uniform": {
+     "n": 180,
+     "positives": 91,
+     "correct": 142,
+     "accuracy": 0.7888888888888889,
+     "balanced_accuracy": 0.7882454624027657,
+     "brier": 0.15850702028586278,
+     "true_positive": 77,
+     "true_negative": 65
+    },
+    "end": {
+     "n": 180,
+     "positives": 91,
+     "correct": 141,
+     "accuracy": 0.7833333333333333,
+     "balanced_accuracy": 0.7825040128410914,
+     "brier": 0.17360965070890122,
+     "true_positive": 78,
+     "true_negative": 63
+    },
+    "event": {
+     "n": 180,
+     "positives": 91,
+     "correct": 142,
+     "accuracy": 0.7888888888888889,
+     "balanced_accuracy": 0.7886158785035189,
+     "brier": 0.15570363486811994,
+     "true_positive": 74,
+     "true_negative": 68
+    },
+    "event_time": {
+     "n": 180,
+     "positives": 91,
+     "correct": 133,
+     "accuracy": 0.7388888888888889,
+     "balanced_accuracy": 0.7385479688850476,
+     "brier": 0.15661245484499337,
+     "true_positive": 70,
+     "true_negative": 63
+    },
+    "peak": {
+     "n": 180,
+     "positives": 91,
+     "correct": 144,
+     "accuracy": 0.8,
+     "balanced_accuracy": 0.7998518335596987,
+     "brier": 0.15353201984274056,
+     "true_positive": 74,
+     "true_negative": 70
+    }
+   },
+   "unperturbed_terminal": 16,
+   "unperturbed_ever": 18,
+   "max_sensor_sum_N": 51.82897186279297
+  },
+  "drawer": {
+   "train_positive": 166,
+   "test": {
+    "prevalence": {
+     "n": 180,
+     "positives": 142,
+     "correct": 142,
+     "accuracy": 0.7888888888888889,
+     "balanced_accuracy": 0.5,
+     "brier": 0.16915555555555553,
+     "true_positive": 142,
+     "true_negative": 0
+    },
+    "proprio": {
+     "n": 180,
+     "positives": 142,
+     "correct": 169,
+     "accuracy": 0.9388888888888889,
+     "balanced_accuracy": 0.8648999258710155,
+     "brier": 0.06351731791077996,
+     "true_positive": 141,
+     "true_negative": 28
+    },
+    "rgb": {
+     "n": 180,
+     "positives": 142,
+     "correct": 170,
+     "accuracy": 0.9444444444444444,
+     "balanced_accuracy": 0.868421052631579,
+     "brier": 0.04886936994122653,
+     "true_positive": 142,
+     "true_negative": 28
+    },
+    "moments": {
+     "n": 180,
+     "positives": 142,
+     "correct": 169,
+     "accuracy": 0.9388888888888889,
+     "balanced_accuracy": 0.8648999258710155,
+     "brier": 0.06362509782268236,
+     "true_positive": 141,
+     "true_negative": 28
+    },
+    "uniform": {
+     "n": 180,
+     "positives": 142,
+     "correct": 169,
+     "accuracy": 0.9388888888888889,
+     "balanced_accuracy": 0.8648999258710155,
+     "brier": 0.06482114045503588,
+     "true_positive": 141,
+     "true_negative": 28
+    },
+    "end": {
+     "n": 180,
+     "positives": 142,
+     "correct": 166,
+     "accuracy": 0.9222222222222223,
+     "balanced_accuracy": 0.8254262416604893,
+     "brier": 0.06779117268431914,
+     "true_positive": 141,
+     "true_negative": 25
+    },
+    "event": {
+     "n": 180,
+     "positives": 142,
+     "correct": 166,
+     "accuracy": 0.9222222222222223,
+     "balanced_accuracy": 0.8254262416604893,
+     "brier": 0.06779117268431914,
+     "true_positive": 141,
+     "true_negative": 25
+    },
+    "event_time": {
+     "n": 180,
+     "positives": 142,
+     "correct": 169,
+     "accuracy": 0.9388888888888889,
+     "balanced_accuracy": 0.8648999258710155,
+     "brier": 0.0652807171314017,
+     "true_positive": 141,
+     "true_negative": 28
+    },
+    "peak": {
+     "n": 180,
+     "positives": 142,
+     "correct": 169,
+     "accuracy": 0.9388888888888889,
+     "balanced_accuracy": 0.8648999258710155,
+     "brier": 0.06694474384798263,
+     "true_positive": 141,
+     "true_negative": 28
+    }
+   },
+   "unperturbed_terminal": 18,
+   "unperturbed_ever": 18,
+   "max_sensor_sum_N": 315.52398681640625
+  },
+  "stove": {
+   "train_positive": 188,
+   "test": {
+    "prevalence": {
+     "n": 180,
+     "positives": 153,
+     "correct": 153,
+     "accuracy": 0.85,
+     "balanced_accuracy": 0.5,
+     "brier": 0.12770864197530862,
+     "true_positive": 153,
+     "true_negative": 0
+    },
+    "proprio": {
+     "n": 180,
+     "positives": 153,
+     "correct": 166,
+     "accuracy": 0.9222222222222223,
+     "balanced_accuracy": 0.7864923747276689,
+     "brier": 0.062094241817691256,
+     "true_positive": 150,
+     "true_negative": 16
+    },
+    "rgb": {
+     "n": 180,
+     "positives": 153,
+     "correct": 170,
+     "accuracy": 0.9444444444444444,
+     "balanced_accuracy": 0.8300653594771241,
+     "brier": 0.048748583303643254,
+     "true_positive": 152,
+     "true_negative": 18
+    },
+    "moments": {
+     "n": 180,
+     "positives": 153,
+     "correct": 163,
+     "accuracy": 0.9055555555555556,
+     "balanced_accuracy": 0.7919389978213508,
+     "brier": 0.07856121448927293,
+     "true_positive": 146,
+     "true_negative": 17
+    },
+    "uniform": {
+     "n": 180,
+     "positives": 153,
+     "correct": 166,
+     "accuracy": 0.9222222222222223,
+     "balanced_accuracy": 0.7864923747276689,
+     "brier": 0.0635884011138431,
+     "true_positive": 150,
+     "true_negative": 16
+    },
+    "end": {
+     "n": 180,
+     "positives": 153,
+     "correct": 167,
+     "accuracy": 0.9277777777777778,
+     "balanced_accuracy": 0.789760348583878,
+     "brier": 0.06864631894573506,
+     "true_positive": 151,
+     "true_negative": 16
+    },
+    "event": {
+     "n": 180,
+     "positives": 153,
+     "correct": 163,
+     "accuracy": 0.9055555555555556,
+     "balanced_accuracy": 0.7919389978213508,
+     "brier": 0.07248199542545698,
+     "true_positive": 146,
+     "true_negative": 17
+    },
+    "event_time": {
+     "n": 180,
+     "positives": 153,
+     "correct": 167,
+     "accuracy": 0.9277777777777778,
+     "balanced_accuracy": 0.8355119825708062,
+     "brier": 0.07141264442555717,
+     "true_positive": 148,
+     "true_negative": 19
+    },
+    "peak": {
+     "n": 180,
+     "positives": 153,
+     "correct": 164,
+     "accuracy": 0.9111111111111111,
+     "balanced_accuracy": 0.8104575163398693,
+     "brier": 0.077247758289295,
+     "true_positive": 146,
+     "true_negative": 18
+    }
+   },
+   "unperturbed_terminal": 20,
+   "unperturbed_ever": 20,
+   "max_sensor_sum_N": 1020.8239135742188
+  }
+ },
+ "paired": {
+  "event_vs_uniform": {
+   "gain": -0.0030200803743847676,
+   "per_task": {
+    "front": 0.0028033854177428154,
+    "drawer": -0.002970032229283247,
+    "stove": -0.008893594311613873
+   },
+   "ci95": [
+    -0.01374927630725806,
+    0.00820041971311604
+   ]
+  },
+  "peak_vs_uniform": {
+   "gain": -0.003602653375092143,
+   "per_task": {
+    "front": 0.004975000443122223,
+    "drawer": -0.0021236033929467385,
+    "stove": -0.01365935717545191
+   },
+   "ci95": [
+    -0.01619131166559572,
+    0.007194858262384522
+   ]
+  },
+  "event_vs_proprio": {
+   "gain": -0.00860437575023107,
+   "per_task": {
+    "front": -0.011151518869388321,
+    "drawer": -0.004273854773539179,
+    "stove": -0.010387753607765709
+   },
+   "ci95": [
+    -0.015563183661250483,
+    -0.0017117431601352815
+   ]
+  },
+  "moments_vs_uniform": {
+   "gain": -0.0031925807669817828,
+   "per_task": {
+    "front": 0.004199028442130949,
+    "drawer": 0.0011960426323535359,
+    "stove": -0.014972813375429824
+   },
+   "ci95": [
+    -0.013369184935689995,
+    0.00823668019890411
+   ]
+  },
+  "event_vs_event_time": {
+   "gain": -0.0008903288586479387,
+   "per_task": {
+    "front": 0.0009088199768734326,
+    "drawer": -0.002510455552917442,
+    "stove": -0.0010693509998998053
+   },
+   "ci95": [
+    -0.008530301964324187,
+    0.00717625934619794
+   ]
+  },
+  "rgb_vs_proprio": {
+   "gain": 0.014379942105182595,
+   "per_task": {
+    "front": 0.015146219831946342,
+    "drawer": 0.014647947969553436,
+    "stove": 0.013345658514048012
+   },
+   "ci95": [
+    0.001681462946560618,
+    0.027125998852822807
+   ]
+  }
+ },
+ "payload_extra_B": {
+  "uniform": 5556,
+  "end": 5556,
+  "event": 5556,
+  "peak": 5556,
+  "proprio": 0,
+  "event_time": 12,
+  "rgb": 98304,
+  "moments": 216
+ },
+ "test_events_used": [
+  281,
+  6,
+  48,
+  205
+ ],
+ "hidden_repeats": 135,
+ "n_steps": 149292,
+ "tactile_hz": 100
+}

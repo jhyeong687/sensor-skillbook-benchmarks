@@ -1,0 +1,13 @@
+{
+ "episodes": 265,
+ "n": 414120,
+ "grid_difference": 5898,
+ "pad_clipped": 171,
+ "housing_added": 5727,
+ "both": 0,
+ "other": 0,
+ "peak_unexplained_N": 0.0,
+ "direct_max_err": 2.5579538487363607e-12,
+ "grid_max_err": 1.1368683772161603e-13,
+ "link_vs_wrench_f32_max_err": 2.9477646421582904e-05
+}

@@ -1,0 +1,412 @@
+{
+ "seed": 321,
+ "target": 0,
+ "endpoint": 4,
+ "mode": "E",
+ "short": 0,
+ "lag": 0,
+ "touch": "map",
+ "actual_doses": 5,
+ "invalid_presses": 0,
+ "first_ready_s": 11.22,
+ "plunger_mm": 10.978,
+ "peak_N": 7.447,
+ "peak_200ms_N": 5.826,
+ "sustained_ok": 1,
+ "docked": 1,
+ "locked": 1,
+ "lost": 0,
+ "exact": 1,
+ "endpoint_ok": 1,
+ "success": 1,
+ "choice": 0,
+ "estimate": 4,
+ "temps": [
+  21.87169939428276,
+  23.57503686089921,
+  25.15815050657676,
+  26.496593393473127,
+  27.43511395741095,
+  26.97159021222024
+ ],
+ "raw_temps": [
+  21.87169939428276,
+  23.57503686089921,
+  25.15815050657676,
+  26.496593393473127,
+  27.43511395741095,
+  26.97159021222024
+ ],
+ "clicks": [
+  0.509,
+  0.5194,
+  0.5144,
+  0.5173,
+  0.5327
+ ],
+ "loads": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   5.298,
+   5.356
+  ]
+ ],
+ "gap_mm": [
+  52.273,
+  50.653
+ ],
+ "keys": [],
+ "ir_candidates": [
+  22.248,
+  33.326
+ ],
+ "depth_mm": 208.0,
+ "centre": 191.123,
+ "side_pixels": 205,
+ "failure": "",
+ "strokes": 5,
+ "action_sha": "8c7354cbf6def1b856779c541d31259f2a60a23d7e3af751604ed9366f237e6e",
+ "end_sha": "d098d44dbd8719223e18ddc9b7b0bc063bf3a4cfb81108894f475cec362c35a2",
+ "state_sha": "8629fb1c3a016bf41326d0656e5dc942540cbf6f35bcf44aadddc81ee2087346",
+ "rgb_sha": "a4b2e7f0e28d21c6c20afe0f60f65f2753121d4b0656ec52df81f05d1fb5a814",
+ "steps": 514,
+ "calls": 33,
+ "bytes": 1370304,
+ "log": [
+  {
+   "command": "look_left",
+   "phase": "start",
+   "t": 0.0,
+   "channels": [
+    "look_left"
+   ],
+   "payload": 331776,
+   "age": {
+    "look_left": 0.0
+   }
+  },
+  {
+   "command": "sense_heat",
+   "phase": "start",
+   "t": 0.0,
+   "channels": [
+    "sense_heat"
+   ],
+   "payload": 3072,
+   "age": {
+    "sense_heat": 0.0
+   }
+  },
+  {
+   "command": "move",
+   "phase": "above",
+   "t": 1.75,
+   "channels": [
+    "look_wrist",
+    "measure_depth"
+   ],
+   "payload": 552960,
+   "age": {
+    "look_wrist": 0.0,
+    "measure_depth": 0.0
+   }
+  },
+  {
+   "command": "move",
+   "phase": "near",
+   "t": 2.6,
+   "channels": [],
+   "payload": 0,
+   "age": {}
+  },
+  {
+   "command": "move",
+   "phase": "descend",
+   "t": 3.4,
+   "channels": [],
+   "payload": 0,
+   "age": {}
+  },
+  {
+   "command": "move",
+   "phase": "pinch",
+   "t": 3.55,
+   "channels": [],
+   "payload": 0,
+   "age": {}
+  },
+  {
+   "command": "move",
+   "phase": "check_grip",
+   "t": 3.9,
+   "channels": [
+    "feel_contact"
+   ],
+   "payload": 6144,
+   "age": {
+    "feel_contact": 0.0
+   }
+  },
+  {
+   "command": "move",
+   "phase": "pinch",
+   "t": 3.95,
+   "channels": [],
+   "payload": 0,
+   "age": {}
+  },
+  {
+   "command": "move",
+   "phase": "check_grip",
+   "t": 4.3,
+   "channels": [
+    "feel_contact"
+   ],
+   "payload": 6144,
+   "age": {
+    "feel_contact": 0.0
+   }
+  },
+  {
+   "command": "move",
+   "phase": "lift",
+   "t": 5.5,
+   "channels": [],
+   "payload": 0,
+   "age": {}
+  },
+  {
+   "command": "move",
+   "phase": "carry",
+   "t": 7.1,
+   "channels": [],
+   "payload": 0,
+   "age": {}
+  },
+  {
+   "command": "move",
+   "phase": "lower",
+   "t": 8.05,
+   "channels": [],
+   "payload": 0,
+   "age": {}
+  },
+  {
+   "command": "move",
+   "phase": "seat",
+   "t": 8.85,
+   "channels": [],
+   "payload": 0,
+   "age": {}
+  },
+  {
+   "command": "move",
+   "phase": "release",
+   "t": 9.6,
+   "channels": [],
+   "payload": 0,
+   "age": {}
+  },
+  {
+   "command": "move",
+   "phase": "withdraw",
+   "t": 10.6,
+   "channels": [],
+   "payload": 0,
+   "age": {}
+  },
+  {
+   "command": "move",
+   "phase": "ready",
+   "t": 11.95,
+   "channels": [],
+   "payload": 0,
+   "age": {}
+  },
+  {
+   "command": "move",
+   "phase": "wait",
+   "t": 13.2,
+   "channels": [
+    "look_right",
+    "sense_heat"
+   ],
+   "payload": 334848,
+   "age": {
+    "look_right": 0.0,
+    "sense_heat": 0.2
+   }
+  },
+  {
+   "command": "move",
+   "phase": "aim",
+   "t": 14.0,
+   "channels": [],
+   "payload": 0,
+   "age": {}
+  },
+  {
+   "command": "move",
+   "phase": "press",
+   "t": 14.4,
+   "channels": [
+    "listen"
+   ],
+   "payload": 24000,
+   "age": {
+    "listen": 0.0
+   }
+  },
+  {
+   "command": "move",
+   "phase": "lift_button",
+   "t": 15.7,
+   "channels": [
+    "sense_heat"
+   ],
+   "payload": 3072,
+   "age": {
+    "sense_heat": 0.2
+   }
+  },
+  {
+   "command": "move",
+   "phase": "aim",
+   "t": 16.5,
+   "channels": [],
+   "payload": 0,
+   "age": {}
+  },
+  {
+   "command": "move",
+   "phase": "press",
+   "t": 16.9,
+   "channels": [
+    "listen"
+   ],
+   "payload": 24000,
+   "age": {
+    "listen": 0.0
+   }
+  },
+  {
+   "command": "move",
+   "phase": "lift_button",
+   "t": 18.2,
+   "channels": [
+    "sense_heat"
+   ],
+   "payload": 3072,
+   "age": {
+    "sense_heat": 0.2
+   }
+  },
+  {
+   "command": "move",
+   "phase": "aim",
+   "t": 19.0,
+   "channels": [],
+   "payload": 0,
+   "age": {}
+  },
+  {
+   "command": "move",
+   "phase": "press",
+   "t": 19.4,
+   "channels": [
+    "listen"
+   ],
+   "payload": 24000,
+   "age": {
+    "listen": 0.0
+   }
+  },
+  {
+   "command": "move",
+   "phase": "lift_button",
+   "t": 20.7,
+   "channels": [
+    "sense_heat"
+   ],
+   "payload": 3072,
+   "age": {
+    "sense_heat": 0.2
+   }
+  },
+  {
+   "command": "move",
+   "phase": "aim",
+   "t": 21.5,
+   "channels": [],
+   "payload": 0,
+   "age": {}
+  },
+  {
+   "command": "move",
+   "phase": "press",
+   "t": 21.9,
+   "channels": [
+    "listen"
+   ],
+   "payload": 24000,
+   "age": {
+    "listen": 0.0
+   }
+  },
+  {
+   "command": "move",
+   "phase": "lift_button",
+   "t": 23.2,
+   "channels": [
+    "sense_heat"
+   ],
+   "payload": 3072,
+   "age": {
+    "sense_heat": 0.2
+   }
+  },
+  {
+   "command": "move",
+   "phase": "aim",
+   "t": 24.0,
+   "channels": [],
+   "payload": 0,
+   "age": {}
+  },
+  {
+   "command": "move",
+   "phase": "press",
+   "t": 24.4,
+   "channels": [
+    "listen"
+   ],
+   "payload": 24000,
+   "age": {
+    "listen": 0.0
+   }
+  },
+  {
+   "command": "move",
+   "phase": "lift_button",
+   "t": 25.7,
+   "channels": [
+    "sense_heat"
+   ],
+   "payload": 3072,
+   "age": {
+    "sense_heat": 0.2
+   }
+  },
+  {
+   "command": "finish",
+   "phase": "end",
+   "t": 25.7,
+   "channels": [],
+   "payload": 0,
+   "age": {}
+  }
+ ]
+}

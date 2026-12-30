@@ -1,0 +1,215 @@
+{
+ "conditions": 997,
+ "reference": "Analytic cylinder SDF, 256 x 256 midpoint samples, same 16 mm pad and pose. Correlated samples from one motion.",
+ "resolution": {
+  "8": {
+   "reference_median_mm2": 91.2421875,
+   "median_mm2": 96.0,
+   "bias_mm2": 4.869267960130391,
+   "mae_mm2": 4.92379873996991,
+   "p95_abs_mm2": 9.0515625,
+   "max_abs_mm2": 16.0,
+   "centroid_p95_abs_mm": 0.05696100802046508,
+   "missed": 0,
+   "mean_peak_abs_um": 0.9618491195972921
+  },
+  "16": {
+   "reference_median_mm2": 91.2421875,
+   "median_mm2": 96.0,
+   "bias_mm2": 2.572377288114343,
+   "mae_mm2": 3.450934835757272,
+   "p95_abs_mm2": 7.0,
+   "max_abs_mm2": 10.8984375,
+   "centroid_p95_abs_mm": 0.05231770376641831,
+   "missed": 0,
+   "mean_peak_abs_um": 0.9925592644420212
+  },
+  "32": {
+   "reference_median_mm2": 91.2421875,
+   "median_mm2": 91.25,
+   "bias_mm2": 0.37603827106318954,
+   "mae_mm2": 1.2556223357572718,
+   "p95_abs_mm2": 2.510156249999999,
+   "max_abs_mm2": 6.0,
+   "centroid_p95_abs_mm": 0.007865635766049041,
+   "missed": 0,
+   "mean_peak_abs_um": 0.16233842855247527
+  },
+  "64": {
+   "reference_median_mm2": 91.2421875,
+   "median_mm2": 91.8125,
+   "bias_mm2": 0.19336525200601806,
+   "mae_mm2": 0.39359092903711135,
+   "p95_abs_mm2": 1.13671875,
+   "max_abs_mm2": 2.0,
+   "centroid_p95_abs_mm": 0.002069925813563418,
+   "missed": 0,
+   "mean_peak_abs_um": 0.03862158885091975
+  },
+  "128": {
+   "reference_median_mm2": 91.2421875,
+   "median_mm2": 91.296875,
+   "bias_mm2": -0.02703030967903711,
+   "mae_mm2": 0.10922219784353059,
+   "p95_abs_mm2": 0.8070312499999992,
+   "max_abs_mm2": 2.0,
+   "centroid_p95_abs_mm": 0.00040869799404469727,
+   "missed": 0,
+   "mean_peak_abs_um": 0.011432618999536927
+  }
+ },
+ "examples": [
+  {
+   "step": 430,
+   "side": 0,
+   "n": 8,
+   "area_mm2": 96.0,
+   "reference_256_mm2": 88.0,
+   "peak_um": 168.86787634136715
+  },
+  {
+   "step": 430,
+   "side": 0,
+   "n": 16,
+   "area_mm2": 96.0,
+   "reference_256_mm2": 88.0,
+   "peak_um": 172.16652142952248
+  },
+  {
+   "step": 430,
+   "side": 0,
+   "n": 32,
+   "area_mm2": 88.0,
+   "reference_256_mm2": 88.0,
+   "peak_um": 171.78044165751248
+  },
+  {
+   "step": 430,
+   "side": 0,
+   "n": 64,
+   "area_mm2": 88.0,
+   "reference_256_mm2": 88.0,
+   "peak_um": 172.29058660789622
+  },
+  {
+   "step": 430,
+   "side": 0,
+   "n": 128,
+   "area_mm2": 88.0,
+   "reference_256_mm2": 88.0,
+   "peak_um": 172.30967451990765
+  },
+  {
+   "step": 430,
+   "side": 1,
+   "n": 8,
+   "area_mm2": 96.0,
+   "reference_256_mm2": 89.0,
+   "peak_um": 171.59254115940715
+  },
+  {
+   "step": 430,
+   "side": 1,
+   "n": 16,
+   "area_mm2": 96.0,
+   "reference_256_mm2": 89.0,
+   "peak_um": 174.88262674750231
+  },
+  {
+   "step": 430,
+   "side": 1,
+   "n": 32,
+   "area_mm2": 88.0,
+   "reference_256_mm2": 89.0,
+   "peak_um": 174.50132786658855
+  },
+  {
+   "step": 430,
+   "side": 1,
+   "n": 64,
+   "area_mm2": 88.0,
+   "reference_256_mm2": 89.0,
+   "peak_um": 175.0091016404845
+  },
+  {
+   "step": 430,
+   "side": 1,
+   "n": 128,
+   "area_mm2": 88.0,
+   "reference_256_mm2": 89.0,
+   "peak_um": 175.02694860286118
+  }
+ ],
+ "threshold": [
+  {
+   "threshold_um": 0.0,
+   "external_detected": 997,
+   "self_detected": 2684,
+   "median_external_mm2": 91.25,
+   "median_self_mm2": 256.0
+  },
+  {
+   "threshold_um": 0.1,
+   "external_detected": 997,
+   "self_detected": 2684,
+   "median_external_mm2": 91.25,
+   "median_self_mm2": 256.0
+  },
+  {
+   "threshold_um": 0.5,
+   "external_detected": 997,
+   "self_detected": 6,
+   "median_external_mm2": 91.25,
+   "median_self_mm2": 0.0
+  },
+  {
+   "threshold_um": 1.0,
+   "external_detected": 997,
+   "self_detected": 4,
+   "median_external_mm2": 91.0,
+   "median_self_mm2": 0.0
+  },
+  {
+   "threshold_um": 5.0,
+   "external_detected": 997,
+   "self_detected": 0,
+   "median_external_mm2": 90.0,
+   "median_self_mm2": 0.0
+  },
+  {
+   "threshold_um": 10.0,
+   "external_detected": 997,
+   "self_detected": 0,
+   "median_external_mm2": 88.5,
+   "median_self_mm2": 0.0
+  },
+  {
+   "threshold_um": 25.0,
+   "external_detected": 995,
+   "self_detected": 0,
+   "median_external_mm2": 86.5,
+   "median_self_mm2": 0.0
+  },
+  {
+   "threshold_um": 50.0,
+   "external_detected": 994,
+   "self_detected": 0,
+   "median_external_mm2": 80.0,
+   "median_self_mm2": 0.0
+  },
+  {
+   "threshold_um": 100.0,
+   "external_detected": 988,
+   "self_detected": 0,
+   "median_external_mm2": 63.0,
+   "median_self_mm2": 0.0
+  }
+ ],
+ "original_moment_distance_mm": [
+  2.167300036982018,
+  2.3145057458943783,
+  7.996693242886986,
+  8.042186317716753
+ ],
+ "note": "Moment distance is between the original positive-load center from contact points and the continuous proxy centroid. Point contact locations are not measured ground-truth pressure centroids."
+}

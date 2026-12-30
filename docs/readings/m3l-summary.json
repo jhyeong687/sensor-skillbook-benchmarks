@@ -1,0 +1,265 @@
+{
+ "id": {
+  "quality": {
+   "gate_queries": 36,
+   "n": 96,
+   "localization_MAE_mm": [
+    4.28332,
+    0.35583
+   ],
+   "distinct_resets": 96,
+   "exact_repeats": 4,
+   "max_rebinning_error": 5.684341886080802e-14
+  },
+  "outcomes": {
+   "one_view": {
+    "rate": 0.489583,
+    "total": 47.0,
+    "steps": 96.6771,
+    "sim_seconds": 2.1269,
+    "rgb": 1.0,
+    "touch": 0.0,
+    "mean_bytes": 12288.0
+   },
+   "fresh_always": {
+    "rate": 0.9375,
+    "total": 90.0,
+    "steps": 117.4792,
+    "sim_seconds": 2.5845,
+    "rgb": 2.0,
+    "touch": 0.0,
+    "mean_bytes": 24576.0
+   },
+   "move_no_refresh": {
+    "rate": 0.46875,
+    "total": 45.0,
+    "steps": 127.1146,
+    "sim_seconds": 2.7965,
+    "rgb": 1.0,
+    "touch": 0.0,
+    "mean_bytes": 12288.0
+   },
+   "adaptive": {
+    "rate": 0.822917,
+    "total": 79.0,
+    "steps": 100.9375,
+    "sim_seconds": 2.2206,
+    "rgb": 1.375,
+    "touch": 0.0,
+    "mean_bytes": 16896.0
+   },
+   "tactile_retry": {
+    "rate": 0.958333,
+    "total": 92.0,
+    "steps": 169.75,
+    "sim_seconds": 3.7345,
+    "rgb": 1.5625,
+    "touch": 2.0,
+    "mean_bytes": 22896.0
+   },
+   "encoder_retry": {
+    "rate": 0.958333,
+    "total": 92.0,
+    "steps": 177.7188,
+    "sim_seconds": 3.9098,
+    "rgb": 1.6146,
+    "touch": 0.0,
+    "mean_bytes": 19840.0
+   },
+   "timeout_retry": {
+    "rate": 0.947917,
+    "total": 91.0,
+    "steps": 175.6146,
+    "sim_seconds": 3.8635,
+    "rgb": 1.5104,
+    "touch": 0.0,
+    "mean_bytes": 18560.0
+   },
+   "same_count_uniform_expectation": {
+    "rate": 0.657552,
+    "total": 63.125,
+    "steps": 104.4779,
+    "sim_seconds": 2.2985,
+    "rgb": 1.375,
+    "touch": 0.0,
+    "mean_bytes": 16896.0
+   }
+  },
+  "adaptive_vs_same_count": {
+   "delta": 0.165365,
+   "ci95": [
+    0.12381,
+    0.19922
+   ],
+   "expected_successes": 63.125,
+   "p_one_sided": 0.0001
+  },
+  "adaptive_vs_always": {
+   "delta": -0.114583,
+   "win": 0,
+   "loss": 11,
+   "ci95": [
+    -0.1875,
+    -0.05208
+   ]
+  },
+  "adaptive_vs_first": {
+   "delta": 0.333333,
+   "win": 32,
+   "loss": 0,
+   "ci95": [
+    0.23958,
+    0.42708
+   ]
+  },
+  "tactile_vs_encoder": {
+   "delta": 0.0,
+   "win": 0,
+   "loss": 0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "tactile_vs_timeout": {
+   "delta": 0.010417,
+   "win": 1,
+   "loss": 0,
+   "ci95": [
+    0.0,
+    0.03125
+   ]
+  }
+ },
+ "unseen": {
+  "quality": {
+   "gate_queries": 60,
+   "n": 96,
+   "localization_MAE_mm": [
+    11.07761,
+    10.2302
+   ],
+   "distinct_resets": 96,
+   "exact_repeats": 4,
+   "max_rebinning_error": 5.684341886080802e-14
+  },
+  "outcomes": {
+   "one_view": {
+    "rate": 0.15625,
+    "total": 15.0,
+    "steps": 103.8958,
+    "sim_seconds": 2.2857,
+    "rgb": 1.0,
+    "touch": 0.0,
+    "mean_bytes": 12288.0
+   },
+   "fresh_always": {
+    "rate": 0.208333,
+    "total": 20.0,
+    "steps": 133.1042,
+    "sim_seconds": 2.9283,
+    "rgb": 2.0,
+    "touch": 0.0,
+    "mean_bytes": 24576.0
+   },
+   "move_no_refresh": {
+    "rate": 0.15625,
+    "total": 15.0,
+    "steps": 133.875,
+    "sim_seconds": 2.9452,
+    "rgb": 1.0,
+    "touch": 0.0,
+    "mean_bytes": 12288.0
+   },
+   "adaptive": {
+    "rate": 0.177083,
+    "total": 17.0,
+    "steps": 122.2188,
+    "sim_seconds": 2.6888,
+    "rgb": 1.625,
+    "touch": 0.0,
+    "mean_bytes": 19968.0
+   },
+   "tactile_retry": {
+    "rate": 0.25,
+    "total": 24.0,
+    "steps": 224.5417,
+    "sim_seconds": 4.9399,
+    "rgb": 1.8333,
+    "touch": 2.0,
+    "mean_bytes": 26224.0
+   },
+   "encoder_retry": {
+    "rate": 0.21875,
+    "total": 21.0,
+    "steps": 235.875,
+    "sim_seconds": 5.1892,
+    "rgb": 1.9062,
+    "touch": 0.0,
+    "mean_bytes": 23424.0
+   },
+   "timeout_retry": {
+    "rate": 0.260417,
+    "total": 25.0,
+    "steps": 247.8229,
+    "sim_seconds": 5.4521,
+    "rgb": 1.8438,
+    "touch": 0.0,
+    "mean_bytes": 22656.0
+   },
+   "same_count_uniform_expectation": {
+    "rate": 0.188802,
+    "total": 18.125,
+    "steps": 122.151,
+    "sim_seconds": 2.6873,
+    "rgb": 1.625,
+    "touch": 0.0,
+    "mean_bytes": 19968.0
+   }
+  },
+  "adaptive_vs_same_count": {
+   "delta": -0.011719,
+   "ci95": [
+    -0.06207,
+    0.03819
+   ],
+   "expected_successes": 18.125
+  },
+  "adaptive_vs_always": {
+   "delta": -0.03125,
+   "win": 6,
+   "loss": 9,
+   "ci95": [
+    -0.11458,
+    0.04167
+   ]
+  },
+  "adaptive_vs_first": {
+   "delta": 0.020833,
+   "win": 3,
+   "loss": 1,
+   "ci95": [
+    -0.02083,
+    0.0625
+   ]
+  },
+  "tactile_vs_encoder": {
+   "delta": 0.03125,
+   "win": 3,
+   "loss": 0,
+   "ci95": [
+    0.0,
+    0.07292
+   ]
+  },
+  "tactile_vs_timeout": {
+   "delta": -0.010417,
+   "win": 1,
+   "loss": 2,
+   "ci95": [
+    -0.04167,
+    0.02083
+   ]
+  }
+ }
+}

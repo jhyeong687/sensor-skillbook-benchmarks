@@ -1,0 +1,35 @@
+{
+ "case": "seed 951, target 1, descent, 4.000 s, right pad",
+ "direct_N": [
+  0.14622516047372447,
+  0.8278908058114991,
+  4.473086349401434
+ ],
+ "native": {
+  "32": {
+   "positive": 0,
+   "area_mm2": 0.0,
+   "max_um": 0.0
+  },
+  "64": {
+   "positive": 3,
+   "area_mm2": 0.1875,
+   "max_um": 0.8436626510698042
+  },
+  "128": {
+   "positive": 10,
+   "area_mm2": 0.15625,
+   "max_um": 1.0752520449193448
+  },
+  "256": {
+   "positive": 38,
+   "area_mm2": 0.1484375,
+   "max_um": 1.153406985681532
+  }
+ },
+ "quadrature_width": 128,
+ "max_analytic_error_m": 8.31135477281919e-11,
+ "load_sum_error_N": 7.715264871421823e-09,
+ "reported_to_controller": false,
+ "source": "Lab diagnostic. Surface grid center did not cover a grazing contact. The refinement samples the same pose using a finer grid."
+}

@@ -1,0 +1,18 @@
+{
+ "samples": 2571,
+ "nonzero_frames": 1843,
+ "contacts": 12669,
+ "in_fov": 12307,
+ "flipped_components": 6652,
+ "both_pads_contact_frames": 1342,
+ "external_pad_frames": 501,
+ "native_different_frames": 1843,
+ "max_plugin_to_independent_N": 1.7763568394002505e-15,
+ "max_original_to_reconstructed_N": 1.7763568394002505e-15,
+ "max_plugin_to_direct_N": 3.198342177768154e-07,
+ "max_original_to_direct_N": 23.336465531825425,
+ "median_bins_per_active_pad": 4.0,
+ "max_bins_per_pad": 4,
+ "max_rebin_N": 4.4511502750310683e-07,
+ "max_summary_round_N": 4.4511502750310683e-07
+}

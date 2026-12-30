@@ -1,0 +1,57 @@
+{
+ "episodes": 150,
+ "ticks": 116435,
+ "methods": [
+  {
+   "code": "all",
+   "threshold": 0.2,
+   "method": "angular",
+   "tp": 37180,
+   "fp": 273,
+   "tn": 62773,
+   "fn": 16209,
+   "precision": 0.992710864283235,
+   "recall": 0.6963981344471708,
+   "f1": 0.8185641003060259
+  },
+  {
+   "code": "all",
+   "threshold": 0.2,
+   "method": "pad_force",
+   "tp": 37133,
+   "fp": 273,
+   "tn": 62773,
+   "fn": 16256,
+   "precision": 0.9927017056087258,
+   "recall": 0.6955178032928131,
+   "f1": 0.8179525304256843
+  },
+  {
+   "code": "all",
+   "threshold": 0.2,
+   "method": "bilateral",
+   "tp": 28602,
+   "fp": 152,
+   "tn": 62894,
+   "fn": 24787,
+   "precision": 0.9947137789524936,
+   "recall": 0.5357283335518552,
+   "f1": 0.6963953106168511
+  },
+  {
+   "code": "all",
+   "threshold": 0.2,
+   "method": "wrench",
+   "tp": 53380,
+   "fp": 2122,
+   "tn": 60924,
+   "fn": 9,
+   "precision": 0.9617671435263594,
+   "recall": 0.9998314259491655,
+   "f1": 0.9804299712556593
+  }
+ ],
+ "depth_contact_events": 150,
+ "target_depth195": 9,
+ "target_depth70": 149
+}

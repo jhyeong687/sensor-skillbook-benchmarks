@@ -1,0 +1,277 @@
+{
+ "n": 9,
+ "same_actions": 9,
+ "same_end": 9,
+ "same_initial": 9,
+ "success": 9,
+ "tactile_frames": 23459,
+ "unsupported_steps": 1,
+ "cases": [
+  {
+   "seed": 321,
+   "target": 0,
+   "endpoint": 4,
+   "mode": "E",
+   "initial_same": true,
+   "control_same": true,
+   "end_same": true,
+   "success": 1,
+   "packets": 2,
+   "bytes": 1407168,
+   "loads": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     5.298,
+     5.356
+    ]
+   ],
+   "steps": 514,
+   "unsupported_steps": 0,
+   "tactile_frames": 2571,
+   "failure": ""
+  },
+  {
+   "seed": 950,
+   "target": 0,
+   "endpoint": 2,
+   "mode": "E",
+   "initial_same": true,
+   "control_same": true,
+   "end_same": true,
+   "success": 1,
+   "packets": 4,
+   "bytes": 1402176,
+   "loads": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.931
+    ],
+    [
+     5.049,
+     5.602
+    ]
+   ],
+   "steps": 430,
+   "unsupported_steps": 0,
+   "tactile_frames": 2151,
+   "failure": ""
+  },
+  {
+   "seed": 951,
+   "target": 0,
+   "endpoint": 3,
+   "mode": "E",
+   "initial_same": true,
+   "control_same": true,
+   "end_same": true,
+   "success": 1,
+   "packets": 2,
+   "bytes": 1404096,
+   "loads": [
+    [
+     0.0,
+     1.363
+    ],
+    [
+     4.525,
+     6.129
+    ]
+   ],
+   "steps": 514,
+   "unsupported_steps": 0,
+   "tactile_frames": 2571,
+   "failure": ""
+  },
+  {
+   "seed": 952,
+   "target": 0,
+   "endpoint": 4,
+   "mode": "E",
+   "initial_same": true,
+   "control_same": true,
+   "end_same": true,
+   "success": 1,
+   "packets": 3,
+   "bytes": 1431744,
+   "loads": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.535
+    ],
+    [
+     4.423,
+     6.235
+    ]
+   ],
+   "steps": 522,
+   "unsupported_steps": 0,
+   "tactile_frames": 2611,
+   "failure": ""
+  },
+  {
+   "seed": 953,
+   "target": 0,
+   "endpoint": 5,
+   "mode": "E",
+   "initial_same": true,
+   "control_same": true,
+   "end_same": true,
+   "success": 1,
+   "packets": 4,
+   "bytes": 1507392,
+   "loads": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.216
+    ],
+    [
+     5.163,
+     5.491
+    ]
+   ],
+   "steps": 630,
+   "unsupported_steps": 0,
+   "tactile_frames": 3151,
+   "failure": ""
+  },
+  {
+   "seed": 950,
+   "target": 1,
+   "endpoint": 2,
+   "mode": "E",
+   "initial_same": true,
+   "control_same": true,
+   "end_same": true,
+   "success": 1,
+   "packets": 2,
+   "bytes": 1377024,
+   "loads": [
+    [
+     0.0,
+     1.491
+    ],
+    [
+     4.586,
+     6.066
+    ]
+   ],
+   "steps": 464,
+   "unsupported_steps": 0,
+   "tactile_frames": 2321,
+   "failure": ""
+  },
+  {
+   "seed": 951,
+   "target": 1,
+   "endpoint": 3,
+   "mode": "E",
+   "initial_same": true,
+   "control_same": true,
+   "end_same": true,
+   "success": 1,
+   "packets": 3,
+   "bytes": 1404672,
+   "loads": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     2.25
+    ],
+    [
+     3.92,
+     6.731
+    ]
+   ],
+   "steps": 472,
+   "unsupported_steps": 1,
+   "tactile_frames": 2361,
+   "failure": ""
+  },
+  {
+   "seed": 952,
+   "target": 1,
+   "endpoint": 4,
+   "mode": "E",
+   "initial_same": true,
+   "control_same": true,
+   "end_same": true,
+   "success": 1,
+   "packets": 4,
+   "bytes": 1480320,
+   "loads": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.145
+    ],
+    [
+     4.861,
+     5.796
+    ]
+   ],
+   "steps": 580,
+   "unsupported_steps": 0,
+   "tactile_frames": 2901,
+   "failure": ""
+  },
+  {
+   "seed": 953,
+   "target": 1,
+   "endpoint": 5,
+   "mode": "E",
+   "initial_same": true,
+   "control_same": true,
+   "end_same": true,
+   "success": 1,
+   "packets": 2,
+   "bytes": 1434240,
+   "loads": [
+    [
+     0.0,
+     1.473
+    ],
+    [
+     4.611,
+     6.034
+    ]
+   ],
+   "steps": 564,
+   "unsupported_steps": 0,
+   "tactile_frames": 2821,
+   "failure": ""
+  }
+ ]
+}

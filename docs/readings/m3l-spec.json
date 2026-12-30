@@ -1,0 +1,18 @@
+{
+ "study": "Sensor Skillbook. Simulation diagnostics on the native tactile_envs/Insertion-v0 task.",
+ "status": "Internal test specification written before evaluating either test set. No external preregistration. The other LIBERO pilots, installation checks and smoke tests are exploratory.",
+ "sim_src": "https://github.com/carlosferrazza/tactile_envs/tree/f131d499c34b782b3f5d3a9c5a293d53402733b9",
+ "agent_access": ["64x64 RGB camera 0 at reset", "optional camera 0 after the lateral motion", "only for reactive comparators, touch or robot proprioception at descent indices 70 and 80"],
+ "simulator": {"state_type":"touch", "rgb":"native env.render() on request, rounded to uint8", "symlog_tactile":false,"no_rotation":true, "no_gripping":true,"action":"default normalized xyz","termination":"native is_success, 4 mm 3D threshold","time_limit":300},
+ "training": {"seeds":[10100,10419],"n":320,"classes":["square","vertical","horizontal","trapezoidal"], "learned":"four aligned visual templates and a logistic gate on out-of-fold first-view residuals (5 folds)", "labels":"simulator socket x,y at training only", "gate_target":"first localization error > 3 mm and strictly smaller after the clearing move"},
+ "calibration":{"seeds":[10420,10483],"n":64,"rule":"ask if score strictly above calibration sample 75th percentile, no test feedback"},
+ "test":{"id":{"seeds":[20100,20195],"n":96,"classes":["square","vertical","horizontal","trapezoidal"]},"unseen":{"seeds":[30100,30195],"n":96,"classes":["triangle","rhombus"]}},
+ "primary":"ID success difference, learned query selection vs the exact expectation of a uniform random subset of the same size, at fixed trained policy and realized test demand. Evaluate the direct and fresh branch once for each shared reset.",
+ "comparison":["one_view","fresh_always","move_no_refresh","adaptive","same_count_uniform_expectation","tactile_retry","encoder_retry","timeout_retry"],
+ "secondary":"unseen shapes, adaptive minus always fresh, time and byte trade-offs, delayed contact recovery, paired motion-only control. No non-inferiority claim based on equal sample proportions.",
+ "counterfactuals":"The query decision occurs before the clearing move. Reuse a fully executed simulator outcome only for methods whose complete commands and observation path are identical. The late contact comparators branch from the same direct trajectory only at their decision time. Do not count reused branches as independent episodes.",
+ "recovery":"At descent index 80, retract for 36 steps then clear for 30 and re-query if delta in mean pad Y load exceeds 0.5 or the absolute change of encoder tracking error exceeds 1 mm (separate comparators). The timeout comparator retries at step 107 if not yet terminated. Each method uses at most one retry.",
+ "metrics":"Unconditional native success, RGB queries, absolute steps to termination or stop including failures, simulator time, raw sensor bytes excluding common proprioception. Report each split separately. A turn count is not a token or dollar cost.",
+ "uncertainty":{"bootstrap_unit":"whole reset ID. Resample all paired potential outcomes together.","draws":10000,"seed":710241,"level":0.95,"permutation":"10000 random subsets conditioned on realized request count, one-sided diagnostic p-value for ID only","limitations":"One deterministic fit. Intervals are conditional on training data and this simulator, with no training-run variance or real-robot guarantee."},
+ "exclusions":"Installation seed 42, pilot 15010-15013, train and calibration cases never enter the test report. Report every test seed. Do not change a poor algorithm or omit a hard shape after inspecting these test results."
+}

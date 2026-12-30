@@ -1,0 +1,212 @@
+{
+ "S1": [
+  [
+   "탁자 중앙에서 집는 동작을 기준으로 삼았다. S2도 같은 검은 그릇을 같은 접시에 놓는다.",
+   "A central pick gives a reference for S2 with the same bowl type and destination."
+  ],
+  [
+   "같은 동작 예산에서 외부 A만 썼을 때와 손목 RGB를 추가했을 때 첫 집기 성공률을 비교한다.",
+   "Compare first-grasp success with external A alone and A plus wrist RGB under equal action budgets."
+  ],
+  [
+   "손목 영상을 빼도 성능이 유지되면 이 장면에서는 손목 요청을 줄일 수 있다.",
+   "If removing the wrist view preserves performance, querying it less often is justified here."
+  ]
+ ],
+ "S2": [
+  [
+   "서랍 가장자리가 그릇을 가릴 수 있다. S1과 함께 접근 경로에 따라 시점 선택이 달라지는지 본다.",
+   "The drawer rim can block the approach. S1 and S2 test whether the approach changes which view to request."
+  ],
+  [
+   "A·B·손목에서 집기 전 보이는 그릇의 픽셀 수와 유효 깊이를 잰다. 다음 단계는 시점별 제거 실험이다.",
+   "Count visible bowl pixels and valid depth before the grasp. Then ablate each view."
+  ],
+  [
+   "해당 시점이 보완하는 구간이 없거나 제거해도 집기 성능이 같으면 필요성을 주장하지 않는다. 두 장면은 배치도 다르다.",
+   "No complementary visibility or no loss under ablation weakens the case for that view. Layout also changes."
+  ]
+ ],
+ "O1": [
+  [
+   "둥근 수프 캔을 바구니로 옮긴다. O2와 목적지를 맞춰 지속 파지에서 양쪽 접촉이 얼마나 유지되는지 본다.",
+   "Move a round soup can to the same type of basket as O2. This tests sustained bilateral contact."
+  ],
+  [
+   "운반 중 양쪽 패드가 함께 닿은 시간과 놓침을 기록한다. 같은 초기 상태에서 합력 요약과 공간 지도를 비교한다.",
+   "Measure bilateral contact time and drops in transport. Compare summed force and spatial maps on identical starts."
+  ],
+  [
+   "요약만으로 놓침을 똑같이 예측하면 고해상도 요청의 근거가 약하다. 캔의 충돌 형상은 작은 상자들의 조합이다.",
+   "Equal drop prediction from the summary weakens the case for a dense map. The can uses multiple collision boxes."
+  ]
+ ],
+ "O2": [
+  [
+   "각진 상자는 넓은 면과 모서리가 번갈아 닿을 수 있다. O1과 달리 얇은 상자를 잡는 조건을 포함한다.",
+   "Flat sides and corners can contact differently. This adds a thin box to O1’s can grasp."
+  ],
+  [
+   "패드 하중이 비슷한 구간에서 접촉 면적과 유지 시간을 비교하고, 물체를 바꿔도 예측이 유지되는지 본다.",
+   "Compare area and dwell time at matched pad loads. Test whether predictions transfer across objects."
+  ],
+  [
+   "형상·질량·마찰·배치가 동시에 달라진다. 물체를 바꾸면 사라지는 차이를 곡률 효과로 해석하지 않는다.",
+   "Geometry, mass, friction and layout vary together. A difference that vanishes across objects cannot establish a curvature effect."
+  ]
+ ],
+ "G1": [
+  [
+   "가운데 서랍을 당기는 동안 손가락 몸체로 손잡이를 걸 수 있다. 안쪽 패드만 보았을 때의 사각지대를 찾는다.",
+   "A finger housing can hook the drawer handle. This tests where a pad alone is blind."
+  ],
+  [
+   "중앙 서랍에 힘이 걸린 구간과 패드·손가락 합력의 검출 구간을 나란히 비교한다. K1은 회전문 대조군이다.",
+   "Match drawer contact intervals to pad and link readings. K1 provides a hinged-door counterpart."
+  ],
+  [
+   "팔이나 손목 영상만으로 당김 중 이탈을 똑같이 검출하면 추가 합력의 이득은 미확인이다. 빈 패드는 미끄러짐의 증거가 아니다.",
+   "If vision alone detects disengagement just as well, extra force data have no demonstrated benefit. An empty pad does not establish slip."
+  ]
+ ],
+ "G2": [
+  [
+   "접시 밀기는 잡지 않아도 성공할 수 있다. 양쪽 패드가 닿아야 정상이라는 규칙을 검증하는 음성 대조군이다.",
+   "Pushing the plate can succeed without a grasp. This is a negative control for a bilateral contact requirement."
+  ],
+  [
+   "성공한 밀기에서 양쪽 접촉을 요구하는 규칙이 불필요한 재집기를 몇 번 지시하는지 본다.",
+   "Count unnecessary regrasp triggers from a bilateral gate on successful pushes."
+  ],
+  [
+   "양쪽 접촉이 없는 성공 사례 하나면 보편적 양면 규칙은 기각된다. 목표 안착은 원래 위치 판정으로 확인한다.",
+   "One success without bilateral contact falsifies a universal bilateral rule. Use the original spatial goal for final placement."
+  ]
+ ],
+ "G3": [
+  [
+   "스위치는 짧은 접촉과 눈으로 보이는 상태 변화가 분리된다. 열을 추정하지 않고 사건의 시점을 시험한다.",
+   "A switch separates brief contact from a visible state change. Test event timing without inferring heat."
+  ],
+  [
+   "버튼에 닿는 전후를 기준으로 접촉음·촉각·RGB의 검출 지연을 잰다. 같은 길이의 소리 창을 시간 이동해 대조한다.",
+   "Measure detection lag around button contact for sound, touch and RGB. Compare equal-duration, time-shifted sound windows."
+  ],
+  [
+   "어긋난 소리도 같은 효과를 내거나 촉각과 RGB만으로 충분하면 음향의 추가 이득을 인정하지 않는다.",
+   "If shifted audio helps equally or touch and RGB suffice, an incremental audio contribution remains unsupported."
+  ]
+ ],
+ "G4": [
+  [
+   "높은 와인병을 랙에 넣을 때 정렬과 놓기 이후의 잔류 접촉을 함께 본다. K2와 맞물림 방식이 다르다.",
+   "A tall bottle and rack test alignment and contact after release. The fit differs from the book in K2."
+  ],
+  [
+   "손목 깊이가 유효한 구간과 놓은 뒤 접촉이 끝난 시점을 잰다. 가깝다고 깊이가 항상 들어온다고 가정하지 않는다.",
+   "Measure when wrist depth is valid and when contact ceases after release. Close range may cause invalid pixels."
+  ],
+  [
+   "깊이 유효 구간이 부족하거나 RGB와 합력만으로 같은 결과가 나오면 근접 깊이의 기여로 보지 않는다.",
+   "Sparse usable depth or matching results from RGB and force weaken the case for near-range depth."
+  ]
+ ],
+ "K1": [
+  [
+   "전자레인지 문은 손잡이가 원호를 그린다. G1의 직선 서랍과 견줘 손의 어느 부위가 문을 당기는지 살펴본다.",
+   "The microwave handle follows an arc. Compare the contacting part of the hand to G1’s linear drawer."
+  ],
+  [
+   "문의 움직임 동안 외부 B가 A의 가림을 보완하는지, 패드가 비어도 손가락 힘이 남는지 확인한다.",
+   "Measure when B compensates for A as the door moves and when finger force persists without a pad signal."
+  ],
+  [
+   "보완 시야가 없거나 손가락 힘이 이탈 판단에 도움이 되지 않으면 두 번째 카메라나 합력의 필요성을 단정할 수 없다.",
+   "Without complementary visibility or better disengagement detection, the second view or link wrench has no proven benefit."
+  ]
+ ],
+ "K2": [
+  [
+   "얇은 책을 정리함 앞칸에 넣는다. 삽입 전 파지를 포함하며 M3L에서는 물체를 쥔 상태로 시작한다.",
+   "Insert a thin book in a front compartment. This includes grasp acquisition. M3L starts with the object already held."
+  ],
+  [
+   "손목 가림과 깊이 결측 구간에서 촉각 요약과 공간 지도의 간섭 검출을 비교한다. M3L 결과는 별도로 계산한다.",
+   "Compare summary and map detection of interference during wrist occlusion or missing depth. Report M3L separately."
+  ],
+  [
+   "공간 지도가 물체나 틈새가 달라졌을 때 이득을 잃으면 일반화 주장을 보류한다.",
+   "A gain that disappears on different objects or clearances does not support transfer."
+  ]
+ ],
+ "L1": [
+  [
+   "스토브를 켠 뒤 모카포트를 들어 올린다. G3의 짧은 접촉에 이어 지속 파지가 필요한 연속 과제다.",
+   "Switch on the stove, then move a moka pot. This chains G3’s short contact with a sustained grasp."
+  ],
+  [
+   "같은 관측 바이트 예산에서 단계에 따라 센서를 바꾸는 방식과 최적의 고정 조합을 비교한다. 두 조건의 완료율을 함께 본다.",
+   "At equal observation bytes, compare phase-dependent requests to the best fixed subset. Score both goal conditions."
+  ],
+  [
+   "고정 조합 또는 같은 요청을 묶어 보내는 것만으로 설명되면 선택 전략의 성능 향상으로 인정하지 않는다.",
+   "If a fixed subset or message batching alone explains the gain, it is not evidence for learned selection."
+  ]
+ ],
+ "L2": [
+  [
+   "그릇을 넣고 아래 서랍을 닫아야 한다. 물체를 놓는 사건과 서랍을 닫는 사건을 구분할 수 있다.",
+   "Place the bowl and close the lower drawer. Release and closure give two different contact events."
+  ],
+  [
+   "같은 요청 수에서 직전 신호만 받는 경우와 움직임 직후 기록을 다시 불러오는 경우를 비교한다.",
+   "At equal query counts compare the latest sample to retrieving the record immediately after motion."
+  ],
+  [
+   "사건이 지난 뒤의 기록도 성능이 같으면 시간 정렬 이득은 미확인이다. 두 조건의 참·거짓만으로 단계 순서까지 보장하지 않는다.",
+   "If later samples perform equally, temporal alignment has no established benefit. Two final predicates alone cannot certify event order."
+  ]
+ ],
+ "T1": [
+  [
+   "앞 그릇의 공개 시연 50개가 시간 정렬의 기준이다. 세 위치를 함께 두어 거리와 선택 단서를 분리한다.",
+   "The 50 archived front-bowl demonstrations anchor time alignment. All three positions separate reach from the selection rule."
+  ],
+  [
+   "원래 언어 지시와 위치 판정을 유지한 뒤 별도 조건에서만 가장 따뜻한 그릇을 고르게 한다.",
+   "Retain the original instruction and predicate first. Only the separate intervention asks for the warmest bowl."
+  ],
+  [
+   "열을 끈 상태에서 원래 과제 성능이 바뀌면 두 조건의 일치부터 다시 검사한다.",
+   "If the original task changes when heat is disabled, inspect the pairing before attribution."
+  ]
+ ],
+ "T2": [
+  [
+   "가운데 그릇은 위치 고정 규칙을 만들 수 있다. 위치별 빈도가 같은 세 조건에서 중앙만 고르면 기대치는 1/3이다.",
+   "The middle bowl enables a fixed-position control. Always choosing the center yields one third on a balanced set."
+  ],
+  [
+   "같은 RGB와 초기 상태에서 따뜻한 위치만 순환시키고, 가운데 고정과 열 프레임 순환 오류를 각각 비교한다.",
+   "Cycle only the warm position at matched RGB and state. Compare the fixed center and a cyclically mismatched heat frame."
+  ],
+  [
+   "가운데 고정 또는 잘못 연결한 열 프레임도 잘 맞으면 목표 누설·위치 편향을 먼저 의심한다.",
+   "Strong fixed-center or mismatched-heat results suggest leakage or a positional bias."
+  ]
+ ],
+ "T3": [
+  [
+   "뒤쪽 그릇의 도달 거리와 가림은 앞쪽과 다르다. 가장 먼 위치에서 선택 실패와 실행 실패를 분리한다.",
+   "The rear bowl changes reach and occlusion. Separate selection from execution at the far end."
+  ],
+  [
+   "따뜻한 위치를 맞혔는지와 해당 그릇이 접시에 놓였는지를 따로 채점하고, 온도차와 보정 오차를 낮추거나 높인다.",
+   "Score warm-position choice separately from physical placement, then vary thermal contrast and registration error."
+  ],
+  [
+   "선택은 맞고 안착만 실패한다면 열화상 오류로 세지 않는다. 원본에는 그릇 온도 정답이 없다.",
+   "Correct selection with failed placement is a manipulation failure. The public task provides no bowl temperature labels."
+  ]
+ ]
+}

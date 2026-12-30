@@ -1,0 +1,435 @@
+{
+ "audit": {
+  "resets": 864,
+  "physical_branches": 1728,
+  "duplicate_checks": 16,
+  "tactile_pairs": 1728,
+  "max_axis_error_N": 3.552713678800501e-15,
+  "opposite_convention_contacts": 0,
+  "captured": 1303782,
+  "eligible": 1303782,
+  "maximum_summary_v_error_N": 6.115305950515904e-08,
+  "fixed_rule_disagreements": 0,
+  "min_first_steps": 83,
+  "max_retry_steps": 254,
+  "ended_before_fresh_view": 133
+ },
+ "primary": "ID Brier(summary) minus Brier(grid32). Larger favors grid32. Same resets and calibration objective. Single fitted visual controller.",
+ "fitted": {
+  "common": {
+   "weight": 0,
+   "regularization": 0.1,
+   "threshold": 0.9492891915016807,
+   "calibration_brier": 0.030982463616793677
+  },
+  "totals": {
+   "weight": 1.0,
+   "regularization": 0.01,
+   "threshold": 0.9766357974152484,
+   "calibration_brier": 0.013557780818141421
+  },
+  "summary": {
+   "weight": 1.0,
+   "regularization": 0.01,
+   "threshold": 0.9742412876429658,
+   "calibration_brier": 0.020070713943922413
+  },
+  "grid8": {
+   "weight": 1.0,
+   "regularization": 0.1,
+   "threshold": 0.971176278031239,
+   "calibration_brier": 0.017699997656832025
+  },
+  "grid32": {
+   "weight": 1.0,
+   "regularization": 0.01,
+   "threshold": 0.9754595349938671,
+   "calibration_brier": 0.01829296769259178
+  },
+  "scrambled32": {
+   "weight": 0.5,
+   "regularization": 0.01,
+   "threshold": 0.9115009445665159,
+   "calibration_brier": 0.029024049409941743
+  },
+  "summary_only": {
+   "weight": 0,
+   "regularization": 0.01,
+   "threshold": 0.9742412876429658,
+   "calibration_brier": 0.020070713943922413
+  },
+  "grid32_only": {
+   "weight": 1.0,
+   "regularization": 0.01,
+   "threshold": 0.9706238117723296,
+   "calibration_brier": 0.016211029708663182
+  }
+ },
+ "bytes_per_request": {
+  "common": 0,
+  "totals": 48,
+  "summary": 48,
+  "grid8": 1536,
+  "grid32": 24576,
+  "scrambled32": 24576,
+  "summary_only": 48,
+  "grid32_only": 24576,
+  "never": 0,
+  "always": 0,
+  "encoder_rule": 0,
+  "force_map_rule": 24576,
+  "force_summary_rule": 48
+ },
+ "id": {
+  "n": 192,
+  "methods": {
+   "never": {
+    "success": 102,
+    "retries": 0,
+    "mean_steps": 95.97916666666667,
+    "sensor_bytes": 12288.0,
+    "same_count_expected_success": 102.0,
+    "rescued": 0,
+    "harmed": 0
+   },
+   "always": {
+    "success": 187,
+    "retries": 192,
+    "mean_steps": 205.24479166666666,
+    "sensor_bytes": 22208.0,
+    "same_count_expected_success": 187.0,
+    "rescued": 87,
+    "harmed": 2
+   },
+   "encoder_rule": {
+    "success": 187,
+    "retries": 130,
+    "mean_steps": 177.59375,
+    "sensor_bytes": 19904.0,
+    "same_count_expected_success": 159.55208333333334,
+    "rescued": 87,
+    "harmed": 2
+   },
+   "force_map_rule": {
+    "success": 187,
+    "retries": 99,
+    "mean_steps": 162.171875,
+    "sensor_bytes": 67776.0,
+    "same_count_expected_success": 145.828125,
+    "rescued": 87,
+    "harmed": 2
+   },
+   "force_summary_rule": {
+    "success": 187,
+    "retries": 99,
+    "mean_steps": 162.171875,
+    "sensor_bytes": 18720.0,
+    "same_count_expected_success": 145.828125,
+    "rescued": 87,
+    "harmed": 2
+   },
+   "common": {
+    "success": 148,
+    "retries": 47,
+    "mean_steps": 126.81770833333333,
+    "sensor_bytes": 15296.0,
+    "same_count_expected_success": 122.80729166666667,
+    "rescued": 46,
+    "harmed": 0,
+    "brier": 0.02769538030699098,
+    "top_quartile_success": 149,
+    "top_quartile_count": 48
+   },
+   "totals": {
+    "success": 155,
+    "retries": 55,
+    "mean_steps": 132.40104166666666,
+    "sensor_bytes": 15904.0,
+    "same_count_expected_success": 126.34895833333333,
+    "rescued": 53,
+    "harmed": 0,
+    "brier": 0.029699217035868076,
+    "top_quartile_success": 148,
+    "top_quartile_count": 48
+   },
+   "summary": {
+    "success": 148,
+    "retries": 46,
+    "mean_steps": 126.1875,
+    "sensor_bytes": 15328.0,
+    "same_count_expected_success": 122.36458333333333,
+    "rescued": 46,
+    "harmed": 0,
+    "brier": 0.027769753979543593,
+    "top_quartile_success": 149,
+    "top_quartile_count": 48
+   },
+   "grid8": {
+    "success": 145,
+    "retries": 45,
+    "mean_steps": 125.71875,
+    "sensor_bytes": 18240.0,
+    "same_count_expected_success": 121.921875,
+    "rescued": 43,
+    "harmed": 0,
+    "brier": 0.016327919123197282,
+    "top_quartile_success": 148,
+    "top_quartile_count": 48
+   },
+   "grid32": {
+    "success": 155,
+    "retries": 55,
+    "mean_steps": 132.32291666666666,
+    "sensor_bytes": 64960.0,
+    "same_count_expected_success": 126.34895833333333,
+    "rescued": 53,
+    "harmed": 0,
+    "brier": 0.017310505250140613,
+    "top_quartile_success": 148,
+    "top_quartile_count": 48
+   },
+   "scrambled32": {
+    "success": 154,
+    "retries": 54,
+    "mean_steps": 131.51041666666666,
+    "sensor_bytes": 64896.0,
+    "same_count_expected_success": 125.90625,
+    "rescued": 52,
+    "harmed": 0,
+    "brier": 0.023199526120166142,
+    "top_quartile_success": 148,
+    "top_quartile_count": 48
+   },
+   "summary_only": {
+    "success": 148,
+    "retries": 46,
+    "mean_steps": 126.1875,
+    "sensor_bytes": 15328.0,
+    "same_count_expected_success": 122.36458333333333,
+    "rescued": 46,
+    "harmed": 0,
+    "brier": 0.027769753979543593,
+    "top_quartile_success": 149,
+    "top_quartile_count": 48
+   },
+   "grid32_only": {
+    "success": 152,
+    "retries": 53,
+    "mean_steps": 131.046875,
+    "sensor_bytes": 64832.0,
+    "same_count_expected_success": 125.46354166666667,
+    "rescued": 50,
+    "harmed": 0,
+    "brier": 0.019021834916583984,
+    "top_quartile_success": 148,
+    "top_quartile_count": 48
+   }
+  },
+  "improvement": {
+   "estimate": 0.010459248729402978,
+   "interval95": [
+    0.0007544632205407341,
+    0.02194554567252874
+   ]
+  },
+  "brier_common_minus_summary": {
+   "estimate": -7.437367255261108e-05,
+   "interval95": [
+    -0.017552166510339955,
+    0.015425576911039086
+   ]
+  },
+  "brier_scrambled_minus_grid32": {
+   "estimate": 0.005889020870025529,
+   "interval95": [
+    -0.007562142068433803,
+    0.017893076758659116
+   ]
+  },
+  "online_grid_minus_summary": {
+   "estimate": 0.036458333333333336,
+   "interval95": [
+    -0.015625,
+    0.08854166666666667
+   ]
+  },
+  "possible_rescues": 87,
+  "possible_harm": 2
+ },
+ "unseen": {
+  "n": 192,
+  "methods": {
+   "never": {
+    "success": 15,
+    "retries": 0,
+    "mean_steps": 105.421875,
+    "sensor_bytes": 12288.0,
+    "same_count_expected_success": 15.0,
+    "rescued": 0,
+    "harmed": 0
+   },
+   "always": {
+    "success": 14,
+    "retries": 192,
+    "mean_steps": 252.59375,
+    "sensor_bytes": 24576.0,
+    "same_count_expected_success": 14.0,
+    "rescued": 11,
+    "harmed": 12
+   },
+   "encoder_rule": {
+    "success": 20,
+    "retries": 182,
+    "mean_steps": 244.20833333333334,
+    "sensor_bytes": 23936.0,
+    "same_count_expected_success": 14.052083333333336,
+    "rescued": 10,
+    "harmed": 5
+   },
+   "force_map_rule": {
+    "success": 25,
+    "retries": 176,
+    "mean_steps": 239.10416666666666,
+    "sensor_bytes": 72704.0,
+    "same_count_expected_success": 14.083333333333336,
+    "rescued": 10,
+    "harmed": 0
+   },
+   "force_summary_rule": {
+    "success": 25,
+    "retries": 176,
+    "mean_steps": 239.10416666666666,
+    "sensor_bytes": 23648.0,
+    "same_count_expected_success": 14.083333333333336,
+    "rescued": 10,
+    "harmed": 0
+   },
+   "common": {
+    "success": 18,
+    "retries": 92,
+    "mean_steps": 175.515625,
+    "sensor_bytes": 18176.0,
+    "same_count_expected_success": 14.520833333333332,
+    "rescued": 3,
+    "harmed": 0,
+    "brier": 0.03765905690782588,
+    "top_quartile_success": 16,
+    "top_quartile_count": 48
+   },
+   "totals": {
+    "success": 16,
+    "retries": 88,
+    "mean_steps": 172.69791666666666,
+    "sensor_bytes": 18016.0,
+    "same_count_expected_success": 14.541666666666668,
+    "rescued": 1,
+    "harmed": 0,
+    "brier": 0.024496166556652182,
+    "top_quartile_success": 16,
+    "top_quartile_count": 48
+   },
+   "summary": {
+    "success": 16,
+    "retries": 45,
+    "mean_steps": 139.78125,
+    "sensor_bytes": 15264.0,
+    "same_count_expected_success": 14.765625,
+    "rescued": 1,
+    "harmed": 0,
+    "brier": 0.044382255995765486,
+    "top_quartile_success": 17,
+    "top_quartile_count": 48
+   },
+   "grid8": {
+    "success": 17,
+    "retries": 47,
+    "mean_steps": 141.18229166666666,
+    "sensor_bytes": 18368.0,
+    "same_count_expected_success": 14.755208333333336,
+    "rescued": 2,
+    "harmed": 0,
+    "brier": 0.02356980869942343,
+    "top_quartile_success": 17,
+    "top_quartile_count": 48
+   },
+   "grid32": {
+    "success": 17,
+    "retries": 51,
+    "mean_steps": 144.24479166666666,
+    "sensor_bytes": 64704.0,
+    "same_count_expected_success": 14.734375,
+    "rescued": 2,
+    "harmed": 0,
+    "brier": 0.026856156866206442,
+    "top_quartile_success": 17,
+    "top_quartile_count": 48
+   },
+   "scrambled32": {
+    "success": 17,
+    "retries": 93,
+    "mean_steps": 176.39583333333334,
+    "sensor_bytes": 67392.0,
+    "same_count_expected_success": 14.515625,
+    "rescued": 2,
+    "harmed": 0,
+    "brier": 0.03177494793615789,
+    "top_quartile_success": 16,
+    "top_quartile_count": 48
+   },
+   "summary_only": {
+    "success": 16,
+    "retries": 45,
+    "mean_steps": 139.78125,
+    "sensor_bytes": 15264.0,
+    "same_count_expected_success": 14.765625,
+    "rescued": 1,
+    "harmed": 0,
+    "brier": 0.044382255995765486,
+    "top_quartile_success": 17,
+    "top_quartile_count": 48
+   },
+   "grid32_only": {
+    "success": 19,
+    "retries": 66,
+    "mean_steps": 155.5,
+    "sensor_bytes": 65664.0,
+    "same_count_expected_success": 14.65625,
+    "rescued": 4,
+    "harmed": 0,
+    "brier": 0.020178614645012968,
+    "top_quartile_success": 19,
+    "top_quartile_count": 48
+   }
+  },
+  "improvement": {
+   "estimate": 0.017526099129559044,
+   "interval95": [
+    0.007970113165000924,
+    0.02801956482263978
+   ]
+  },
+  "brier_common_minus_summary": {
+   "estimate": -0.0067231990879396035,
+   "interval95": [
+    -0.02201504913535004,
+    0.007435177685029938
+   ]
+  },
+  "brier_scrambled_minus_grid32": {
+   "estimate": 0.0049187910699514436,
+   "interval95": [
+    -0.003335953997290659,
+    0.01309659340729857
+   ]
+  },
+  "online_grid_minus_summary": {
+   "estimate": 0.005208333333333333,
+   "interval95": [
+    -0.010416666666666666,
+    0.020833333333333332
+   ]
+  },
+  "possible_rescues": 11,
+  "possible_harm": 12
+ }
+}

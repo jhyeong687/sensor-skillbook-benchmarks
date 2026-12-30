@@ -1,0 +1,100 @@
+{
+ "dev": {
+  "front": {
+   "max_plane5_mm": 9.4167,
+   "median_plane5_mm": 8.1135,
+   "max_1px_mm": 6.67535
+  },
+  "inner_l": {
+   "max_plane5_mm": 6.5403,
+   "median_plane5_mm": 5.5761,
+   "max_1px_mm": 4.09638
+  },
+  "inner_r": {
+   "max_plane5_mm": 7.747,
+   "median_plane5_mm": 6.531,
+   "max_1px_mm": 4.85473
+  },
+  "left": {
+   "max_plane5_mm": 9.3969,
+   "median_plane5_mm": 7.6781,
+   "max_1px_mm": 4.49509
+  },
+  "native": {
+   "max_plane5_mm": 6.6131,
+   "median_plane5_mm": 5.3708,
+   "max_1px_mm": 4.85535
+  },
+  "overhead": {
+   "max_plane5_mm": 1.5317,
+   "median_plane5_mm": 1.1277,
+   "max_1px_mm": 2.23056,
+   "measured_max_mm": 3.46094
+  },
+  "right": {
+   "max_plane5_mm": 11.0447,
+   "median_plane5_mm": 9.7449,
+   "max_1px_mm": 5.46557
+  },
+  "wing": {
+   "max_plane5_mm": 16.5106,
+   "median_plane5_mm": 14.9703,
+   "max_1px_mm": 8.5332
+  },
+  "wrist": {
+   "min_valid": 1073,
+   "max_grid_p95_mm": 52.468,
+   "max_p95_region_mm": 0.477,
+   "max_median_region_mm": 0.327
+  }
+ },
+ "verification": {
+  "front": {
+   "max_plane5_mm": 9.4034,
+   "median_plane5_mm": 8.0705,
+   "max_1px_mm": 6.66154
+  },
+  "inner_l": {
+   "max_plane5_mm": 6.5033,
+   "median_plane5_mm": 5.5742,
+   "max_1px_mm": 4.06376
+  },
+  "inner_r": {
+   "max_plane5_mm": 7.668,
+   "median_plane5_mm": 6.5129,
+   "max_1px_mm": 4.80788
+  },
+  "left": {
+   "max_plane5_mm": 9.3584,
+   "median_plane5_mm": 7.7018,
+   "max_1px_mm": 4.46401
+  },
+  "native": {
+   "max_plane5_mm": 6.6815,
+   "median_plane5_mm": 5.3784,
+   "max_1px_mm": 4.92432
+  },
+  "overhead": {
+   "max_plane5_mm": 1.5118,
+   "median_plane5_mm": 1.1413,
+   "max_1px_mm": 2.23056,
+   "measured_max_mm": 3.44829
+  },
+  "right": {
+   "max_plane5_mm": 10.9067,
+   "median_plane5_mm": 9.7446,
+   "max_1px_mm": 5.36814
+  },
+  "wing": {
+   "max_plane5_mm": 16.3098,
+   "median_plane5_mm": 14.987,
+   "max_1px_mm": 8.3505
+  },
+  "wrist": {
+   "min_valid": 1075,
+   "max_grid_p95_mm": 51.97,
+   "max_p95_region_mm": 0.482,
+   "max_median_region_mm": 0.292
+  }
+ }
+}
