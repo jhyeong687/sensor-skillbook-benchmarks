@@ -10,7 +10,8 @@ case "${1:-help}" in
   bash benchmark.sh setup                의존성 설치와 플러그인 빌드
   bash benchmark.sh list                 LIBERO 과제 이름과 번호 130개
   bash benchmark.sh list --selected      대표 과제 15개
-  bash benchmark.sh info O1              저장된 설정 확인
+  bash benchmark.sh info O1              양쪽 77점 3축 설정 확인
+  bash benchmark.sh info O1 --tactile pad_grid   기존 32×32 설정 확인
   bash benchmark.sh info lab             실험대 설정 확인
   bash benchmark.sh info Heat            열화상 대조 조건 확인
   bash benchmark.sh info M3L             핀 삽입 설정 확인

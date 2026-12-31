@@ -10,13 +10,15 @@ def _read(f):return json.loads((root/f).read_text(encoding='utf-8'))
 def list_tasks(selected=False):
     """Return the ordered LIBERO manifest. The stable key is (suite,task)."""
     return [r for r in _read('catalog.json') if not selected or r['code']]
-def describe(task='O1'):
+def describe(task='O1',*,tactile='skillbook77'):
     """Return a copy of the specification. Task metadata is not an observation."""
     label=str(task)
     alias={'heat':'Heat','lab':'lab','m3l':'M3L'}
     group=alias.get(label.lower(),'LIBERO')
     spec=_read('benchmark.json')
     out={'version':spec['version'],'name':group,'profile':spec['profiles'][group],'channels':spec['sensor_schema']}
+    if tactile not in spec['touch_formats']:raise ValueError('tactile')
+    out['channels']['feel_contact']=spec['touch_formats'][tactile]
     if group=='LIBERO':
         choices=[r for r in list_tasks() if str(r['id'])==label or r['code']==label.upper() or r['task']==label]
         if len(choices)!=1:raise KeyError(task)
@@ -26,13 +28,13 @@ class Benchmark:
     """One selected environment, no simulation until reset. The policy consumes
     the returned observations. Keep this object and its constructor arguments host-side.
     """
-    def __init__(self,task='O1',*,mode='A',geometry='stock',layout=None,demo=None,seed=None,goal=None,endpoint=None,output=None):
-        self.spec=describe(task)
+    def __init__(self,task='O1',*,mode='A',geometry='stock',layout=None,demo=None,seed=None,goal=None,endpoint=None,output=None,tactile='skillbook77'):
+        self.spec=describe(task,tactile=tactile)
         self.task=str(task)
         self.mode=mode
         if mode not in ('A','B','C','E'):raise ValueError('mode')
         if geometry not in self.spec['profile']['geometry']:raise ValueError('geometry')
-        self.args=['bash',str(root/'benchmark.sh'),'open',self.task,'--mode',mode,'--geometry',geometry]
+        self.args=['bash',str(root/'benchmark.sh'),'open',self.task,'--mode',mode,'--geometry',geometry,'--tactile',tactile]
         for k,v in dict(layout=layout,demo=demo,seed=seed,goal=goal,endpoint=endpoint).items():
             if v is not None:
                 if type(v)!=int:raise ValueError(k)
@@ -67,6 +69,8 @@ class Benchmark:
         if set(reply['sensors'])!=set(packet):raise ValueError('Incomplete packet')
         for name,x in packet.items():
             data=reply['sensors'][name];contract=self.spec['channels'][name]
+            if name=='feel_contact' and (data.get('format')!=contract['format'] or data.get('units')!='N'):
+                raise ValueError('Tactile unit or representation mismatch')
             if data['t_s']>t+1e-7 or data['age_s']<0:raise ValueError('Observation clock')
             expected=contract['shape']
             if isinstance(expected,str):

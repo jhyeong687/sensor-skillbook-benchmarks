@@ -50,8 +50,14 @@ function thermal(canvas,arr,boxes=[]){
 let localMedia=new WeakMap();
 function setVideo(video,path,onReady,onError){
   let previous=localMedia.get(video);
-  if(previous){previous.abort.abort();if(previous.url)URL.revokeObjectURL(previous.url)}
-  const c={abort:new AbortController(),url:null,local:false};
+  if(previous){
+    previous.abort.abort();
+    video.onloadedmetadata=video.onerror=null;
+    video.pause();video.removeAttribute('src');video.load();
+    // WebKit can finish a byte-range request asynchronously after load().
+    if(previous.url)setTimeout(()=>URL.revokeObjectURL(previous.url),4000)
+  }
+  const c={abort:new AbortController(),url:null,local:false,ready:false};
   localMedia.set(video,c);
   const belongs=()=>localMedia.get(video)===c;
   async function blob(){
@@ -65,11 +71,14 @@ function setVideo(video,path,onReady,onError){
       video.src=c.url;video.load();
     }catch(e){if(belongs())onError?.(e)}
   }
-  video.onerror=()=>{if(belongs()&&video.error)onError?.(video.error)};
+  // A previous clip can finish loading while the next blob is being fetched.
+  const matches=()=>belongs()&&video.readyState>=1&&video.currentSrc===(c.local?c.url:new URL(path,document.baseURI).href);
+  video.onerror=()=>{if(belongs()&&(!c.local||c.url&&video.currentSrc===c.url)&&video.error)onError?.(video.error)};
   video.onloadedmetadata=()=>{
-    if(!belongs())return;
+    if(!matches()||c.ready)return;
     if(!c.local&&/^https?:$/.test(location.protocol)&&(!video.seekable.length||video.seekable.end(video.seekable.length-1)<video.duration-.05)){blob();return}
-    onReady?.()
+    c.ready=true;onReady?.()
   };
+  if(/^https?:$/.test(location.protocol)&&['127.0.0.1','localhost','[::1]'].includes(location.hostname)){blob();return}
   video.src=path;video.load()
 }

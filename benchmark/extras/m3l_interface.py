@@ -7,6 +7,7 @@ with contextlib.redirect_stdout(sys.stderr):
     from m3l_acquire import create,reset,rgb,close,BASE,ID,OOD
 sys.path.insert(0,str(BASE))
 from kit.tactile import Buffer,from_m3l
+from kit.skillbook_touch import from_insertion,describe_packet
 from kit.messages import attach_data,parse_alias,stdio
 from m3l_sensors import Extra,NAMES
 from m3l_physical import Taxels
@@ -30,7 +31,7 @@ class Session:
                             '6,32,32 = Rxyz,Lxyz. No symlog.')
         self.taxels=Taxels(self.b.sim) if self.profile=='seven' else None
         self.tiles=Buffer('M3L pad box resultants',32,1./self.dt,'side,row,column,axis') if self.taxels else None
-        if self.taxels is None and self.fmt=='pad_grid':raise ValueError('pad_grid requires seven profile')
+        if self.taxels is None and self.fmt in ('pad_grid','skillbook77'):raise ValueError('physical tactile formats require seven profile')
         self.extra=Extra(self.b) if profile=='seven' else None
         self.record(x)
     def __enter__(self):return self
@@ -46,7 +47,7 @@ class Session:
         self.window.append(self.t,from_m3l(raw),raw)
         if self.taxels:
             a,_,_=self.taxels.read(self.b.mj_data)
-            self.tiles.append(self.t,a,np.empty(0,dtype=np.uint8))
+            self.tiles.append(self.t,a,from_insertion(a.astype('<f4')))
     def handle(self,user):
         r=parse_alias(user);op=r['op']
         if self.finished:raise ValueError('Episode ended')
@@ -57,10 +58,11 @@ class Session:
                not (op=='observe' and r.get('name')=='feel_contact' or op=='move' and 'feel_contact' in r.get('observe_after',()))):
             raise ValueError('Specify touch settings only with a C or E tactile request')
         opts=dict(format=self.fmt);opts.update(r.get('touch',{}))
-        tile_mode=opts['format']=='pad_grid'
+        points=opts['format']=='skillbook77'
+        tile_mode=points or opts['format']=='pad_grid'
         if tile_mode:
-            if self.tiles is None:raise ValueError('pad_grid requires seven profile')
-            opts['format']='map'
+            if self.tiles is None:raise ValueError('physical tactile formats require seven profile')
+            opts['format']='raw' if points else 'map'
         self.window.options(opts)
         channels=();past=None;old=None;mode=self.mode
         if op=='begin':
@@ -108,7 +110,8 @@ class Session:
             elif name=='feel_contact':
                 target=self.tiles if tile_mode else self.window
                 packet[name]=target.packet(self.t if past is None else past,self.t,**opts)
-                if tile_mode:packet[name].update(format='pad_grid',cell_pitch_m=[.0006875,.001171875],
+                if points:describe_packet(packet[name],'insertion')
+                elif tile_mode:packet[name].update(format='pad_grid',cell_pitch_m=[.0006875,.001171875],
                     layout=('time,' if packet[name]['select']!='latest' else '')+'side,row(local z),column(local x),axis(touch site)',
                     convention='Native pad collision boxes 32x32, 22 x 37.5 mm. Summed solver contact force in the same axes as the native angular sensor. Not pressure.')
             else:packet[name]=old[name] if old is not None else self.extra.one(name)
@@ -143,7 +146,7 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('--out',default='packets');ap.add_argument('--mode',choices=list('ABCE'),default='E')
     ap.add_argument('--group',choices=['id','unseen'],default='id');ap.add_argument('--seed',type=int,default=20101)
-    ap.add_argument('--format',choices=['summary','raw','map','grid16','grid8','pad_grid'],default='map');ap.add_argument('--verify')
+    ap.add_argument('--format',choices=['summary','raw','map','grid16','grid8','pad_grid','skillbook77'],default='map');ap.add_argument('--verify')
     ap.add_argument('--profile',choices=['native','seven'],default='seven')
     args=ap.parse_args()
     if args.verify:verify(args.verify)

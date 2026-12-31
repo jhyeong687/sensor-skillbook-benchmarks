@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>LIBERO 과제 선정과 시연 · 센서 스킬북</title><link rel="stylesheet" href="base.css?v=6493475ccb"><link rel="stylesheet" href="tasks.css?v=23150468d1"><link rel="stylesheet" href="blue.css?v=6ed9d5a92f"></head><body><a href="#main" class="skip"><span lang="ko">본문으로</span></a>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>LIBERO 과제 선정과 시연 · 센서 스킬북</title><link rel="stylesheet" href="base.css?v=6493475ccb"><link rel="stylesheet" href="tasks.css?v=23150468d1"><link rel="stylesheet" href="blue.css?v=6ed9d5a92f"><link rel="stylesheet" href="forces.css?v=888d18aa5a"><link rel="stylesheet" href="aux.css?v=a2d5417a5a"></head><body><a href="#main" class="skip"><span lang="ko">본문으로</span></a>
     <header class="top"><div class="wrap"><a class="brand" data-local="index.html" href="index.html">Sensor Skillbook</a>
     <nav><a class="" href="#protocol"><span lang="ko">선정 기준</span></a><a class="" href="#placement"><span lang="ko">카메라</span></a><a class="" href="#all"><span lang="ko">130개 과제</span></a><a class="" href="touch.html" data-local="touch.html"><span lang="ko">촉각 뷰어</span></a><a class="keep" href="index.html" data-local="index.html"><span lang="ko">연구 개요 ↗</span></a></nav></div></header><main id="main"><section class="wrap prolog">
  <div><div class="eyebrow">LIBERO &nbsp; / &nbsp; 과제 선정</div>
@@ -16,7 +16,7 @@
  <div class="replay" id="replay">
  <div class="flex between darkTitle"><div class="flex"><label for="demo"><span lang="ko">공개 시연</span></label><select id="demo"></select>
  <span id="outcome"></span></div><span id="loadState" role="status"></span>
- <div class="seg" id="fieldMode"><button data-id="pad">패드 수직력</button><button data-id="depth"><span lang="ko">표면 눌림</span></button><button data-id="n">각도별 힘</button><button data-id="shear">패드 전단력</button></div></div>
+ <div class="seg" id="fieldMode"><button data-id="skill">스킬북 77점</button><button data-id="skillT">77점 전단</button><button data-id="pad">충돌 칸 Fz</button><button data-id="depth"><span lang="ko">표면 눌림</span></button><button data-id="n">각도별 힘</button><button data-id="shear">충돌 칸 전단</button></div></div>
  <div class="benchScreen">
  <div class="movie"><div class="movieIn"><video id="scene" preload="auto" muted playsinline aria-label="무조코 카메라와 깊이 영상"></video>
  <span class="tag ta">A · agentview</span><span class="tag tw">W · <span lang="ko">손목</span></span>
@@ -24,8 +24,11 @@
  <button id="movieButton" aria-label="재생 또는 일시 정지"></button></div>
  <div class="imageKey"><span lang="ko">위는 원래 두 카메라, 아래는 추가 시점과 손목 깊이. 깊이는 노랑이 가깝고 검정은 결측이다.</span></div></div>
  <div class="measures">
- <div class="fingerRow"><section><div class="fieldTitle"><b><span lang="ko">왼손가락</span></b><span id="n0"></span></div><canvas id="face0" width="448" height="448" role="img" aria-label="왼쪽 손끝 촉각 지도"></canvas><div id="fp0" class="fpc"></div></section><section><div class="fieldTitle"><b><span lang="ko">오른손가락</span></b><span id="n1"></span></div><canvas id="face1" width="448" height="448" role="img" aria-label="오른쪽 손끝 촉각 지도"></canvas><div id="fp1" class="fpc"></div></section></div>
- <div class="legend"><span id="low"></span><canvas width="196" height="8" id="legend"></canvas><span id="high"></span><span id="rate">100 Hz</span></div>
+ <div class="fingerRow"><section><div class="fieldTitle"><b><span lang="ko">왼손가락</span></b><span id="n0"></span></div><canvas tabindex="0" id="face0" width="448" height="448" role="img" aria-label="왼쪽 손끝 촉각 지도"></canvas><div id="fp0" class="fpc"></div></section><section><div class="fieldTitle"><b><span lang="ko">오른손가락</span></b><span id="n1"></span></div><canvas tabindex="0" id="face1" width="448" height="448" role="img" aria-label="오른쪽 손끝 촉각 지도"></canvas><div id="fp1" class="fpc"></div></section></div>
+ <div id="taskForceInfo">
+ <div class="smallSegment"><span id="taskScaleTitle">Fz (N)</span><div id="taskScale" class="forceStops"></div></div>
+ <div class="taskVector"><span id="taskRead"></span><button type="button" id="taskReset">최대점</button></div></div>
+ <div class="legend" id="oldLegend"><span id="low"></span><canvas width="196" height="8" id="legend"></canvas><span id="high"></span><span id="rate">100 Hz</span></div>
  <div class="contactAlert" id="explain"></div>
  <div class="forces" id="forces"></div>
  <div class="aux"><div><b><span lang="ko">열화상</span><span>4 Hz</span></b><div class="auxBody"><canvas id="ir" width="192" height="144" role="img" aria-label="모의 열화상"></canvas><div><strong id="temp"></strong><small id="age"></small><small><span lang="ko">배경·로봇만</span></small></div></div></div>
@@ -41,20 +44,20 @@
  <div class="flex"><button class="pbtn" id="minus">−10 ms</button><button class="pbtn" id="plus">+10 ms</button><button class="pbtn" id="first"><span lang="ko">첫 목표 접촉</span></button><button class="pbtn" id="center"><span lang="ko">대표 장면</span></button></div></div>
  </div>
  </div>
- <div class="below"><p id="keyRule"></p><div class="actions"><a class="btn compact" id="clip" download>MP4 ↓</a><button id="trialCSV" class="btn compact"><span lang="ko">시계열</span> CSV ↓</button></div></div>
+ <div class="below"><p id="keyRule"></p><div class="actions"><a class="btn compact" id="taskSync" href="index.html#streams">일곱 입력 ↗</a><a class="btn compact" href="tactile-method.html">촉각 원리 ↗</a><button class="btn compact" id="taskCsv">77점 CSV ↓</button><a class="btn compact" id="clip" download>MP4 ↓</a><button id="trialCSV" class="btn compact"><span lang="ko">시계열</span> CSV ↓</button></div></div>
  <details><summary><span lang="ko">이 화면을 읽는 법과 제한점</span></summary>
  <div class="help">
- <p><span lang="ko">패드 수직력과 전단력은 패드에 닿은 충돌점을 32×32칸에 직접 합산한다. 손가락 몸체만 닿으면 비어 있다. 표면 눌림 지도는 16mm 정사각형 안쪽 면의 기하학적 겹침 깊이다. 간격은 0.5mm다. 값이 있는 칸 수는 물리적 접촉 면적이나 압력이 아니다. 경계 접촉은 128 또는 256칸으로 더 잘게 계산해 평균한다. 일부 접촉에 해당하는 면이 없으면 경고한다.</span></p>
+ <p><span lang="ko">스킬북 77점의 숫자는 뉴턴 단위다. 입체 화살표는 세 축의 방향을 함께 보여 준다. 100 N 이상은 같은 색으로 그리며 수치는 보존한다. 충돌 칸 Fz와 전단력은 패드에 닿은 충돌점을 32×32칸에 직접 합산한다. 손가락 몸체만 닿으면 비어 있다. 표면 눌림 지도는 16mm 정사각형 안쪽 면의 기하학적 겹침 깊이다. 간격은 0.5mm다. 값이 있는 칸 수는 물리적 접촉 면적이나 압력이 아니다. 경계 접촉은 128 또는 256칸으로 더 잘게 계산해 평균한다. 일부 접촉에 해당하는 면이 없으면 경고한다.</span></p>
  <p><span lang="ko">16×16 접촉점은 같은 손가락의 ±12.5° 시야 안에서 힘을 합한다. 몸체가 들어오거나 일부 패드가 빠질 수 있다. 패드 힘은 패드 상자 전체, 손 전체는 양쪽 손가락과 손바닥 세 부위에 걸리는 합력 중 가장 큰 크기다. 센서에는 손가락끼리 닿는 힘도 들어간다.</span></p>
  <p><span lang="ko">카메라와 깊이는 20Hz, 손 접촉은 100Hz다. 10ms씩 이동할 때 영상은 직전 카메라 프레임을 유지한다. 열화상은 주변과 로봇의 온도를 가정한 합성값이며 원본 과제의 물체 온도를 알려주지 않는다. 오디오는 접촉 힘 변화로 합성했다. 목표 픽셀과 물체별 접촉은 분석 전용이다.</span></p>
  </div></details>
- <div class="caseEvidence">
+ <details class="analysisFold"><summary>시연 10개의 접촉·가림 기록과 비교표</summary><div class="caseEvidence">
  <div class="flex between"><div><div class="eyebrow">시연 10개</div><h2 id="measured"></h2></div><div class="actions"><a class="btn compact" id="srcTask" target="_blank" rel="noopener">BDDL ↗</a><a id="srcDemo" class="btn compact" target="_blank" rel="noopener">HDF5 ↗</a></div></div><code id="bddl"></code>
  <div class="observationBox"><div><h3><span lang="ko">어디에 닿았나</span></h3><p id="exploreContact"></p><div class="compareBars" id="what"></div></div>
  <div><h3><span lang="ko">어디에서 보였나</span></h3><p id="cameraIntro"></p><div class="matrix" id="cameraStats"></div></div></div>
  <p class="fine"><span lang="ko">왼쪽은 조작 대상과 손 사이의 법선력 합이 0.2N을 넘는 시점의 검출률이다. 각 검출기에는 물체 ID가 들어가지 않는다. 정답과 신호 모두 같은 시뮬레이터에서 계산되므로 센서 범위를 점검하는 수치다. 오른쪽은 128×128 프레임에서 첫 조작 대상이 보이는 픽셀 수의 중앙값이다.</span></p>
  <div class="episodeList" id="episodes"></div>
- </div>
+ </div></details>
 </section>
 <section class="allTasks" id="protocol"><div class="wrap padY">
 <div class="eyebrow">01 &nbsp; / &nbsp; 선정 방식</div>
@@ -95,4 +98,4 @@
 <p class="fine"><span lang="ko">† 거실 장면 4의 네 과제는 보관된 모델과 현행 BDDL에서 드레싱 병 이름이 달랐다. 재생용 복사본의 방해물 이름만 맞췄고 목표식은 동일하다. 원본 파일은 편집하지 않았다. 손·패드·눌림 수는 접촉을 한 번 이상 본 시연 수다.</span></p>
 <div class="actions mt"><a href="readings/paired-tasks.csv" class="btn primary"><span lang="ko">과제별 130행</span> ↓</a><a href="readings/paired-episodes.csv" class="btn"><span lang="ko">시연별 265행</span> ↓</a><a href="readings/paired-stock_plate.json" class="btn"><span lang="ko">촉각 교차 검증</span> ↗</a><a href="readings/paired-grid_scope.json" class="btn"><span lang="ko">시야각 점검</span> ↗</a><a href="readings/panel-media.csv" class="btn"><span lang="ko">영상 색인</span> ↓</a></div>
 </section>
-</main><footer><div class="wrap flex between"><span>Sensor Skillbook &nbsp; / &nbsp; MuJoCo &nbsp; / &nbsp; <span lang="ko">시뮬레이션 연구 기록</span></span><a class="" href="#main"><span lang="ko">위로 ↑</span></a></div></footer><script src="toolkit.js?v=639b0cfc40"></script><script src="data/ko.js?v=e2eb219520"></script><script src="data/tasks.js?v=e279f8c8ef"></script><script src="data/mounts.js?v=259f0ad173"></script><script src="pad.js?v=2dd5909869"></script><script src="surface.js?v=23ab980b74"></script><script src="streams.js?v=929cd1c3f4"></script><script src="tasks.js?v=3ed8ba754b"></script></body></html>
+</main><footer><div class="wrap flex between"><span>Sensor Skillbook &nbsp; / &nbsp; MuJoCo &nbsp; / &nbsp; <span lang="ko">시뮬레이션 연구 기록</span></span><a class="" href="#main"><span lang="ko">위로 ↑</span></a></div></footer><script src="toolkit.js?v=8de414fd90"></script><script src="data/ko.js?v=e2eb219520"></script><script src="data/tasks.js?v=e279f8c8ef"></script><script src="data/mounts.js?v=259f0ad173"></script><script src="pad.js?v=2dd5909869"></script><script src="surface.js?v=23ab980b74"></script><script src="forces.js?v=77764e3ed2"></script><script src="streams.js?v=20d3e6f250"></script><script src="tasks.js?v=9d0112d580"></script></body></html>

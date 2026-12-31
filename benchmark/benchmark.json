@@ -1,10 +1,10 @@
 {
   "name": "Sensor Skillbook",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "platform": "simulated",
   "default_mode": "A",
   "default_geometry": "stock",
-  "default_touch": "pad_grid",
+  "default_touch": "skillbook77",
   "auto_start": false,
   "sources": {
     "libero": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
@@ -44,17 +44,17 @@
       "source": "range-masked geometric depth, co-located with wrist RGB"
     },
     "feel_contact": {
-      "dtype": "float32",
+      "format": "skillbook77",
       "shape": [
         2,
-        32,
-        32,
+        77,
         3
       ],
+      "dtype": "float32",
+      "unit": "N",
       "axes": [
         "side",
-        "row",
-        "column",
+        "point",
         "component"
       ],
       "side_order": [
@@ -62,12 +62,15 @@
         "R"
       ],
       "components": [
-        "U",
-        "V",
-        "N"
+        "Fx",
+        "Fy",
+        "Fz"
       ],
-      "unit": "N",
-      "pressure": false
+      "pressure": false,
+      "coordinates": "kit/layout.csv",
+      "frame": "pad U,V,N. Positive Fz compresses the pad. This is not a world frame.",
+      "neighbours": 3,
+      "smoothing_m": 0.00065
     },
     "sense_heat": {
       "dtype": "float32",
@@ -176,16 +179,21 @@
         "wrist": "robot0_eye_in_hand"
       },
       "touch_hz": 100,
-      "tactile_cell_mm": [
-        0.5,
-        0.5
-      ],
       "thermal_role": "neutral_control",
       "terminal_success_ko": "종료 요청 시 원본 과제의 성공 조건을 확인한다.",
       "geometry": [
         "stock",
         "fitted"
-      ]
+      ],
+      "pad_grid_cell_mm": [
+        0.5,
+        0.5
+      ],
+      "tactile_span_mm": [
+        16,
+        16
+      ],
+      "skillbook77_source": "local contact midpoints, U and V in pad frame"
     },
     "Heat": {
       "domain": "bowls",
@@ -252,16 +260,21 @@
         "wrist": "robot0_eye_in_hand"
       },
       "touch_hz": 100,
-      "tactile_cell_mm": [
-        0.5,
-        0.5
-      ],
       "thermal_role": "matched_temperature",
       "terminal_success_ko": "시작 배치가 같은 세 그릇 중 가장 따뜻한 그릇을 접시에 놓는다. 배정된 위치의 원본 성공 조건을 쓴다.",
       "geometry": [
         "stock",
         "fitted"
-      ]
+      ],
+      "pad_grid_cell_mm": [
+        0.5,
+        0.5
+      ],
+      "tactile_span_mm": [
+        16,
+        16
+      ],
+      "skillbook77_source": "local contact midpoints, U and V in pad frame"
     },
     "lab": {
       "domain": "lab",
@@ -328,16 +341,21 @@
         "wrist": "robot0_eye_in_hand"
       },
       "touch_hz": 100,
-      "tactile_cell_mm": [
-        0.5,
-        0.5
-      ],
       "thermal_role": "synthetic_surface_dynamics",
       "terminal_success_ko": "22°C에 가까운 시료가 안착·고정되고 버튼을 놓은 상태여야 한다. 잘못 누른 횟수는 0, 200ms 평균력의 최댓값은 12N 이하여야 한다. 가열이 멈춘 뒤 한 번의 확인 누름을 포함해 총 K+1회 누르고 마지막 가열 번호 K를 보고한다.",
       "geometry": [
         "stock",
         "fitted"
-      ]
+      ],
+      "pad_grid_cell_mm": [
+        0.5,
+        0.5
+      ],
+      "tactile_span_mm": [
+        16,
+        16
+      ],
+      "skillbook77_source": "local contact midpoints, U and V in pad frame"
     },
     "M3L": {
       "domain": "insertion",
@@ -394,15 +412,20 @@
         "wrist": "base_mount.front"
       },
       "touch_hz": 45.45454545454546,
-      "tactile_cell_mm": [
-        0.6875,
-        1.171875
-      ],
       "thermal_role": "neutral_control",
       "terminal_success_ko": "원래 삽입 환경이 판정하는 세 축 오차의 유클리드 거리가 4mm 미만이면 종료한다.",
       "geometry": [
         "stock"
-      ]
+      ],
+      "pad_grid_cell_mm": [
+        0.6875,
+        1.171875
+      ],
+      "tactile_span_mm": [
+        22,
+        37.5
+      ],
+      "skillbook77_source": "local collision box centers, +X and -Z in pad body"
     }
   },
   "catalog": "catalog.json",
@@ -422,5 +445,63 @@
     "success_before_finish",
     "geometry_annotations"
   ],
-  "finish": "Explicit finish. Give-up forces success=0. For lab also send an integer estimate. The command budget is in low-level action rows. Reject commands exceeding it. Keep profiles separate."
+  "finish": "Explicit finish. Give-up forces success=0. For lab also send an integer estimate. The command budget is in low-level action rows. Reject commands exceeding it. Keep profiles separate.",
+  "touch_formats": {
+    "skillbook77": {
+      "format": "skillbook77",
+      "shape": [
+        2,
+        77,
+        3
+      ],
+      "dtype": "float32",
+      "unit": "N",
+      "axes": [
+        "side",
+        "point",
+        "component"
+      ],
+      "side_order": [
+        "L",
+        "R"
+      ],
+      "components": [
+        "Fx",
+        "Fy",
+        "Fz"
+      ],
+      "pressure": false,
+      "coordinates": "kit/layout.csv",
+      "frame": "pad U,V,N. Positive Fz compresses the pad. This is not a world frame.",
+      "neighbours": 3,
+      "smoothing_m": 0.00065
+    },
+    "pad_grid": {
+      "dtype": "float32",
+      "shape": [
+        2,
+        32,
+        32,
+        3
+      ],
+      "axes": [
+        "side",
+        "row",
+        "column",
+        "component"
+      ],
+      "side_order": [
+        "L",
+        "R"
+      ],
+      "components": [
+        "U",
+        "V",
+        "N"
+      ],
+      "unit": "N",
+      "pressure": false,
+      "format": "pad_grid"
+    }
+  }
 }

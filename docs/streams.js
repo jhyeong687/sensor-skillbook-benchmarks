@@ -27,6 +27,26 @@ const SkillTracks=(()=>{
     const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
     const d=await new Response(stream).json();
     prepare(d.cells);if(d.native)prepare(d.native);
+    if(d.samples){
+      prepare(d.samples.cells);
+      d.samples.outside=from64(d.samples.outside,Float32Array);
+      d.samples.names=d.names;
+      if(d.samples.outside.length!==3*d.samples.n)throw Error('손의 접촉 시각을 확인해 주세요.');
+    }
+    if(d.arrows){
+      d.arrows.segments=from64(d.arrows.segments,Float32Array);
+      if(d.arrows.segments.length!==15*d.arrows.ofs.at(-1))throw Error('힘 화살표의 길이가 다릅니다.');
+    }
+    if(d.hits){
+      d.hits.points=from64(d.hits.points,Float32Array);
+      if(d.hits.points.length!==15*d.hits.ofs.at(-1))throw Error('원본 접촉점의 길이가 다릅니다.');
+    }
+    if(d.xyz77){
+      const n=d.samples?.n??d.n;
+      d.xyz77=from64(d.xyz77,Float32Array);
+      if(d.xyz77.length!==n*462||d.sites.length!==77)throw Error('77점 기록의 길이가 다릅니다.');
+      d.read77=t=>d.xyz77.subarray(t*462,(t+1)*462);
+    }
     if(d.heat)d.heat=from64(d.heat,Int16Array);
     if(d.audio)d.audio=from64(d.audio,Int16Array);
     if(data.size>=7)data.delete(data.keys().next().value);
@@ -41,7 +61,7 @@ const SkillTracks=(()=>{
   const s=document.createElement('script'),q={};
   q.p=new Promise((resolve,reject)=>Object.assign(q,{resolve,reject}));
   pending.set(id,q);
-  s.src=(id.startsWith('pad_')?'data/actual/'+id.slice(4):'data/sync/'+id)+'.js';
+  s.src=(id.startsWith('pad_')?'data/actual/'+id.slice(4):id.startsWith('patch_')?'data/patch/'+id.slice(6):'data/sync/'+id)+'.js?v=sb77b';
   s.onload=()=>s.remove();
   s.onerror=()=>{s.remove();pending.delete(id);q.reject(Error('기록을 읽지 못했습니다.'))};
   document.head.append(s);
@@ -55,12 +75,12 @@ const SkillTracks=(()=>{
   const r=d.events[i],labels=v=>v.map(k=>name(d,k)).join('·');
   return [labels(r[0]),labels(r[1]),labels(r[2]),labels(r[3]),!!r[4]];
  }
- function detail(d,i){
+ function detail(d,i,edges=false){
   const q=partners(d,i),part=[];
   for(let k=0;k<4;k++)if(q[k])part.push(['왼쪽 패드','오른쪽 패드','패드 바깥 손가락','손바닥'][k]+' ↔ '+q[k]);
   if(q[4])part.push('로봇 내부 패드 접촉');
   if(d.flags?.[i]?.slice(0,2).some(Boolean))part.push('패드 모서리·뒷면 포함');
-  if(d.flags?.[i]?.slice(2).some(Boolean))part.push('경계 칸으로 제한');
+  if(edges&&d.flags?.[i]?.slice(2).some(Boolean))part.push('경계 칸으로 제한');
   return part.join('  /  ')||'손과 물체가 닿지 않은 시점'
  }
  return {load,partners,detail,name}

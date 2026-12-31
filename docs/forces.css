@@ -1,0 +1,93 @@
+/* Signed contact views */
+#streams{padding-top:36px}#streams [hidden],#tour [hidden]{display:none!important}
+.syncShort{display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 2px;gap:6px}
+.syncShort button{font-weight:650;font-size:15px;line-height:1.45;min-width:0;padding:9px 6px 11px;border-bottom:3px solid transparent;color:var(--ink)}
+.syncShort button:hover,.syncShort button:focus-visible{background:#f6f9ff}
+.syncShort button small{font-size:12px;color:#5c708d;font-weight:500;display:block;margin-top:4px}
+.syncShort button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+.syncShort button[aria-pressed=true] small{color:#285db6}
+#syncPanel{padding-top:10px}#syncPanel .syncBar{gap:14px;padding:2px 0 9px}
+.syncHz{font:500 12px var(--mono);color:#47607f}
+.syncTargets,.projectionBar,.forceOptions,.forceUnits{display:flex;align-items:center;gap:10px}
+.syncTargets{margin-left:auto}.syncTargets button{font-weight:600;font-size:14px;padding:7px 11px;border-radius:7px;color:var(--blue)}
+.syncTargets .syncJump{background:#eaf2ff}.syncTargets button:hover{background:#dceaff}
+.syncBody,.wide .syncBody{display:grid;grid-template-columns:minmax(0,1.09fr) minmax(0,1fr);align-items:start;gap:clamp(20px,3vw,40px)}
+.syncViews,.syncRight{min-width:0}.syncViews{position:sticky;top:10px}
+.syncMap{background:#eff4fb}.syncPair{padding:7px 0 9px}
+.syncRow{min-height:34px}.syncRight .seg button,.projectionBar .seg button{padding:4px 9px;min-height:25px;font-size:13px}
+#syncSensor{display:flex;width:100%;margin:10px 0 0}
+#syncSensor button{flex:1;min-height:30px;padding:4px 3px}
+#syncSensor button:disabled{color:#657899;opacity:.62;cursor:not-allowed}
+.syncRight .seg,.projectionBar .seg{padding:3px;gap:2px;border-radius:9px}
+.syncRight .seg button,.projectionBar .seg button{border-radius:6px}
+#syncSensor button[aria-pressed=true]{background:#155adc;color:#fff}
+.syncPads{gap:12px}.syncPads figure,.syncMini figure,.syncRight>*{min-width:0}
+.syncPads figcaption,.syncMini figcaption{margin-bottom:5px;color:var(--ink);font-size:14px}
+.syncPads strong{color:var(--ink);font:650 clamp(12px,1vw,15px) var(--mono);white-space:nowrap}
+.syncPads figcaption span:before{content:'';width:9px;height:9px;border-radius:50%;display:inline-block;background:#1675ff;margin-right:6px}
+.syncPads figure+figure figcaption span:before{background:#f8791d}
+.syncPads canvas{border-radius:10px;touch-action:manipulation}
+.netForces{white-space:pre-wrap;text-align:center;font:500 clamp(10px,.93vw,12px)/1.4 var(--mono);color:#344e75;margin-top:6px;min-height:18px;letter-spacing:-.045em}
+#syncVector0,#syncVector1{font-variant-numeric:tabular-nums}
+.projectionBar{justify-content:space-between;border-top:1px solid var(--rule);padding:10px 0 0}
+.projectionBar,.forceOptions,.syncKey,#syncTiming{font-size:13px;color:#3a5270}
+#streams input[type=checkbox]{accent-color:var(--blue);margin:0}
+.syncKey{gap:5px 16px;margin:10px 0 6px}.syncKey span:last-child{width:auto;color:inherit}
+#syncTiming{padding:6px 0;font-size:12px;color:#506884;font-variant-numeric:tabular-nums}
+#syncTiming.delayed{color:#995017;font-weight:600}
+.forceOptions{margin-top:8px;justify-content:space-between;flex-wrap:wrap;gap:5px 10px}
+.forceUnits{justify-content:space-between;font-size:12px;color:#3f597b;line-height:1.35;margin:10px 0 5px}
+#syncMinus i{display:inline-block;width:9px;height:9px;border-radius:2px;background:#ae83ea;margin-right:5px}
+.forceStops{display:grid;grid-template-columns:repeat(11,1fr);gap:2px}
+.forceStops span{display:grid;gap:3px;font:500 11px/1.35 var(--mono);color:#3e597b;text-align:center}
+.forceStops i{height:8px;border-radius:1.5px}
+#syncCell{display:flex;align-items:center;justify-content:space-between;gap:3px 10px;flex-wrap:wrap;color:var(--ink);background:var(--wash);border-radius:7px;padding:8px 11px;margin:10px 0 5px;min-height:39px}
+#syncPoint{font-weight:650;color:var(--blue)}#syncValues{font:520 12px/1.5 var(--mono);white-space:pre-wrap;letter-spacing:-.02em}
+#syncAuto{padding:0;font-weight:600;color:var(--blue);font-size:12px}#syncAuto:disabled{display:none}
+.forceMode{font-size:13px;line-height:1.55;min-height:40px;color:#445e7e;margin:0 0 6px}
+.syncMini{display:grid;grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr);gap:16px;padding-top:7px}
+.syncMini canvas{height:clamp(92px,10.6vw,148px);width:100%;object-fit:contain}.syncMini figure:first-child canvas{background:#eef4ff}.syncMini figure:last-child canvas{object-fit:fill}
+.syncMini button{font-size:12px}.syncMini figcaption{min-height:24px}
+.syncExplain{margin-top:18px;border-radius:8px;line-height:1.5}.syncExplain>div{min-width:0}
+#syncOutside:not(:empty){color:#6437ac;font-size:12px;margin-top:4px;font-weight:500}
+.contactTime{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;margin:14px 0 7px}
+.clockLegend{display:grid;grid-template-rows:repeat(4,15px);font-size:11px;font-weight:550;line-height:14px;color:#465f7f}
+.timelineBox{position:relative;height:58px}#syncTimeline{display:block;width:100%;height:100%;cursor:crosshair}
+#syncCursor{position:absolute;pointer-events:none;top:-3px;bottom:-2px;width:2px;background:#092039;box-shadow:0 0 0 1px #fff}
+#syncCursor:before{position:absolute;content:'';width:8px;height:8px;background:#092039;transform:rotate(45deg);top:-3px;left:-3px}
+.syncTime{border-top:0;border-bottom:1px solid var(--rule);padding:8px 0 15px;margin:0}#syncSeek{accent-color:#1255df}
+.syncLinks button{font-size:14px;font-weight:600;color:var(--blue)}
+#syncPanel[aria-busy=true] .syncRight{pointer-events:none;opacity:.35}#syncPanel[aria-busy=true] .syncExplain{visibility:hidden}
+@media(min-width:1080px){.wide .syncViews{align-self:center}}
+@media(max-width:980px){
+ .syncBody,.wide .syncBody{grid-template-columns:1fr 1.12fr;gap:22px}
+ .syncTargets button{font-size:13px;padding:6px 8px}
+ .syncHz{font-size:11px}.netForces{font-size:10px;letter-spacing:-.07em}
+ .forceOptions,.syncKey{font-size:12px}.syncRight .seg button,.projectionBar .seg button{font-size:12px;padding:3px 7px}
+ .syncMini{gap:10px}.forceStops span{font-size:10px}
+ #syncValues{font-size:11px}.syncMini figcaption{font-size:13px}.syncMini strong{font-size:11px}
+}
+@media(max-width:760px){
+ #streams{padding-top:28px}.syncHeader p{margin-top:10px}.syncChoice{display:flex;align-items:center;gap:9px;font-size:12px}
+ .syncChoice select{flex:1;min-width:0;padding:8px 10px}.syncHeader{margin-bottom:12px}
+ .syncBody,.wide .syncBody{grid-template-columns:minmax(0,1fr);gap:8px}.syncViews{position:static}
+ .syncShort{gap:2px}.syncShort button{letter-spacing:-.04em;font-size:13px;padding:8px 0}.syncShort button small{display:none}
+ .syncHz{display:none}#syncPanel .syncBar{gap:6px}#syncProfile button{font-size:12px;padding:4px 7px}
+ .syncTargets{flex:1;justify-content:flex-end;gap:5px}.syncTargets button{white-space:nowrap}
+ .projectionBar{padding-top:6px}.syncKey{margin:6px 0 0}#syncTiming{font-size:11px}
+ .forceMode{min-height:0;margin:3px 0 12px}.syncMini canvas{height:clamp(85px,25vw,142px)}
+ .syncMini figcaption{font-size:13px}.syncRight{padding-top:10px}.syncTime{border-top:1px solid var(--rule);padding:10px 0}
+ .syncExplain{margin-top:10px;font-size:13px}.syncPads{gap:8px}.syncPads strong{font-size:12px}
+ #syncValues{font-size:12px;letter-spacing:-.045em}
+ .netForces{font-size:11px}.syncMini{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
+ .syncMarks{gap:4px}.syncMarks input{width:15px;height:15px}.contactTime{grid-template-columns:62px minmax(0,1fr)}
+}
+@media(max-width:500px){
+ .syncTargets{flex-basis:100%;justify-content:space-between}.syncTargets button{padding:5px 8px}
+ #syncProfile{display:flex;width:100%}#syncProfile button{flex:1;padding:6px}
+ .syncPads figcaption{font-size:12px}.syncPads strong{font-size:11px;letter-spacing:-.06em}
+ .netForces{font-size:10px;white-space:normal}
+ #syncValues{order:3;flex:0 0 100%}.forceOptions,.syncKey{font-size:11.5px;gap:6px 10px}
+ #syncMode{font-size:12px}.forceStops span{font-size:9px}
+}
+@media(max-width:365px){.syncShort button{font-size:11px}.syncPads strong{font-size:10px}.forceStops span{font-size:8px}.syncMini figcaption{font-size:12px}.syncPads figcaption span:before{width:6px;height:6px;margin-right:3px}.syncRight .seg button{font-size:11px}}

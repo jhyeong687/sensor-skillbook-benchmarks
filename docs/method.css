@@ -1,0 +1,37 @@
+.method{max-width:1080px}
+.partLabel{font-weight:650;color:var(--blue);font-size:14px}
+.methodIntro{padding:clamp(40px,6vw,78px) 0 50px}
+.methodIntro h1{font-size:clamp(32px,4.5vw,57px);margin:14px 0 20px;line-height:1.24}
+.methodIntro p{font-size:clamp(16px,1.6vw,19px);color:#384f6c;max-width:790px;line-height:1.83}
+.methodIntro strong,.methodLayout strong{font-weight:650;color:#112a50}
+.methodIntro .actions{margin-top:27px}
+.methodLayout{display:grid;grid-template-columns:190px minmax(0,790px);justify-content:space-between;gap:45px;border-top:1px solid var(--rule);padding:48px 0}
+.methodLayout nav{display:grid;gap:13px;align-self:start;position:sticky;top:28px}
+.methodLayout nav a{font-size:14px;font-weight:580;color:#445779;display:flex;align-items:center;gap:11px}
+.methodLayout nav a span{color:var(--blue);font:600 12px var(--mono)}
+.methodLayout nav a:hover{color:var(--blue);text-decoration:underline}
+.methodLayout [id]{scroll-margin-top:28px}.methodLayout article{min-width:0}
+.methodLayout section{padding:0 0 44px}.methodLayout section+section{border-top:1px solid var(--rule);padding-top:42px}
+.methodLayout h2{font-size:clamp(25px,2.6vw,34px);margin:10px 0 24px}
+.methodLayout h3{margin:30px 0 12px;font-size:22px}
+.methodLayout p,.methodLayout li{font-size:16px;line-height:1.87;color:#334b6a;margin-top:15px;letter-spacing:-.008em}
+.methodLayout ul{padding-left:1.2em}.methodLayout li::marker{color:var(--blue)}
+.methodLayout a{color:#1255bc;text-decoration:underline;text-decoration-color:#bad0ef;text-underline-offset:4px}
+.methodLayout nav a{text-decoration:none}
+.methodLayout .scroll{margin:24px 0;overflow-x:auto}
+.methodLayout table{width:100%;font-size:14px;color:#304a6b;border-collapse:collapse;line-height:1.72;white-space:normal}
+.methodLayout th,.methodLayout td{padding:12px 15px;text-align:left;border-bottom:1px solid #dbe4f2;vertical-align:top}
+.methodLayout th{color:var(--ink);background:#f0f5ff;font-weight:620}
+.methodLayout td:first-child,.methodLayout th:first-child{width:22%;font-weight:620}
+.methodLayout pre{background:#f0f5ff;border-radius:11px;padding:18px 24px;color:#0b449e;font:500 15px/1.85 var(--mono);overflow:auto}
+#s3 table td:not(:first-child){font-family:var(--mono);font-size:13px;white-space:nowrap}
+#s3 table tr:last-child td{font-weight:650;color:var(--blue);background:#f6faff}
+@media(max-width:850px){
+ .methodLayout{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:25px}
+ .methodLayout nav{position:static;display:flex;flex-wrap:wrap;gap:9px 18px}.methodLayout nav a{font-size:13px;gap:6px}
+ .methodLayout h2{margin-bottom:16px}.methodLayout p,.methodLayout li{font-size:15px;line-height:1.79}
+ .methodLayout th,.methodLayout td{padding:10px 7px;font-size:13px}
+ .methodLayout table{min-width:0}#s3 table{min-width:402px}
+ .methodLayout pre{font-size:13px;padding:14px 13px}.methodIntro .btn{font-size:13px;padding:8px 10px}
+ .methodIntro .actions{gap:7px}.methodIntro{padding-bottom:32px}
+}

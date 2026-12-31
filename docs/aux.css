@@ -1,0 +1,25 @@
+#taskForceInfo[hidden],#pointChoices[hidden],#pointLegend[hidden],#delta[hidden],.axis[hidden],.bar[hidden],#oldLegend[hidden]{display:none!important}
+.smallSegment,#pointChoices,.taskVector{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.smallSegment{margin:14px 0 11px;font-size:12px;font-weight:550}
+.smallSegment .forceStops{flex:1}
+.taskVector{font:500 12px/1.5 var(--mono);color:#edf4ff;white-space:pre-wrap}
+#taskReset{font-size:12px;color:#b3d4ff}
+#taskForceInfo .forceStops span{color:#e0ebfb}
+#pointChoices{margin-bottom:12px;flex-wrap:wrap;gap:5px}
+#pointChoices button,#signal button{font-size:13px;min-height:30px;padding:5px 9px}
+#pointChoices .toggle{font-size:13px}
+#pointLine{font:550 12px/1.6 var(--mono);color:#16447e;background:#f0f5fc;padding:8px 12px;border-radius:8px;white-space:pre-wrap}
+#fieldMode{flex-wrap:wrap;justify-content:flex-start}
+#fieldMode button{font-size:13px}
+.replay .fingerRow canvas{cursor:crosshair}
+.analysisFold{padding:16px 0}
+.analysisFold>.caseEvidence{padding:20px 0}
+#signal{flex-wrap:wrap}
+@media(max-width:1100px){.smallSegment .forceStops span{font-size:10px}}
+@media(max-width:580px){
+ .smallSegment{display:block}.smallSegment .forceStops{margin-top:6px}
+ .smallSegment .forceStops span{font-size:9px}
+ #pointLine,.taskVector{font-size:11px;white-space:normal}
+ #signal button,#pointChoices button,#fieldMode button{font-size:12px;padding:4px 6px}
+ .smallSegment{font-size:11px}.taskVector{gap:4px}
+}

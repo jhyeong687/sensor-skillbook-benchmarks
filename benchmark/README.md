@@ -1,9 +1,22 @@
 # When a Robot Needs to Sense
-## 센서 스킬북 · 시뮬레이션 벤치마크 1.0
+## 센서 스킬북 · 시뮬레이션 벤치마크 2.0
 
 공개 조작 과제의 로봇과 성공 조건을 유지하면서 일곱 가지 관측을 같은 형식으로 요청할 수 있는 환경이다. 언어 지시와 로봇 고유 상태는 일곱 입력과 별도로 제공한다. 로봇이 받은 관측과 판정에만 쓰는 정보는 분리한다.
 
 [한국어 과제 목록](tasks.ko.csv) · [과제별 파일과 초기 조건](catalog.json) · [환경 규격](benchmark.json) · [센서 배치](kit/rig.json) · [입출력 설명](INTERFACE.ko.md) · [저장된 시연과 3D 배치도](https://jhyeong687.github.io/sensor-skillbook-benchmarks/)
+
+### 이번 버전에서 달라진 점
+
+기본 `feel_contact`는 왼쪽·오른쪽 패드의 77점마다 Fx, Fy, Fz를 뉴턴으로 담는다. [기존 스킬북](https://jhyeong687.github.io/so101-sensing-cost/bench.html)의 점 배치와 세 이웃 분배식을 유지하고 각 집게 크기에 맞췄다. Panda는 접촉 중점, M3L은 충돌 칸 중심을 쓴다. 여러 점이 같은 접촉에서 유래할 수 있다. 각 점이 독립된 실물 센서라는 뜻은 아니다.
+
+[촉각 설정 근거와 계산 예시](TACTILE.ko.md) · [수프 캔을 쥔 순간](https://jhyeong687.github.io/sensor-skillbook-benchmarks/?scene=O1&contact=1#streams) · [접촉면 추정과의 차이](https://jhyeong687.github.io/sensor-skillbook-benchmarks/#patches)
+
+| 형식 | 한 시점의 배열 | 바이트 수 | 선택 방법 |
+|---|---|---:|---|
+| `skillbook77` | 2 × 77 × 3 | 1,848 | 기본값 |
+| `pad_grid` | 2 × 32 × 32 × 3 | 24,576 | 1.0과 호환하려면 `--tactile pad_grid` 또는 `Benchmark("O1", tactile="pad_grid")` |
+
+두 형식 모두 float32이며 일곱 입력 중 한 채널이다. 바이트 예산에 영향을 주므로 향후 비교할 때 모든 조건에서 같은 형식을 써야 한다. 기존에 저장한 응답 기록은 당시 형식 그대로다.
 
 ### 설정부터 확인하기
 
@@ -12,6 +25,7 @@ Bench-Kit 폴더에서 다음 명령을 사용한다. 목록과 설정 확인은
 ```bash
 bash benchmark.sh list --selected
 bash benchmark.sh info O1
+bash benchmark.sh info O1 --tactile pad_grid
 bash benchmark.sh info S2 --demo 5
 bash benchmark.sh info Heat --layout 3 --goal 1
 bash benchmark.sh info lab
@@ -47,6 +61,10 @@ tasks = list_tasks(selected=True)
 info = describe("O1")
 print(info["profile"]["control_dt_s"], list(info["channels"]))
 ```
+
+### 저장된 값만 검산하기
+
+NumPy가 있는 Python으로 `python tests/check_touch.py`를 실행하면 시뮬레이션 시료 용기의 저장된 접촉 예시와 좌우·축·단위·호환 규격을 확인한다. 소스 저장소를 받은 경우 `python tests/verify_gallery.py ../docs`로 시연 배열도 대조할 수 있다. 설치본만 있다면 같은 버전의 페이지 폴더를 지정한다. 두 검사는 물리 엔진이나 정책을 시작하지 않는다.
 
 ### 나중에 연결할 때
 

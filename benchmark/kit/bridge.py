@@ -31,7 +31,7 @@ class Episode:
         install=attach
         if geometry=='fitted':
             if touch_backend in ('pads77','surface32') or touch_format in ('imprint','load32'):
-                raise ValueError('Use a grid backend and pad_grid for fitted geometry. Analytic imprints do not support meshes.')
+                raise ValueError('Use a grid backend with skillbook77 or pad_grid for fitted geometry. Analytic imprints do not support meshes.')
             from .fitted_geometry import attach_fitted as install,fitted
         self.domain=domain;self.protocol=protocol;self.logs=[];self.actions=[];self.finished=False
         self.fixed=('look_left','sense_heat','feel_contact','listen')
@@ -45,7 +45,7 @@ class Episode:
         if touch_backend not in ('pads77','grid8','grid16','grid32','surface32'):raise ValueError('Unknown tactile sensor')
         if touch_backend=='pads77' and touch_format!='map':raise ValueError('pads77 uses only map. Use a grid backend for summary or raw.')
         self.backend=touch_backend;self.touch_format=touch_format;self.observer=None;self.touch_opts={}
-        if touch_format not in ('map','summary','raw','wrench','imprint','load32','pad_force','pad_grid'):raise ValueError('Unknown tactile format')
+        if touch_format not in ('map','summary','raw','wrench','imprint','load32','pad_force','pad_grid','skillbook77'):raise ValueError('Unknown tactile format')
         self.directory=None if directory is None else Path(directory)
         if self.directory:
             self.directory.mkdir(exist_ok=True,parents=True)
@@ -141,6 +141,7 @@ class Episode:
                 public['surface_formats']=[] if self.geometry=='fitted' else ['imprint','load32']
                 public['optional_link_resultants']='wrench'
                 public['optional_pad_force']='pad_force'
+                public['skillbook77']='Two flat 77-point pads, local Fx/Fy/Fz in N, signed pad contacts including self.'
                 public['pad_grid']='Physical pad projection, 32 by 32, closed edges. Includes self. No housing or partner labels.'
                 if self.domain=='lab':public['lab_surface_formats']=public['surface_formats']
                 public['surface_scope']='Inner face only. Check covered and pad_force for pad contacts. Use wrench to include finger housings and hand. Angular bins may also see housing.'
@@ -167,7 +168,7 @@ class Episode:
             if not isinstance(req['touch'],dict):raise ValueError('touch must be a JSON object')
             self.touch_opts.update(req['touch'])
         if self.geometry=='fitted' and self.touch_opts.get('format') in ('imprint','load32'):
-            raise ValueError('Fitted meshes require direct projection. Use pad_grid.')
+            raise ValueError('Fitted meshes require direct projection. Use pad_grid or skillbook77.')
         if self.observer:
             buf,opts=choose(self.observer,self,self.touch_opts);buf.options(opts)
         if 'kit' in req and not (op=='begin' and mode=='B'):raise ValueError('Only B may choose its kit, at begin')
@@ -290,7 +291,7 @@ def main():
     p.add_argument('--verify')
     p.add_argument('--geometry',choices=['stock','fitted'],default='stock')
     p.add_argument('--touch',default='grid16',choices=['pads77','grid8','grid16','grid32','surface32'])
-    p.add_argument('--format',default=None,choices=['map','summary','raw','wrench','pad_force','imprint','load32','pad_grid'])
+    p.add_argument('--format',default=None,choices=['map','summary','raw','wrench','pad_force','imprint','load32','pad_grid','skillbook77'])
     a=p.parse_args()
     if a.format is None:a.format='pad_grid' if a.geometry=='fitted' else 'map'
     if a.verify:

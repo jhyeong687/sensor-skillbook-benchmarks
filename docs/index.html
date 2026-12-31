@@ -1,11 +1,11 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>When a Robot Needs to Sense · 벤치마크 세팅 · Sensor Skillbook</title><link rel="stylesheet" href="base.css?v=6493475ccb"><link rel="stylesheet" href="home.css?v=010384385c"><link rel="stylesheet" href="intro.css?v=d340d820c8"><link rel="stylesheet" href="tour.css?v=c183e9d2f6"><link rel="stylesheet" href="sync.css?v=3bbe3d2dc6"><link rel="stylesheet" href="blue.css?v=6ed9d5a92f"></head><body><a href="#main" class="skip"><span lang="ko">본문으로</span></a>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>When a Robot Needs to Sense · 벤치마크 세팅 · Sensor Skillbook</title><link rel="stylesheet" href="base.css?v=6493475ccb"><link rel="stylesheet" href="home.css?v=010384385c"><link rel="stylesheet" href="intro.css?v=d340d820c8"><link rel="stylesheet" href="tour.css?v=fc421937cb"><link rel="stylesheet" href="sync.css?v=3bbe3d2dc6"><link rel="stylesheet" href="blue.css?v=6ed9d5a92f"><link rel="stylesheet" href="forces.css?v=888d18aa5a"><meta name="description" content="공개 로봇 조작 시연의 같은 순간을 영상, 깊이, 손끝의 세 방향 힘, 열화상과 소리로 살펴본다. 센서 스킬북의 시뮬레이션 벤치마크와 설정 근거."><link rel="stylesheet" href="evidence.css?v=b8808fad40"><link rel="stylesheet" href="reading.css?v=cdd07924d7"></head><body><a href="#main" class="skip"><span lang="ko">본문으로</span></a>
     <header class="top"><div class="wrap"><a class="brand" data-local="index.html" href="index.html">Sensor Skillbook</a>
-    <nav><a class="" href="#question"><span lang="ko">연구 질문</span></a><a class="" href="#selection"><span lang="ko">선정 근거</span></a><a class="keep" href="tasks.html" data-local="tasks.html"><span lang="ko">과제 영상</span></a><a class="" href="#streams"><span lang="ko">일곱 입력</span></a><a class="" href="#tour"><span lang="ko">3D 센서 배치</span></a><a class="" href="touch.html" data-local="touch.html"><span lang="ko">촉각 뷰어</span></a><a class="" href="#install"><span lang="ko">설치</span></a></nav></div></header><main id="main"><section class="paperHeading wrap">
+    <nav aria-label="본문 바로가기"><a href="#question">연구 질문</a><a href="#streams">일곱 입력</a><a class="keep" href="tactile-method.html">촉각 원리</a><a href="#selection">과제 선정</a><a href="#tour">3D 배치</a><a href="#install">설치</a></nav></nav></div></header><main id="main"><section class="paperHeading wrap">
  <div class="eyebrow">센서 스킬북 <i>/</i> 시뮬레이션 벤치마크</div>
  <h1><span class="mainTitle">When a Robot <em>Needs to Sense</em></span><small>벤치마크 세팅</small></h1>
- <p class="abstract">공개 로봇 조작 과제에 일곱 가지 감각을 연결했다.<br>같은 동작을 영상과 깊이, 촉각, 열화상, 소리로 함께 살펴볼 수 있다.</p>
+ <p class="abstract">로봇이 필요한 순간에 감각을 골라 쓸 수 있을까? <br>공개 조작 시연의 같은 순간에 일곱 입력을 맞췄다.</p>
  <div class="actions"><a class="btn primary" href="#streams">일곱 입력 재생 <span>↓</span></a><a class="btn" href="#tour">3D 센서 배치 <span>↓</span></a><a class="btn" href="tasks.html">시연 150개 <span>↗</span></a><a class="btn" href="#install">실행 키트 <span>↓</span></a></div>
- <div class="phaseStatus"><i></i>MuJoCo 시뮬레이션 &nbsp;·&nbsp; 환경과 센서 검증 기록</div>
+ <div class="phaseStatus"><i></i>MuJoCo 시뮬레이션 &nbsp;·&nbsp; 벤치마크 구성 단계</div>
 </section>
 <section class="wrap reelGallery" id="showcase">
  <div class="flex between"><h2>공개 벤치마크 시연</h2><button id="reelsToggle"></button></div>
@@ -19,14 +19,15 @@
  <a href="touch.html?clip=20101" data-local="touch.html?clip=20101"><div><video muted playsinline loop preload="none" aria-hidden="true" data-short="fit" poster="media/preview/fit.webp"></video></div>
  <h3>핀을 홈에 끼우기 <i>↗</i></h3><p>M3L 연구의 삽입 환경</p></a>
  </div>
- <p class="stockCredit">왼쪽부터 세 장면은 LIBERO에 공개된 사람의 시연이고, 마지막은 M3L 연구의 삽입 환경에서 기록한 동작이다. 페이지에서 재생하는 것은 저장된 기록이다.</p>
+ <p class="stockCredit">처음 세 장면은 LIBERO의 사람 시연이다. 마지막은 M3L 연구의 핀 삽입 기록이다. 모두 저장한 동작을 재생한다.</p>
 </section>
 <section class="wrap motive" id="question">
  <div class="partLabel">연구 질문</div>
- <h2>한 기종에서 시작해 <em>공개 과제로 넓혔다</em></h2>
- <div class="motiveText"><p><a href="https://jhyeong687.github.io/so101-sensing-cost/">앞선 센서 스킬북 ↗</a>은 실물 로봇으로 옮길 것을 염두에 두고 SO-ARM101에 맞췄다. 목표는 로봇이 매번 모든 데이터를 받는 대신, 필요한 순간에 필요한 정보만 요청할 수 있게 하는 것이다.</p>
- <p>이번에는 여러 연구자가 같은 조건에서 이 아이디어를 시험할 수 있도록 공개 시연과 성공 기준을 갖춘 환경을 택했다. 한쪽 손가락만 닿는 순간, 가림 때문에 깊이가 비는 순간도 확인할 수 있도록 동작과 센서 시각을 맞췄다.</p></div>
- <div class="motiveDemo"><div class="motiveCopy">
+ <h2>왜 <em>공개 과제</em>로 옮겼을까?</h2>
+ <div class="motiveText"><p><a href="https://jhyeong687.github.io/so101-sensing-cost/">앞선 센서 스킬북 ↗</a>은 실물 로봇에 옮길 계획으로 SO-ARM101 한 기종에 맞췄다. 이제 다른 연구자도 같은 시연과 성공 기준으로 센서를 고르는 정책을 비교할 수 있도록 공개 벤치마크를 쓴다.</p>
+ <p>예를 들어 캔을 들어 올리기 직전에는 손끝에 힘이 실렸는지가 중요하다. 접시는 손가락 옆면으로도 밀 수 있다. 두 경우를 구분할 수 있도록 영상과 접촉 기록을 맞췄다. <strong>지금은 관측 환경을 준비하는 단계다.</strong></p></div>
+ <details class="paperFold "><summary><span>감각을 요청하는 네 가지 방법과 환경 구분</span></summary>
+<div class="unfold"><div class="motiveDemo"><div class="motiveCopy">
  <h3>캔을 쥔 직후, 다음 명령은?</h3><p>손끝에 힘이 걸렸는지 확인하고 들어 올리는 경우를 예로 들었다. 같은 동작을 하더라도 촉각을 별도 요청할지 동작 직후 받을지에 따라 요청 순서가 달라진다.</p>
  <p class="diagramNote">요청 순서를 설명하는 예시다. 이 페이지에서는 환경과 센서의 동작을 확인한다.</p>
  </div>
@@ -38,19 +39,142 @@
  <p>파란 칸은 센서 응답, 테두리 칸은 추가 요청을 뜻한다. 모든 조건에서 로봇 자체 상태를 함께 제공한다.</p>
  </div></div>
  <div class="levels">
- <div><strong>기본 환경</strong><b>LIBERO 원본 12개</b><p>원래 시연과 성공 조건을 유지했다. 온도를 바꾸기 전의 그릇 3개는 위치 대조군으로 둔다.</p><a href="#shortlist">선정한 과제 보기 ↓</a></div>
- <div><strong>다른 집게에서의 검증</strong><b>공개 핀 삽입 과제</b><p>M3L 연구에서 공개한 삽입 환경이다. 원래 촉각을 유지한 채 다섯 관측을 추가했다.</p><a href="touch.html?clip=20101">삽입 환경 보기 ↓</a></div>
+ <div><strong>기본 환경</strong><b>LIBERO 원본 12개</b><p>원래 시연과 성공 조건을 유지했다. 그릇의 위치로 목표를 정하는 세 과제는 온도 과제의 대조군이다.</p><a href="#shortlist">선정한 과제 보기 ↓</a></div>
+ <div><strong>다른 집게로 비교</strong><b>공개 핀 삽입 과제</b><p>M3L 연구에서 공개한 삽입 환경이다. 원래 촉각을 유지한 채 다섯 관측을 추가했다.</p><a href="touch.html?clip=20101">삽입 환경 보기 ↗</a></div>
  <div><strong>추가 환경</strong><b>온도 대조와 화학 실험대</b><p>같은 화면에서 온도를 바꾸고, 클릭을 놓치는 조건을 만든다. 원본과 다른 지시와 판정 조건을 명시한다.</p><a href="#heat">온도 대조 보기 ↓</a></div>
  </div>
+</div></details>
 </section>
+<section id="streams" class="wrap syncArea">
+ <div class="storyKicker">동기화한 시연 <i>/</i> 20개 장면</div>
+ <div class="syncHeader">
+  <div><h2>물체를 잡을 때 <em>어디에 힘이 실릴까?</em></h2>
+  <p>색은 누르는 힘, 화살표는 힘의 방향이다. 손끝의 한 점을 고르면 세 방향의 힘을 뉴턴(N)으로 읽을 수 있다.</p></div>
+  <label class="syncChoice"><span>시연 바꾸기</span><select id="syncPick" aria-label="관측할 시연"></select></label>
+ </div>
+ <div id="syncShort" class="syncShort" role="group" aria-label="대표적인 접촉 사례">
+   <button data-code="O1">수프 캔 <small>양쪽으로 잡기</small></button>
+   <button data-code="lab">시료 용기 <small>원통의 접촉면</small></button>
+   <button data-code="G2">접시 <small>손가락 옆면</small></button>
+   <button data-code="20101">삽입 핀 <small>좁은 파지부</small></button>
+   <button data-code="K2">책 <small>넓은 접촉면</small></button>
+ </div>
+ <div id="syncPanel" aria-busy="true">
+  <div class="syncBar">
+   <div class="seg" id="syncProfile"><button data-id="stock" aria-pressed="true">원본 충돌 형상</button><button data-id="fitted" aria-pressed="false">보정 충돌 형상</button></div>
+   <span class="syncHz" id="syncHz"></span>
+   <div class="syncTargets"><button type="button" id="syncQuick" aria-controls="syncVideo">재생</button><button id="syncStart" type="button">처음부터</button><button type="button" class="syncJump" id="syncJump">접촉 순간으로 ↘</button></div>
+  </div>
+  <div class="syncBody">
+   <div class="syncViews">
+    <div class="syncPair"><span><b>1</b> 외부 A</span><span><b>2</b> 외부 B</span></div>
+    <div class="syncMap" id="syncMap">
+     <video muted playsinline preload="none" id="syncVideo" aria-label="시뮬레이션 외부, 손목과 깊이 영상"></video>
+     <canvas width="1280" height="1280" id="syncOverlay" aria-hidden="true"></canvas>
+     <div id="syncLoading" role="status">같은 시점의 기록을 불러오는 중</div>
+    </div>
+    <div class="syncPair"><span><b>3</b> 손목</span><span><b>4</b> 깊이 <small id="syncDepth"></small></span></div>
+    <div class="projectionBar">
+     <label class="syncMarks"><input id="syncMarks" type="checkbox" checked>영상 표시</label>
+     <div class="seg" id="syncProjection" aria-label="영상에 겹쳐 볼 신호"><button data-id="sum" aria-pressed="true">합력</button><button data-id="many">측정점별</button><button data-id="position">위치만</button></div>
+    </div>
+    <div class="syncKey"><span><i></i>왼쪽 패드</span><span><i></i>오른쪽 패드</span><span><i></i>손가락 몸체·손바닥</span></div>
+    <div id="syncTiming"></div>
+   </div>
+   <div class="syncRight">
+    <div class="syncRow"><div><b>5</b> 손끝 촉각</div><div class="seg" id="syncAxis"><button data-id="n" aria-pressed="true">압축력 Fz</button><button data-id="shear" aria-pressed="false">전단력</button></div></div>
+    <div class="seg" id="syncSensor"><button data-id="skill" aria-pressed="true">스킬북 77점</button><button data-id="cells">충돌 32×32</button><button data-id="patch">접촉면 추정</button><button data-id="native" hidden>각도 지도</button></div>
+    <div class="syncPads">
+     <figure><figcaption><span>왼쪽</span><strong id="syncForce0">—</strong></figcaption><canvas tabindex="0" role="img" width="640" height="640" id="syncLeft" aria-label="왼쪽 패드. 방향키로 측정점 선택"></canvas><div id="syncVector0" class="netForces"></div></figure>
+     <figure><figcaption><span>오른쪽</span><strong id="syncForce1">—</strong></figcaption><canvas tabindex="0" role="img" width="640" height="640" id="syncRight" aria-label="오른쪽 패드. 방향키로 측정점 선택"></canvas><div id="syncVector1" class="netForces"></div></figure>
+    </div>
+    <div class="forceOptions"><div class="seg" id="syncView"><button data-id="oblique" aria-pressed="true">입체</button><button data-id="front">정면</button></div><label class="syncMarks"><input type="checkbox" id="syncVectors" checked>힘 벡터</label><label class="syncMarks" id="syncShowHits"><input type="checkbox" id="syncHits">충돌점 +</label></div>
+    <div class="forceUnits"><span id="syncScaleTitle">점 하나의 Fz (N)</span><span id="syncMinus"><i></i>음수</span></div>
+    <div class="forceStops" id="syncScale"></div>
+    <div id="syncCell"><span id="syncPoint">측정점 선택</span><span id="syncValues"></span><button type="button" id="syncProof" aria-haspopup="dialog">계산 보기</button><button id="syncAuto" type="button" aria-label="가장 큰 힘이 걸린 점 자동 선택">최대점</button></div>
+    <p id="syncRange" hidden></p>
+    <p class="forceMode" id="syncMode"></p>
+    <div class="syncMini">
+     <figure><figcaption><span><b>6</b> 열화상</span><strong id="syncTemp">—</strong></figcaption><canvas id="syncHeat" width="320" height="240" aria-label="가상 열화상"></canvas><div class="syncLegend"><span>14°</span><i></i><span>36°C</span></div></figure>
+     <figure><figcaption><span><b>7</b> 소리</span><button id="syncSound" type="button" aria-pressed="false">소리 켜기</button></figcaption><canvas id="syncWave" width="480" height="360" aria-label="지난 0.25초의 합성 소리"></canvas><div class="syncLegend"><span>−250 ms</span><span id="syncWaveStat"></span><span>현재</span></div></figure>
+    </div>
+   </div>
+  </div>
+  <div class="syncExplain"><div><span id="syncTrack"></span><div id="syncOutside"></div></div><span id="syncCheck"></span></div>
+  <div class="contactTime">
+   <div class="clockLegend"><span>패드 L</span><span>패드 R</span><span>그 밖의 손</span><span>자체 접촉</span></div>
+   <div class="timelineBox"><canvas id="syncTimeline" width="2048" height="90" aria-label="접촉 구간을 표시한 시간축. 아래 슬라이더로 시점 선택"></canvas><i id="syncCursor"></i></div>
+  </div>
+  <div class="syncTime">
+   <button id="syncPlay" class="syncAction" type="button">재생</button><button id="syncPrev" type="button" aria-label="촉각 한 시점 뒤로">−1</button><button id="syncNext" type="button" aria-label="촉각 한 시점 앞으로">+1</button>
+   <input id="syncSeek" type="range" min="0" max="1" value="0" step="1" aria-label="촉각 시점">
+   <output id="syncClock">0.000 s</output>
+   <select aria-label="재생 속도" id="syncRate"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+  </div>
+ </div>
+ <p id="syncStory"></p>
+ <details class="syncNotes"><summary>측정 시각·단위와 화살표 읽는 법</summary>
+  <div><p id="syncResolution"></p><p id="syncAges"></p></div>
+  <div><p id="syncForceScale"></p><p>색은 점 하나에 걸린 힘을 나타낸다. 모든 장면에서 같은 색 눈금을 쓴다. 눈금 사이에서는 색이 점차 바뀌고 100 N부터는 마지막 색으로 표시한다. 압축력은 패드 안쪽으로 눌리는 방향이 양수이며 반대 부호는 보라색이다. 전단력 색은 각 점에서 √(Fx²+Fy²)로 계산한다. 맨 위의 |ΣT|는 패드 전체에서 Fx와 Fy를 먼저 더한 뒤 크기를 구한다. 반대 방향의 힘은 상쇄될 수 있다.</p></div>
+  <div><p>입체 화살표는 세 성분을 투영한다. 정면은 평면에 평행한 두 성분만 그린다. 작은 힘도 비교할 수 있도록 길이는 asinh(힘의 크기 / 0.16 N)에 비례하며 20 N에서 제한한다. 촘촘한 곳에서는 가까운 화살표 중 큰 힘을 먼저 표시한다. 숫자는 원래 값이다.</p>
+  <p>영상의 합력은 접촉력 크기로 가중한 부위별 중심에서 시작한다. 측정점별 화살표는 77점 위치에서 시작한다. 길이는 합력 3 mm/N, 개별 8 mm/N로 환산하고 각각 60 mm, 40 mm에서 제한한 뒤 카메라에 투영한다. 시선과 나란하면 짧아지며 가려진 위치도 표시한다. 화면 경계를 벗어나는 화살표는 길이를 줄여 표시한다.</p></div>
+  <div><p>열화상은 가상 온도, 소리는 충돌과 접촉력 변화를 근사한 모노 신호다. 파형은 직전 최대 250 ms를 1 ms 단위로 요약한다. 작은 소리가 보이도록 16비트 진폭에 asinh(진폭 / 32)를 적용했다. 숫자는 같은 구간의 변환 전 피크 레벨(dBFS)이다. 깊이는 가까우면 연두색, 멀면 남색이다. 검은 칸은 유효한 깊이가 없다.</p><p>접촉 표시와 물체 이름은 사람이 대조하는 용도다. 정책에 전달되는 영상에는 화살표가 없다. 이 페이지의 영상은 저장된 센서 기록을 웹용으로 압축했다.</p></div>
+ </details>
+ <div class="syncLinks"><a id="syncDetail" href="tasks.html?case=O1">이 과제의 다른 시연 ↗</a><a id="syncRig" href="#tour">선택한 장면을 3D로 보기 ↓</a><a href="#registration">접촉 위치 검증 ↓</a><a href="tactile-method.html">촉각 설정 근거 ↗</a><a id="syncPermalink" href="#streams">이 시점 링크 ↗</a><button id="syncDownload">현재 힘 배열 저장 ↓</button></div>
+ <dialog id="calcDialog" aria-labelledby="calcTitle">
+  <div class="calcInner">
+   <div class="calcTop"><span class="partLabel" id="calcTag"></span><button id="calcClose" type="button" autofocus>닫기</button></div>
+   <h3 id="calcTitle"></h3><p id="calcMeta"></p>
+   <div id="calcResult"></div>
+   <p id="calcReason"></p><div id="calcList"></div>
+   <p id="calcNote"></p><a id="calcJump" href="tactile-method.html#s3">좌표와 계산식 확인 ↗</a>
+  </div>
+ </dialog>
+</section>
+<section class="evidence wrap" id="patches">
+ <div class="partLabel">손끝 한쪽을 확대하면</div>
+ <h2>왜 물체 모양이 <em>그대로 보이지 않을까?</em></h2>
+ <p class="exLede">로봇이 집은 물체 중 패드에 닿은 부분만 힘을 전달한다. 시뮬레이터가 힘을 계산한 점과 패드에 힘을 나눈 결과, 두 표면이 겹친 영역은 서로 다르다.</p>
+ <div class="exBar"><div class="seg" id="exampleChoice"><button data-id="lab" aria-pressed="true">시료 용기</button><button data-id="O1">수프 캔</button><button data-id="K2">책</button><button data-id="G2">접시</button></div><span id="exampleWhen"></span></div>
+ <div class="exPanels">
+ <figure><figcaption>충돌 위치 <span id="countSource"></span></figcaption><canvas id="drawingSource" width="600" height="600" aria-label="접촉점의 위치"></canvas><p>물리 엔진이 힘을 계산한 곳</p></figure>
+ <figure><figcaption>스킬북 77점 <span id="countMap"></span></figcaption><canvas id="drawingMap" width="600" height="600" aria-label="스킬북 측정점의 힘"></canvas><p>기본 촉각 입력 · 한 점에 세 방향의 힘</p></figure>
+ <figure><figcaption>접촉면 추정 <span id="countFace"></span></figcaption><canvas id="drawingFace" width="600" height="600" aria-label="형상으로 추정한 힘의 분포"></canvas><p>기하학적 겹침을 이용한 설명용 그림</p></figure>
+ </div>
+ <div class="exLegend"><span>압축력 (N)</span><div class="forceStops" id="exampleScale"></div></div>
+ <p class="exRead" id="exampleCaption" aria-live="polite"></p>
+ <div class="syncLinks"><a id="exampleLink" href="index.html?scene=lab&amp;contact=1#streams">같은 순간의 영상과 촉각 ↗</a><a id="methodLink" href="tactile-method.html">촉각을 설정한 근거와 계산 방법 ↗</a></div>
+</section>
+<div class="methodPeek wrap">
+ <div><h3>77점으로 나눠도 힘의 합은 같을까?</h3>
+ <p>Panda의 기존 기록 848개에서 각 패드의 세 축을 따로 더했다. 원래 힘과의 차이는 최대 <b>0.000042 N</b>이었다. 이 검사는 계산 과정에서 힘이 보존되는지만 확인한다.</p></div>
+ <a class="btn" href="tactile-method.html">공식과 검산 기록 ↗</a>
+</div>
+<details class="paperFold outer"><summary><span>충돌점이 화면 속 물체와 일치하는지 확인한 방법<small>원본과 충돌 형상 보정판의 차이</small></span></summary>
+<div class="unfold"><section id="registration" class="wrap register">
+ <div class="storyKicker">기준 격자 검증 <i>/</i> LIBERO 130개 과제</div>
+ <h2>물리 엔진의 접촉점과 <em>보이는 표면</em></h2>
+ <p>시뮬레이터는 물체를 그릴 때와 충돌을 계산할 때 서로 다른 모양을 쓸 수 있다. 그래서 패드의 어느 칸에 힘이 들어왔는지, 물체 쪽 접촉점이 눈에 보이는 표면 근처에 있는지를 따로 확인했다.</p>
+ <div class="registerGrid">
+  <article><h3>패드의 힘을 제대로 모았나?</h3><strong>0 <small>/ 414,120회 불일치</small></strong>
+  <p>265개 시연에서 100Hz로 양쪽 패드를 따로 읽었다. 기존 각도 지도는 손가락 옆면이 섞이거나 끝부분이 빠져 패드 합력과 5,898번 차이가 났다. 기준 격자는 패드에 작용한 힘만 모아 32×32칸에 더했다. 이 비교는 77점으로 옮기기 전의 기록이다.</p>
+  <p>각 축에서 0.0001N을 넘는 차이를 불일치로 셌다. 서로 닿은 두 패드의 힘도 포함한다. 강체에서 계산한 점별 힘으로 실제 피부의 압력 분포를 알 수는 없다.</p></article>
+  <article><h3>물체의 표면과 얼마나 떨어졌나?</h3><strong>2.99 <small>mm</small> → 0.82 <small>mm</small></strong>
+  <p>외부 물체에 닿은 패드 접촉점에서 같은 물체의 가장 가까운 시각 표면까지 잰 거리의 95백분위다. 원본은 287,309점, 손과 닿는 형상을 보정한 버전은 151,257점이다. 최댓값은 각각 8.76mm와 2.04mm였다.</p>
+  <p>같은 명령으로 재생해도 265개 중 42개는 종료 판정이 바뀌었다. 두 분포는 서로 다른 궤적에서 나온 값이다. 공개 데이터와 비교할 때는 원본 물리를 기본으로 두고, 보정판은 따로 선택한다.</p></article>
+ </div>
+ <div class="syncLinks"><a href="readings/registration/runs.csv" download>원본과 보정판 265개 기록 ↓</a><a href="readings/registration/extension.csv" download>온도 대조·실험대 기록 ↓</a><a href="readings/registration/stream_checks.csv">일곱 입력 동기화 기록 ↗</a><a href="readings/registration/summary.json">집계 기준과 수치 ↗</a></div>
+</section>
+
+</div></details>
 <section class="designSection" id="selection"><div class="wrap">
  <div class="partLabel">벤치마크 선정</div>
  <div class="designHeading"><h2><span lang="ko">왜 <em>LIBERO</em>를 골랐나</span></h2>
  <p><a href="https://libero-project.github.io/main.html">LIBERO ↗</a>는 로봇이 문장으로 받은 지시에 따라 물체를 옮기거나 서랍을 여는 공개 시뮬레이션 벤치마크다. 130개 과제에 사람의 조작 시연과 성공 조건이 있어 같은 동작에서 센서만 바꿔 비교할 수 있다.</p></div>
  <div class="basis">
- <article><b>01</b><h3><span lang="ko">같은 동작을 재생할 수 있다</span></h3><p><span lang="ko">공개 HDF5에서 모델·시작 상태·동작을 읽는다. 재생할 때만 관측기를 붙여 원래 카메라와 성공 조건을 지킨다. 130개 과제의 265개 시연에서 센서 유무에 따른 물리 상태가 일치했다.</span></p><a href="tasks.html#all" data-local="tasks.html#all"><span lang="ko">호환성 기록</span> ↗</a></article>
- <article><b>02</b><h3><span lang="ko">센서가 필요 없는 경우도 있다</span></h3><p><span lang="ko">집기만 모으면 양쪽 패드 접촉을 늘 좋은 신호로 착각할 수 있다. 밀기·서랍·회전문을 같이 넣어 그 규칙이 언제 깨지는지 본다. 시각이 충분한 과제도 따로 남긴다.</span></p><a href="tasks.html?case=G2" data-local="tasks.html?case=G2"><span lang="ko">밀기 대조군</span> ↗</a></article>
- <article><b>03</b><h3><span lang="ko">다른 로봇으로 범위를 넓힌다</span></h3><p><span lang="ko">SO-ARM101에서 쓴 관측 요청 규칙을 판다 로봇팔에 적용한다. 맥에서 MuJoCo를 실행해 원래 장면을 유지한 채, 카메라·손끝과 모델 사이에서 오가는 요청을 기록할 수 있다.</span></p><a href="#scope"><span lang="ko">각 환경의 역할</span> ↓</a></article>
+ <article><b>01</b><h3><span lang="ko">같은 동작을 재생할 수 있다</span></h3><p><span lang="ko">사람이 조작한 기록의 시작 상태와 동작을 그대로 쓴다. 기존 시연 265개에서 센서를 추가하기 전과 후의 로봇·물체 상태가 일치했다.</span></p><a href="tasks.html#all" data-local="tasks.html#all"><span lang="ko">호환성 기록</span> ↗</a></article>
+ <article><b>02</b><h3><span lang="ko">쥘 때와 밀 때를 비교할 수 있다</span></h3><p><span lang="ko">캔을 들어 올릴 때와 달리 접시를 밀 때는 두 손끝에 힘이 없어도 된다. 서랍과 문도 넣어 양쪽 접촉이 언제 필요한지 살핀다.</span></p><a href="tasks.html?case=G2" data-local="tasks.html?case=G2"><span lang="ko">밀기 대조군</span> ↗</a></article>
+ <article><b>03</b><h3><span lang="ko">다른 로봇에도 같은 규칙을 쓴다</span></h3><p><span lang="ko">SO-ARM101에서 쓴 센서 요청 규칙을 Panda 로봇팔에 적용한다. 맥에서도 MuJoCo로 장면을 재생하고 요청 시점과 용량을 기록할 수 있다.</span></p><a href="#scope"><span lang="ko">각 환경의 역할</span> ↓</a></article>
  </div>
  <div class="rationaleMore"><details><summary><span lang="ko">다른 벤치마크와 비교하면</span></summary>
  <div class="altList">
@@ -60,13 +184,16 @@
  <article><a href="https://github.com/carlosferrazza/tactile_envs">M3L ↗</a><p><span lang="ko">정밀 삽입에 공개된 촉각 지도가 있어 함께 채택했다. LIBERO에 붙인 센서로만 결론을 내리지 않도록 손과 지도가 다른 별도 환경을 쓴다.</span></p></article>
  </div></details></div>
  <div class="shortlist" id="shortlist"><div class="partLabel">과제 선정</div><h2><span lang="ko">130개 중 <em>12개 과제와 3개 대조군</em></span></h2>
- <p><span lang="ko">LIBERO의 공식 4개 과제군 중 LIBERO-100을 90과 10으로 나눠 총 5개 실행 묶음을 사용했다. 같은 물체나 목적지를 공유하는 쌍을 먼저 골랐다. 어떤 손동작에 어떤 정보가 필요한지, 작업 단계가 바뀌면 요청도 바뀌는지 살피도록 밀기·당기기와 여러 단계의 과제를 더했다. 이 표본의 점수는 LIBERO 전체 점수와 구분한다.</span></p>
+ <p><span lang="ko">같은 물체나 목적지를 공유하는 과제를 묶었다. 단순 집기부터 밀기와 당기기, 여러 단계에 걸친 동작까지 손끝에 힘이 실리는 방식이 달라진다. 아래 표본은 LIBERO 전체를 대표하지 않는다.</span></p>
  <div class="designPicks" id="designPicks"></div>
  <div class="pairSection"><div class="pairRead"><div id="focusFamily"></div><h3 id="focusQuestion"></h3><p id="focusReason"></p><p id="focusCaveat"></p><a class="btn primary" id="focusMore" href="tasks.html"><span lang="ko">시연과 판정 기준</span> ↗</a></div><div id="pairedClips"></div></div>
- <div class="rowTitle"><b><span lang="ko">선정한 15개 전체</span></b><span><span lang="ko">과제명을 누르면 해당 시연이 열린다.</span></span></div>
+ <details class="paperFold "><summary><span>선정한 과제 15개와 시연 보기</span></summary>
+<div class="unfold"><div class="rowTitle"><b><span lang="ko">15개 과제 · 5개 실행 묶음</span></b><span><span lang="ko">LIBERO-100은 90개와 10개로 나눴다. 과제명을 누르면 시연이 열린다.</span></span></div>
  <div id="taskIndex"></div>
- </div>
- <section id="setup" class="connection">
+ </div></details>
+</div>
+ <details class="paperFold "><summary><span>관측기를 붙이면 원래 동작이 달라질까?<small>LIBERO 시연 265개에서 상태와 판정 대조</small></span></summary>
+<div class="unfold"><section id="setup" class="connection">
  <div class="partLabel">구현 방식</div>
  <h2>원본에 센서를 붙이면 <em>동작이 바뀔까?</em></h2>
  <p class="setupLead">수프 캔을 집는 같은 시연을 두 번 재생했다. 한쪽은 기존 상태를 기록하고 다른 쪽은 센서도 함께 읽었다. 움직임이 달라지면 센서의 효과를 비교하기 어렵기 때문이다.</p>
@@ -83,137 +210,84 @@
  </div>
  <div class="checkline"><span>O1 · 시연 0 &nbsp; / &nbsp; 영상 세 개와 손목 깊이를 맞춰 놓고 왼쪽에는 외부 A를 크게 표시했다.</span><a href="tasks.html?case=O1" data-local="tasks.html?case=O1">시점별로 살펴보기 ↗</a></div>
  </section>
- <div id="scope" class="scope"><h3><span lang="ko">일곱 가지 관측을 어디에서 검증할까?</span></h3>
+ </div></details>
+<details class="paperFold "><summary><span>과제별로 어떤 신호를 비교할까?<small>일곱 입력의 역할과 대조 조건</small></span></summary>
+<div class="unfold"><div id="scope" class="scope"><h3><span lang="ko">일곱 가지 관측을 어디에서 검증할까?</span></h3>
  <p><span lang="ko">어떤 센서를 쓸 수 있는지와 그 센서가 도움이 되는지는 별개다. 기본 로봇 상태는 공통으로 제공하고, 각 과제에서 정보를 더 얻을 수 있는 신호와 대조용 신호를 구분한다.</span></p>
  <div class="scroll"><table id="roleMatrix"></table></div>
  <div class="matrixLegend"><span><i class="use"></i> <span lang="ko">검증할 주요 신호</span></span><span><i class="ctrl"></i> <span lang="ko">사용 가능·대조</span></span></div>
  <p class="matrixNote"><span lang="ko">공개 LIBERO의 열화상에는 배경과 로봇 온도만 가정했다. 스토브를 켰다고 열 정답을 주지 않는다. 삽입 환경에는 원래의 외부 영상과 촉각에 다섯 채널을 추가했다. 기본 설정은 일곱 입력 전체이며 필요한 것만 요청할 수도 있다.</span></p></div>
+</div></details>
 </div></section>
-<nav class="shelf"><div class="wrap"><a href="#assay"><i>01</i> <span lang="ko">화학 실험</span></a><a href="#touch"><i>02</i> <span lang="ko">손끝 촉각</span></a><a href="#heat"><i>03</i> <span lang="ko">열화상</span></a><a href="#rig"><i>04</i> <span lang="ko">센서 배치</span></a><a href="#install"><i>05</i> 설치와 사용법</a><a href="#stock"><i>06</i> <span lang="ko">원본 호환성</span></a></div></nav>
-<section id="streams" class="wrap syncArea">
- <div class="storyKicker">동기화한 시연 <i>/</i> 20개 장면</div>
- <div class="syncHeader">
-  <div><h2>로봇이 움직일 때 <em>어디가 닿았을까?</em></h2>
-  <p>같은 동작 시점의 일곱 입력을 맞춰 봤다. 화면에서 접촉 위치를 따라가고, 손끝의 한 칸을 짚어 힘을 읽어 보자.</p></div>
-  <label class="syncChoice"><span>시연 바꾸기</span><select id="syncPick" aria-label="관측할 시연"></select></label>
- </div>
- <div id="syncPanel" aria-busy="true">
-  <div class="syncBar">
-   <div class="seg" id="syncProfile"><button data-id="stock" aria-pressed="true">원본 충돌 형상</button><button data-id="fitted" aria-pressed="false">보정 충돌 형상</button></div>
-   <div class="seg" id="syncSensor" hidden><button data-id="cells" aria-pressed="true">실제 충돌 칸</button><button data-id="native">원본 각도 지도</button></div>
-   <label class="syncMarks"><input id="syncMarks" type="checkbox" checked>접촉 위치 표시</label>
-   <button type="button" class="syncJump" id="syncJump">접촉 순간으로 ↘</button>
-  </div>
-  <div class="syncBody">
-   <div class="syncViews">
-    <div class="syncPair"><span><b>1</b> 외부 A</span><span><b>2</b> 외부 B</span></div>
-    <div class="syncMap" id="syncMap">
-     <video muted playsinline preload="none" id="syncVideo" aria-label="시뮬레이션 외부, 손목과 깊이 영상"></video>
-     <canvas width="1024" height="1024" id="syncOverlay" aria-hidden="true"></canvas>
-     <div id="syncLoading" role="status">같은 시점의 기록을 불러오는 중</div>
-    </div>
-    <div class="syncPair"><span><b>3</b> 손목</span><span><b>4</b> 깊이 <small id="syncDepth"></small></span></div>
-   </div>
-   <div class="syncRight">
-    <div class="syncRow"><div><b>5</b> 손끝 촉각</div><div class="seg" id="syncAxis"><button data-id="n" aria-pressed="true">수직력</button><button data-id="shear" aria-pressed="false">전단력</button></div></div>
-    <div class="syncPads">
-     <figure><figcaption><span>왼쪽</span><strong id="syncForce0">—</strong></figcaption><canvas tabindex="0" role="img" width="448" height="448" id="syncLeft" aria-label="왼쪽 접촉 칸. 화살표 키로 비교"></canvas></figure>
-     <figure><figcaption><span>오른쪽</span><strong id="syncForce1">—</strong></figcaption><canvas tabindex="0" role="img" width="448" height="448" id="syncRight" aria-label="오른쪽 접촉 칸. 화살표 키로 비교"></canvas></figure>
-    </div>
-    <div id="syncCell">패드를 누르면 그 칸의 힘을 확인할 수 있다.</div>
-    <div class="syncMini">
-     <figure><figcaption><span><b>6</b> 열화상</span><strong id="syncTemp">—</strong></figcaption><canvas id="syncHeat" width="320" height="240" aria-label="가상 열화상"></canvas><div class="syncLegend"><span>14°</span><i></i><span>36°C</span></div></figure>
-     <figure><figcaption><span><b>7</b> 소리</span><button id="syncSound" type="button" aria-pressed="false">소리 켜기</button></figcaption><canvas id="syncWave" width="480" height="360" aria-label="지난 0.25초의 합성 소리"></canvas><div class="syncLegend"><span>−250 ms</span><span>현재</span></div></figure>
-    </div>
-   </div>
-  </div>
-  <div class="syncTime">
-   <button id="syncPlay" class="syncAction" type="button">재생</button><button id="syncPrev" type="button" aria-label="한 프레임 뒤로">−1</button><button id="syncNext" type="button" aria-label="한 프레임 앞으로">+1</button>
-   <input id="syncSeek" type="range" min="0" max="1" value="0" step="1" aria-label="동작 프레임">
-   <output id="syncClock">0.000 s</output>
-   <select aria-label="재생 속도" id="syncRate"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
-  </div>
-  <div class="syncExplain"><span id="syncTrack"></span><span id="syncCheck"></span></div>
- </div>
- <div class="syncKey"><span><i></i>왼쪽 패드</span><span><i></i>오른쪽 패드</span><span><i></i>그 밖의 손 부위</span><span>표시는 접촉력 크기로 가중한 위치를 영상에 투영한 값이다. 물체에 가린 점도 표시한다.</span></div>
- <p id="syncStory"></p>
- <details class="syncNotes"><summary>기록의 단위와 비교 방법</summary>
-  <div><p id="syncResolution"></p><p id="syncAges"></p></div>
-  <div><p id="syncForceScale"></p><p>영상은 웹용 압축본이다. 열화상은 고정 색상으로, 깊이는 가까우면 연두색, 멀면 남색으로 표시했다. 깊이 0은 유효하지 않은 값이므로 검게 둔다. 마이크는 충돌과 접촉력 변화를 근사한 가상 모노 신호다. 파형은 직전 250ms를 1ms 단위로 요약한다.</p></div>
- </details>
- <div class="syncLinks"><a id="syncDetail" href="tasks.html?case=O1">이 과제의 다른 시연 ↗</a><a id="syncRig" href="#tour">선택한 장면을 3D로 보기 ↓</a><a href="#registration">접촉 위치 검증 보기 ↓</a></div>
-</section>
-
-<section id="registration" class="wrap register">
- <div class="storyKicker">접촉 위치 확인 <i>/</i> LIBERO 130개 과제</div>
- <h2>패드에 기록된 힘은 <em>어디서 왔을까?</em></h2>
- <p>시뮬레이터는 물체를 그릴 때와 충돌을 계산할 때 서로 다른 모양을 쓸 수 있다. 그래서 패드의 어느 칸에 힘이 들어왔는지, 물체 쪽 접촉점이 눈에 보이는 표면 근처에 있는지를 따로 확인했다.</p>
- <div class="registerGrid">
-  <article><h3>패드의 힘을 제대로 모았나?</h3><strong>0 <small>/ 414,120회 불일치</small></strong>
-  <p>265개 시연에서 100Hz로 양쪽 패드를 따로 읽었다. 기존 각도 지도는 손가락 옆면이 섞이거나 끝부분이 빠져 패드 합력과 5,898번 차이가 났다. 새 방식은 패드에 작용한 접촉만 모아 32×32칸에 직접 더했다.</p>
-  <p>각 축에서 0.0001N을 넘는 차이를 불일치로 셌다. 서로 닿은 두 패드의 힘도 포함한다. 강체에서 계산한 점별 힘으로 실제 피부의 압력 분포를 알 수는 없다.</p></article>
-  <article><h3>물체의 표면과 얼마나 떨어졌나?</h3><strong>2.99 <small>mm</small> → 0.82 <small>mm</small></strong>
-  <p>외부 물체에 닿은 패드 접촉점에서 같은 물체의 가장 가까운 시각 표면까지 잰 거리의 95백분위다. 원본은 287,309점, 손과 닿는 형상을 보정한 버전은 151,257점이다. 최댓값은 각각 8.76mm와 2.04mm였다.</p>
-  <p>같은 명령으로 재생해도 265개 중 42개는 종료 판정이 바뀌었다. 두 분포는 서로 다른 궤적에서 나온 값이다. 공개 데이터와 비교할 때는 원본 물리를 기본으로 두고, 보정판은 따로 선택한다.</p></article>
- </div>
- <div class="syncLinks"><a href="readings/registration/runs.csv" download>원본과 보정판 265개 기록 ↓</a><a href="readings/registration/extension.csv" download>온도 대조·실험대 기록 ↓</a><a href="readings/registration/stream_checks.csv">일곱 입력 동기화 기록 ↗</a><a href="readings/registration/summary.json">집계 기준과 수치 ↗</a></div>
-</section>
-
 <section class="wrap whyBench" id="extensions">
  <div class="storyKicker">환경을 나눈 이유</div>
  <h2>LIBERO에서 <em>어떤 정보가 빠질까?</em></h2>
  <div>
  <article><img src="figures/models/20101-close.webp" alt="핀과 홈을 마주 본 M3L의 두 손가락" loading="lazy">
- <h3>이미 촉각이 있는 집게도 살핀다</h3>
- <p><a href="https://arxiv.org/abs/2311.00924">M3L</a>은 영상과 촉각의 일부를 가리고 함께 복원하는 학습법이다. 이 연구에서 공개한 <a href="https://github.com/carlosferrazza/tactile_envs">핀 삽입 환경</a>을 가져왔다. 로봇은 핀을 쥔 채 시작한다. 구멍의 가장자리에 부딪히면 영상에서 잘 보이지 않는 힘의 변화가 손끝에 나타난다.</p>
- <p>원래 카메라와 양손 촉각을 보존하고 보조 시점·손목·깊이·열화상·소리를 붙였다. 22ms마다 두 패드를 읽어 원래 각도별 지도와 실제 충돌 칸을 비교할 수 있다. 집게와 동작 주기가 달라 LIBERO와 분리했다.</p>
+ <h3>다른 집게로 비교하는 M3L 핀 삽입</h3>
+ <p><a href="https://arxiv.org/abs/2311.00924">M3L</a>(Masked Multimodal Learning)은 영상과 촉각의 일부를 가리고 함께 복원하는 학습법이다. 이 연구의 <a href="https://github.com/carlosferrazza/tactile_envs">핀 삽입 환경</a>을 가져왔다. 로봇은 핀을 쥔 채 시작한다. 구멍의 가장자리에 부딪히면 영상에서 잘 보이지 않는 힘의 변화가 손끝에 나타난다.</p>
+ <p>원래 영상과 촉각을 보존하고 보조 시점·손목·깊이·열화상·소리를 더했다. 촉각은 22 ms마다 충돌 칸의 힘을 77점에 나눈다. 집게와 동작 주기가 달라 LIBERO와 분리한다. <a href="touch.html?clip=20101">핀 삽입 자세히 보기 ↗</a></p>
  </article>
  <article><img src="figures/rig-reverse.webp" alt="시료와 측정대를 위에서 내려다보는 센서 배치" loading="lazy">
  <h3>온도가 꼭 필요한 조건을 따로 만든다</h3>
- <p>LIBERO의 그릇은 지시문에 위치가 적혀 있어 온도를 몰라도 고를 수 있다. 그래서 같은 초기 화면에서 따뜻한 그릇만 바꾸는 대조 조건을 만들었다. 실험대에서는 한 걸음 더 나아가 버튼을 눌렀을 때 온도 상승이 멈추는 순간을 찾는다.</p>
- <p>이 두 장면은 추가 과제다. 실험대의 온도 변화와 클릭은 가상 신호다. 용액의 실제 화학 반응이나 실물 센서의 정확도를 재현하지 않는다.</p>
+ <p>LIBERO의 그릇은 지시문에 위치가 적혀 있어 온도를 몰라도 고를 수 있다. 그래서 같은 초기 화면에서 따뜻한 그릇만 바꾸는 대조 조건을 만들었다. 실험대에서는 버튼을 눌렀을 때 온도 상승이 멈추는 순간을 찾는다.</p>
+ <p>두 과제는 직접 추가했다. 온도와 클릭 소리는 합성 신호다. <a href="#heat">온도 바꾸기 ↓</a>　<a href="#assay">실험대 보기 ↓</a></p>
  </article>
  </div>
- <p><b>블렌더를 쓴 이유</b>　로봇 카메라는 자신이 어디에 달렸는지 보여줄 수 없다. 처음에는 새로 만든 실험대의 용기와 센서 위치를 설명하려고 별도 모델을 만들었다. 같은 방식으로 아래 20개 장면의 장착 위치를 볼 수 있다. 이 모델은 설명용이며, 센서 입력은 MuJoCo에서 생성한다.</p>
+ <p><b>블렌더를 쓴 이유</b>　로봇 시점으로는 카메라 자체의 위치를 보기 어렵다. 실험대에서 시작해 20개 장면의 로봇 자세와 센서 좌표를 블렌더로 옮겼다. 배치도는 설명용이고 로봇이 받는 영상은 MuJoCo에서 만든다.</p>
 </section>
 
-<section id="tour" aria-label="스크롤로 살펴보는 센서 배치">
+<section id="tour" aria-label="자동 회전하는 센서 배치도">
   <div class="tourPin">
    <div class="tourShell wrap">
     <div class="tourHeading"><div><div class="partLabel">가상 센서 배치도</div><h2>로봇과 물체 사이, <em>일곱 가지 관측</em></h2></div>
     <label class="tourSelect"><span>장면</span><select id="tourSelect" aria-label="배치도를 볼 과제"></select></label></div>
+    <div class="spinIntro"><p>시연의 한 순간을 고정하고 카메라를 돌렸다. 장면을 고른 뒤 센서를 누르면 장착 위치와 이유를 볼 수 있다.</p><button type="button" aria-pressed="true" id="spinMode">전체 회전 멈춤</button></div>
+    <div class="spinGallery" role="group" aria-label="대표 장면 네 가지"><button type="button" data-scene="G2" aria-pressed="false"><video muted playsinline loop preload="none" aria-hidden="true" poster="media/turntables/G2.jpg" data-path="media/turntables/G2.mp4"></video><span><strong>접시 밀기</strong><small>LIBERO</small></span></button><button type="button" data-scene="Heat" aria-pressed="false"><video muted playsinline loop preload="none" aria-hidden="true" poster="media/turntables/Heat.jpg" data-path="media/turntables/Heat.mp4"></video><span><strong>따뜻한 그릇 찾기</strong><small>온도 대조</small></span></button><button type="button" data-scene="20101" aria-pressed="false"><video muted playsinline loop preload="none" aria-hidden="true" poster="media/turntables/20101.jpg" data-path="media/turntables/20101.mp4"></video><span><strong>핀 삽입</strong><small>M3L</small></span></button><button type="button" data-scene="lab" aria-pressed="false"><video muted playsinline loop preload="none" aria-hidden="true" poster="media/turntables/lab.jpg" data-path="media/turntables/lab.mp4"></video><span><strong>시료 측정</strong><small>실험대</small></span></button></div>
     <div class="tourLayout">
      <div class="tourStage" id="tourStage">
-       <img id="tourPoster" src="figures/models/L2.webp" loading="lazy" alt="그릇을 넣고 서랍을 닫는 시연의 센서 배치">
+       <img id="tourPoster" src="figures/models/G2.webp" loading="lazy" alt="접시를 미는 시연의 센서 배치">
        <canvas id="tourCanvas" tabindex="0" aria-label="가상 장비 3D 보기. 좌우 방향키로 회전하고 홈 키로 시점을 복원합니다."></canvas>
        <div id="tourLabel" class="tourLabel" hidden><i></i><span></span></div>
        <div class="tourCorner"><b id="tourBadge">배치도</b><span id="tourFrame"></span></div>
-       <div class="tourCtrl"><button id="tourReset" title="현재 단계의 시점으로" aria-label="시점 복원">↺</button><button id="tourMode" aria-pressed="true">회전 끄기</button><button id="tourExpand" aria-label="배치도 크게 보기" title="크게 보기">⛶</button></div>
+       <div class="tourCtrl"><button id="tourReset" title="현재 단계의 시점으로" aria-label="시점 복원">↺</button><button id="tourMode" aria-pressed="true">자동 회전 멈춤</button><button id="tourExpand" aria-label="배치도 크게 보기" title="크게 보기">⛶</button></div>
        <div class="tourRail" aria-hidden="true"><i id="tourBar"></i></div>
      </div>
      <div class="tourText">
        <div class="tourNav" role="group" aria-label="센서별 설명"></div>
        <div class="tourCopy"><span id="tourType"></span><h3 id="tourTitle"></h3><p id="tourReason"></p></div>
-       <div class="tourAside"><p id="tourInfo"></p><a id="tourLink" href="tasks.html">원본 시연 보기 ↗</a></div>
+       <div class="tourAside"><p id="tourInfo"></p><a id="tourLink" href="tasks.html">원본 시연 보기 ↗</a><a id="tourFeel" href="#streams">촉각 보기 ↑</a></div>
      </div>
     </div>
-    <div class="tourFoot"><p id="tourHint">스크롤로 둘러보거나 장비를 좌우로 드래그하세요.</p><span>Blender 설명용 모델 · 시뮬레이터 좌표 사용 · 지지대와 재질은 시각화용</span></div>
+    <div class="tourFoot"><p id="tourHint">자동으로 회전합니다. 드래그하거나 방향키로 각도를 바꿀 수 있습니다.</p><span>Blender 설명용 모델 · 시뮬레이터 좌표 사용 · 지지대와 재질은 시각화용</span></div>
     <a class="tourSkip" href="#afterTour">배치도 건너뛰기 ↓</a>
    </div>
   </div>
  </section>
- <div id="afterTour" class="wrap tourAfter">
-   <div class="tourDuo"><figure><img id="tourStill" loading="lazy" src="figures/models/L2-close.webp" alt="그립 접촉부를 확대해 설명하는 장면"><figcaption id="tourStillCap">블렌더로 확대한 손끝</figcaption></figure>
+ <div id="afterTour" class="wrap tourAfter"><a class="rigJump" href="#rig">센서 수와 장착 위치를 정한 근거 ↓</a>
+   <details class="paperFold "><summary><span>손끝 확대 사진과 센서별 3D 좌표 보기</span></summary>
+<div class="unfold"><div class="tourDuo"><figure><img id="tourStill" loading="lazy" src="figures/models/L2-close.webp" alt="그립 접촉부를 확대해 설명하는 장면"><figcaption id="tourStillCap">블렌더로 확대한 손끝</figcaption></figure>
    <div><span class="partLabel">배치도를 읽는 법</span>
    <h3>설명용 카메라와 로봇이 보는 화면</h3>
    <p>장비가 어디에 달렸는지 보이도록 시뮬레이터에서 물체와 로봇의 자세를 꺼내 블렌더로 그렸다. 배치도를 돌려도 로봇에 들어가는 카메라는 움직이지 않는다. 파란 패드 표시는 센서 위치를 뜻하며, 색은 힘의 크기와 관계없다.</p>
    <p id="tourSpecific"></p>
    <details><summary>이 장면의 센서 좌표 보기</summary><div class="scroll"><table><thead><tr><th>센서 중심</th><th>X</th><th>Y</th><th>Z</th></tr></thead><tbody id="tourCoords"></tbody></table></div><p>단위는 m이다. 각 시뮬레이터의 월드 좌표를 썼다. 손목과 패드 위치는 위에 표시한 프레임에서 읽었다.</p></details>
    </div></div>
- </div>
+ </div></details>
+</div>
 
+<section id="heat" class="wrap padY">
+ <div class="chapter"><div><div class="eyebrow">열화상 &nbsp; · &nbsp; 온도 조건 비교</div>
+ <h2><span lang="ko">같은 화면에서 온도만 바꾸면?</span></h2></div><p><span lang="ko">가장 따뜻한 그릇의 위치를 바꿔 본다. 첫 RGB 이미지와 로봇 상태는 고정했다. 열화상과 집어야 하는 그릇만 달라진다.</span></p></div>
+ <div class="flex between mb"><div id="bowlselect" class="seg"><button data-id="0">① <span lang="ko">앞</span></button><button data-id="1">② <span lang="ko">가운데</span></button><button data-id="2">③ <span lang="ko">뒤</span></button></div><span id="best" class="mono"></span></div>
+ <div class="triptych"><figure><div class="bowlImage"><img src="views/bowls_rgb.webp" width="384" height="288" alt="고정 카메라에 보이는 검은 그릇 세 개"><div id="rgbPins"></div></div><figcaption><span lang="ko">고정한 상단 RGB · 번호는 설명용</span></figcaption></figure>
+ <figure><canvas width="576" height="432" id="thermalBowl" aria-label="동일한 배치에서 관측한 열화상"></canvas><figcaption><span lang="ko">32 × 24 열화상 · 9~40 °C</span></figcaption></figure>
+ <figure><video id="bowlMovie" muted controls playsinline preload="none" poster="views/bowl-front-0.webp" aria-label="같은 장면에서 그릇을 선택하는 시연"></video><figcaption><span lang="ko">선택한 목표까지의 실제 시뮬레이션 재생</span></figcaption></figure></div>
+ <div id="temperatures"></div>
+ <p class="caption mt"><span lang="ko">LIBERO의 그릇 세 과제와 원래 성공 판정을 사용했다. ‘가장 따뜻한 그릇’이라는 지시와 온도 배정은 별도로 추가했다. 50개 초기 배치마다 앞·가운데·뒤의 온도 배정을 바꿀 수 있다. 여기서는 같은 초기 화면에서 목표만 바뀌는 세 장면을 보여준다.</span></p>
+ </section>
 <section id="assay" class="wrap padY">
- <div class="chapter"><div><div class="eyebrow">01 &nbsp; / &nbsp; LIBERO 확장 &nbsp; · &nbsp; 화학 실험대</div>
+ <div class="chapter"><div><div class="eyebrow">LIBERO 확장 &nbsp; · &nbsp; 화학 실험대</div>
  <h2><span lang="ko">몇 번째 누름까지 온도가 올랐을까?</span></h2></div>
  <p><span lang="ko">같은 모양의 두 시료 중 실온에 가까운 쪽을 골라 측정대에 놓고, 버튼을 한 번씩 누른다. 마지막으로 온도가 오른 횟수를 보고하려면 한 번 더 눌러 확인해야 한다.</span></p></div>
  <div class="flex between vidtools"><div class="seg" id="moviechoice"><button data-id="clean">MuJoCo</button><button data-id="views"><span lang="ko">센서 시점</span></button><button data-id="studio" id="studioBtn"><span lang="ko">발표용 렌더</span></button></div>
@@ -225,23 +299,25 @@
  <div class="subtimes" id="sceneChapters"></div>
  </div>
  <aside class="sensors">
- <div class="telehead flex between"><b><span lang="ko">연구용 기록</span></b><span class="mono">#321</span></div>
+ <div class="telehead flex between"><b><span lang="ko">기존 시연</span></b><span class="mono">#321</span></div>
  <div class="dashHot"><canvas width="448" height="336" id="ir" aria-label="가로 32칸, 세로 24칸의 표면 온도 지도"></canvas>
  <div><div class="sub">IR &nbsp; / &nbsp; 4 Hz</div><b id="maxIR"></b><small><span lang="ko">화면 내 최고값</span></small><span class="subT" id="irage"></span></div></div>
  <div class="dashrow"><div class="flex between"><span><span lang="ko">왼쪽 압축력</span></span><b id="Lforce"></b></div><meter id="Lm" min="0" max="8"></meter>
  <div class="flex between"><span><span lang="ko">오른쪽 압축력</span></span><b id="Rforce"></b></div><meter id="Rm" min="0" max="8"></meter></div>
  <div class="dashrow"><div class="flex between"><span><span lang="ko">마이크 · 합성음</span></span><span class="mono">250 ms</span></div><canvas width="512" height="66" id="pcm" aria-label="직전 250밀리초에 기록한 파형의 최대 진폭"></canvas></div>
- <div class="dashrow sent"><div class="sub">E &nbsp; / &nbsp; <span lang="ko">최근 센서 전달</span></div><div id="lastSignal"></div><div class="flex between"><time id="stamp"></time><span class="mono" id="accum"></span></div></div>
+ <div class="dashrow sent"><div class="sub"><span lang="ko">당시 전달한 센서</span></div><div id="lastSignal"></div><div class="flex between"><time id="stamp"></time><span class="mono" id="accum"></span></div></div>
  </aside></div>
  <p class="caption mt" id="videonote"></p>
- <div class="dose">
+ <details class="paperFold "><summary><span>온도 그래프와 마지막 누름의 의미<small>버튼을 한 번 더 누르는 이유</small></span></summary>
+<div class="unfold"><div class="dose">
   <div><h3><span lang="ko">한 번 더 눌러 보는 이유</span></h3>
   <p id="tempCue" class="mt"></p><p class="note mt"><span lang="ko">이 장면은 온도 적정에서 착안한 자체 제작 과제다. 접촉·안착·버튼은 물리 시뮬레이션으로, 열 반응과 소리는 단순화한 모델로 구현했다. 실제 화학 물질이나 유체의 거동은 검증하지 않았다.</span></p></div>
   <figure><svg id="temperature" viewBox="0 0 570 244" role="img" aria-label="버튼을 누를 때마다 관측한 온도"></svg>
   <figcaption><span lang="ko">점은 응답받은 표면온도 추정값이다. 숫자를 누르면 해당 시점으로 이동한다.</span></figcaption><div id="tempSteps" class="seg"></div></figure>
  </div>
- <details class="mt"><summary><span lang="ko">전달한 센서와 시각  ·  원본 요청 기록</span></summary>
- <p class="caption mb"><span lang="ko">전체 기록에서 관측이 요청된 시점만 추렸다. 시간은 시뮬레이터 시계이며, 용량은 응답의 배열 크기다. 오른쪽 재생 패널은 분석용이다.</span></p>
+ </div></details>
+<details class="mt"><summary><span lang="ko">전달한 센서와 시각  ·  원본 요청 기록</span></summary>
+ <p class="caption mb"><span lang="ko">전체 기록에서 관측이 요청된 시점만 추렸다. 시간은 시뮬레이터 시계이며, 용량은 응답의 배열 크기다. 기존 요청은 당시 사용한 격자 형식이다. 위 뷰어의 77점은 같은 접촉 기록에서 다시 계산했다.</span></p>
  <div class="scroll"><table><thead><tr><th><span lang="ko">시각</span></th><th><span lang="ko">단계</span></th><th><span lang="ko">관측</span></th><th><span lang="ko">크기</span></th></tr></thead><tbody id="logbook"></tbody></table></div>
  <a class="affordance mt" href="readings/grid-grid_lab.json" download>JSON ↓</a></details>
 </section>
@@ -262,9 +338,10 @@
  <p class="caption">경계선을 좌우로 움직여 같은 순간을 비교할 수 있다. 두 화면 모두 동작을 설명하기 위한 시점이다.</p>
  </figure>
 </section>
-<section id="touch" class="shade padY">
- <div class="wrap"><div class="chapter"><div><div class="eyebrow">02 &nbsp; / &nbsp; 손끝 촉각</div><h2><span lang="ko">한 점이 닿은 면을 설명할까?</span></h2></div>
- <p><span lang="ko">같은 시각에 계산한 두 표현을 비교한다. 힘 지도에는 접촉점 한 개가 찍힌다. 표면 지도에는 원통이 손끝을 따라 누른 자국이 남는다.</span></p></div>
+<details class="paperFold outer"><summary><span>시료 용기에서 접촉점과 표면 깊이를 비교한 영상<small>기존 32×32 격자와 MuJoCo 표면 센서</small></span></summary>
+<div class="unfold"><section id="touch" class="shade padY">
+ <div class="wrap"><div class="chapter"><div><div class="eyebrow">기존 실험대 기록 &nbsp; / &nbsp; 32×32 격자</div><h2><span lang="ko">한 점이 닿은 면을 설명할까?</span></h2></div>
+ <p><span lang="ko">같은 시각에 계산한 두 표현을 비교한다. 기존 격자에는 접촉점 한 개가 찍힌다. 표면 지도에는 원통이 손끝을 따라 누른 자국이 남는다.</span></p></div>
  <div class="showcase">
  <figure><video id="contactMovie" preload="none" controls muted playsinline poster="media/contact-cover.ko.webp" aria-label="접촉점과 표면 눌림 지도 비교"></video><figcaption><span lang="ko">전체 시연 중 2.75~15.75초 구간. 힘 지도와 표면 지도를 같은 시계로 재생한다.</span></figcaption></figure>
  <div class="summaryStats"><article><div class="sub">t = 4.30 s</div><b>352 <em>/ 1,024</em></b><p><span lang="ko">각 손끝에서 원통과 겹친 칸의 수. 한 칸이 0.25 mm²이므로 양쪽 모두 88.00 mm²로 추정했다.</span></p></article>
@@ -278,18 +355,10 @@
  <div class="actions mt"><a href="readings/surface_resolution.csv" download><span lang="ko">해상도 비교</span> ↓</a><a href="readings/edge_native.json"><span lang="ko">경계 사례</span> ↗</a><a href="readings/surface_closed_loop.json"><span lang="ko">재실행 기록</span> ↗</a></div></div></div></details>
  </div>
 </section>
-<section id="heat" class="wrap padY">
- <div class="chapter"><div><div class="eyebrow">03 &nbsp; / &nbsp; 열화상 &nbsp; · &nbsp; 온도 조건 비교</div>
- <h2><span lang="ko">같은 사진, 다른 선택</span></h2></div><p><span lang="ko">가장 따뜻한 그릇의 위치를 바꿔 본다. 첫 RGB 이미지와 로봇 상태는 고정했다. 열화상과 집어야 하는 그릇만 달라진다.</span></p></div>
- <div class="flex between mb"><div id="bowlselect" class="seg"><button data-id="0">① <span lang="ko">앞</span></button><button data-id="1">② <span lang="ko">가운데</span></button><button data-id="2">③ <span lang="ko">뒤</span></button></div><span id="best" class="mono"></span></div>
- <div class="triptych"><figure><div class="bowlImage"><img src="views/bowls_rgb.webp" width="384" height="288" alt="고정 카메라에 보이는 검은 그릇 세 개"><div id="rgbPins"></div></div><figcaption><span lang="ko">고정한 상단 RGB · 번호는 설명용</span></figcaption></figure>
- <figure><canvas width="576" height="432" id="thermalBowl" aria-label="동일한 배치에서 관측한 열화상"></canvas><figcaption><span lang="ko">32 × 24 열화상 · 9~40 °C</span></figcaption></figure>
- <figure><video id="bowlMovie" muted controls playsinline preload="none" poster="views/bowl-front-0.webp" aria-label="같은 장면에서 그릇을 선택하는 시연"></video><figcaption><span lang="ko">선택한 목표까지의 실제 시뮬레이션 재생</span></figcaption></figure></div>
- <div id="temperatures"></div>
- <p class="caption mt"><span lang="ko">LIBERO의 그릇 세 과제와 원래 성공 판정을 사용했다. ‘가장 따뜻한 그릇’이라는 지시와 온도 배정은 별도로 추가했다. 50개 초기 배치마다 앞·가운데·뒤의 온도 배정을 바꿀 수 있다. 여기서는 같은 초기 화면에서 목표만 바뀌는 세 장면을 보여준다.</span></p>
- </section>
-<section id="rig" class="shade padY"><div class="wrap">
- <div class="chapter"><div><div class="eyebrow">04 &nbsp; / &nbsp; 센서 배치</div>
+</div></details>
+<details class="paperFold outer"><summary><span>카메라와 센서 위치를 고른 근거<small>가림, 깊이 유효 거리, 열화상 시야와 소리 지연</small></span></summary>
+<div class="unfold"><section id="rig" class="shade padY"><div class="wrap">
+ <div class="chapter"><div><div class="eyebrow">센서 배치</div>
  <h2><span lang="ko">어디에서 무엇이 보일까?</span></h2></div>
  <p><span lang="ko">고정 카메라 두 대, 깊이와 시점을 공유하는 손목 카메라 한 대, 양쪽 손끝, 열화상 한 대, 마이크 한 개를 배치했다. 손끝 두 개는 하나의 요청에 함께 응답한다. 로봇 자체 상태는 모든 조건에서 공유한다.</span></p></div>
  <figure class="schematic"><a id="layoutLink" href="figures/sensor-layout.ko.png"><img loading="lazy" width="1150" height="724" id="layout" src="figures/sensor-layout.ko.png" alt="실험대와 집게 주위의 센서 장착 위치"></a>
@@ -329,19 +398,21 @@
 <p><span lang="ko">외부 A와 손목 시점은 그대로 두고, 추가 시점 B에만 10곳을 비교했다. 선정에 쓰지 않은 60개 시연의 660시점에서 B가 목표를 완전히 놓치는 횟수가 98회에서 7회로 줄었다. A와 손목이 모두 놓친 4시점은 B도 놓쳤다.</span></p>
 <a class="btn" href="tasks.html#placement" data-local="tasks.html#placement"><span lang="ko">네 시점과 깊이 두 조건 비교</span> ↗</a></div>
 <div class="viewPair"><figure><img loading="lazy" src="views/front-example.webp" alt="기본 보조 카메라"><figcaption><span lang="ko">기존 사선 · 추가 B</span></figcaption></figure><figure><img loading="lazy" src="views/high-example.webp" alt="선정한 보조 카메라"><figcaption><span lang="ko">높은 왼쪽 · 추가 B</span></figcaption></figure></div></section>
+</div></details>
 <section class="wrap register" id="install">
-<div class="storyKicker">05 &nbsp; / &nbsp; 설치와 사용법</div>
+<div class="storyKicker">설치와 사용법</div>
 <h2>원하는 과제를 골라 <em>설정부터 확인하기</em></h2>
-<p>기본 설정은 원본 충돌 형상과 일곱 가지 관측이다. 과제를 고르면 시뮬레이터를 시작하지 않고 입력의 크기, 시작 조건, 동작과 판정 방법을 확인할 수 있다.</p>
+<p>기본값은 원본 충돌 형상과 일곱 입력이다. 촉각은 좌우 각 77점에서 세 방향의 힘을 받는다. 기존 32×32 격자가 필요하면 <code>--tactile pad_grid</code>를 지정한다.</p>
 <div class="registerGrid">
 <article><h3>01　벤치마크 준비</h3><p>실행 키트를 압축 해제하고 Bench-Kit 폴더에서 아래 명령을 실행한다. Python 3.11 또는 uv, C++ 컴파일러가 필요하다.</p><pre class="commandLine">bash benchmark.sh setup
 bash benchmark.sh list --selected</pre><p>LIBERO와 M3L은 각자 요구하는 MuJoCo 버전이 달라 두 환경에 분리해서 설치한다.</p></article>
 <article><h3>02　과제별 설정 열기</h3><p>아래 목록에서 과제를 고르면 설정만 출력하는 명령이 바뀐다. 초기화할 때 필요한 정보와 사용할 수 있는 관측 형식을 확인할 수 있다.</p>
 <select id="infoTask" aria-label="설정을 볼 과제"></select><pre class="commandLine" id="infoCommand">bash benchmark.sh info O1</pre><p id="infoDetails"></p></article>
-</div><div class="actions mt"><a class="btn primary" href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v1.0.0/Bench-Kit.zip">실행 키트 받기 ↓</a><a class="btn" href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/tree/main/benchmark">코드와 사용법 ↗</a><a class="btn" href="readings/tasks.ko.csv" download>전체 과제 목록 ↓</a><a class="btn" href="readings/benchmark.json" download>입력·종료 규격 ↓</a></div>
+</div><div class="actions mt"><a class="btn primary" href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v2.0.0/Bench-Kit.zip">실행 키트 2.0 ↓</a><a class="btn" href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/tree/main/benchmark">코드와 사용법 ↗</a><a class="btn" href="readings/tasks.ko.csv" download>전체 과제 목록 ↓</a><a class="btn" href="readings/benchmark.json" download>입력·종료 규격 ↓</a></div>
 </section>
-<section id="stock" class="shade padY"><div class="wrap">
- <div class="chapter"><div><div class="eyebrow">06 &nbsp; / &nbsp; LIBERO 원본</div>
+<details class="paperFold outer"><summary><span>원본 130개 과제의 호환성 기록<small>과제별 첫 화면, 상태 일치 여부와 재생 오차</small></span></summary>
+<div class="unfold"><section id="stock" class="shade padY"><div class="wrap">
+ <div class="chapter"><div><div class="eyebrow">LIBERO 원본</div>
  <h2><span lang="ko">원본 시연을 얼마나 재사용할 수 있을까?</span></h2></div><p><span lang="ko">원래 130개 과제에서 먼저 5명령씩 확인했다. 그 뒤 265개 시연의 전체 동작을 각각 두 번 넣고 센서 유무를 비교했다. 아래 갤러리는 첫 점검의 원본 시점이다. 전체 시연 비교에서는 기록 당시와 이름이 다른 방해물 4건을 재생용 복사본에서만 맞췄다.</span></p></div>
  <div class="stockScore"><div><b>130</b><p><span lang="ko">공개 과제 전체</span></p></div><div><b>41,359</b><p><span lang="ko">재생한 동작 수</span></p></div><div><b>265 / 265</b><p><span lang="ko">센서 전후 상태 일치</span></p></div><div><b>246 / 265</b><p><span lang="ko">재생 종료 시 목표 충족</span></p></div></div>
  <div class="actions mb"><a href="tasks.html#all" data-local="tasks.html#all" class="btn primary"><span lang="ko">전체 기록과 예외</span> ↗</a><a href="readings/paired-episodes.csv" class="btn"><span lang="ko">시연별 기록</span> ↓</a></div>
@@ -350,19 +421,20 @@ bash benchmark.sh list --selected</pre><p>LIBERO와 M3L은 각자 요구하는 M
  <div class="flex between mt"><small><span lang="ko">첫 장면의 기본 시점과 상태 기록 해시 앞 12자 · 카메라 이미지 압축은 표시용</span></small><button id="more" class="btn"><span lang="ko">더 보기</span> +</button></div>
  <div class="two rule protect"><article><h3><span lang="ko">공개 시연 50개 재사용</span></h3><p><span lang="ko">앞 그릇 시연의 HDF5 원본을 보관하고 추가 센서 기록을 별도 파일로 연결했다. 저장된 이미지가 동작 후 상태와 대응하므로 시연마다 마지막 한 행을 제외하고 6,910개 중 6,860개를 다음 동작에 맞췄다. 열화상은 결측으로 유지했다.</span></p>
  <div class="actions mt"><a href="readings/demo_alignment.csv"><span lang="ko">시간 정렬</span> ↓</a><a href="readings/replay_quality.csv"><span lang="ko">복원 품질</span> ↓</a></div></article>
- <article><h3><span lang="ko">복원할 수 있는 신호의 범위</span></h3><p><span lang="ko">전체 동작을 그대로 재생했을 때 물체의 최대 위치 오차가 209.46 mm였다. 매 단계 저장 상태로 맞추자 5.11 mm로 줄었다. 접촉과 소리는 재구성한 근사 신호로 표시했다. 이런 한계 때문에 추가 센서 효과는 새로 실행한 실험에서 평가했다.</span></p>
+ <article><h3><span lang="ko">복원할 수 있는 신호의 범위</span></h3><p><span lang="ko">전체 동작을 그대로 재생했을 때 물체의 최대 위치 오차가 209.46 mm였다. 매 단계 저장 상태로 맞추자 5.11 mm로 줄었다. 접촉과 소리는 재구성한 근사 신호로 표시했다. 이 복원 기록만으로 추가 센서의 효과를 판정할 수 없다.</span></p>
  <div class="actions mt"><a href="readings/stock.csv"><span lang="ko">기본 비교</span> ↓</a><a href="readings/grid-stock_grid.csv"><span lang="ko">센서 호환성</span> ↓</a><a href="readings/native_rgb.csv">RGB ↓</a></div></article></div>
  </div></section>
-<section class="wrap padY sources"><div class="eyebrow">07 &nbsp; / &nbsp; 참고 자료와 출처</div>
+</div></details>
+<section class="wrap padY sources"><div class="eyebrow">참고 자료와 출처</div>
  <div class="two"><div><h2>벤치마크 명세와 참고 자료</h2>
- <p class="mt"><span lang="ko">LIBERO는 기존 시연과 성공 판정을 재사용하기 위해, M3L은 공개된 촉각 삽입 과제에서 비교하기 위해 골랐다. 실험대 장면과 열 조건은 별도로 추가했다. 기존 공개 과제와 자체 추가 과제를 명세에서 구분한다.</span></p>
+ <p class="mt"><span lang="ko">명세에는 원본 과제와 추가 과제의 차이, 각 센서의 위치와 기록 주기를 담았다.</span></p>
  <div class="actions mt"><a class="btn primary" href="readings/benchmark.json" download>벤치마크 명세 ↓</a><a class="btn" href="readings/rig.json" download><span lang="ko">센서 명세</span> ↓</a></div><div class="actions mt"><a id="contactDownload" href="media/contact-plate.ko.mp4" download><span lang="ko">촉각 비교 영상</span> ↓</a><a href="media/assay-clean.mp4" download><span lang="ko">시뮬레이션 원본 영상</span> ↓</a><a href="media/assay-studio.mp4" download><span lang="ko">발표용 영상</span> ↓</a></div>
  <p class="note mt"><span lang="ko">발표용 영상은 시뮬레이터에서 기록한 자세로 렌더링했다. 화면 속 색상·재질과 합성 오디오는 실물 측정값이 아니다. 원본 에셋과 데이터의 사용 조건은 각 프로젝트에서 확인할 수 있다.</span></p></div>
  <div class="refList">
  <h4><span lang="ko">과제와 시연</span></h4><p><a href="https://github.com/Lifelong-Robot-Learning/LIBERO/tree/8f1084e3132a39270c3a13ebe37270a43ece2a01">LIBERO</a> · <a href="https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/tree/main/libero_90">LIBERO-90</a> · <a href="https://github.com/carlosferrazza/tactile_envs/tree/f131d499c34b782b3f5d3a9c5a293d53402733b9">M3L</a></p>
- <h4><span lang="ko">촉각 센서</span></h4><p><a href="https://github.com/google-deepmind/mujoco/blob/3.3.0/plugin/sensor/README.md">MuJoCo touch_grid</a> · <a href="https://mujoco.readthedocs.io/en/latest/XMLreference.html#sensor-tactile">MuJoCo tactile</a></p>
+ <h4><span lang="ko">촉각 센서</span></h4><p><a href="https://github.com/google-deepmind/mujoco/blob/3.3.0/plugin/sensor/README.md">MuJoCo touch_grid</a> · <a href="tactile-method.html">스킬북 77점의 근거와 재현 방법</a> · <a href="https://arxiv.org/html/2609.14156v1#S4.SS1">Visible Touch</a> · <a href="https://mujoco.readthedocs.io/en/latest/XMLreference.html#sensor-tactile">MuJoCo tactile</a></p>
  <h4><span lang="ko">배치와 사양</span></h4><p><a href="https://arxiv.org/html/2611.09892v1#S4.SS6">Apple AMP1</a> · <a href="https://droid-dataset.github.io/droid/hardware-setup/assembly.html">DROID</a> · <a href="https://www.melexis.com/en/product/MLX90640/far-infrared-thermal-sensor-array">MLX90640</a> · <a href="https://realsenseai.com/wp-content/uploads/2024/10/Intel-RealSense-D400-Series-Datasheet-October-2024.pdf#page=89">D400</a> · <a href="https://www.realsenseai.com/products/d405-series/">D405</a> · <a href="https://www.minidsp.com/products/acoustic-measurement/umik-1">UMIK-1</a></p>
  <h4><span lang="ko">과제 설계와 관련 연구</span></h4><p><a href="https://goldbook.iupac.org/terms/view/T06331">IUPAC</a> · <a href="https://www.metrohm.com/content/dam/metrohm/shared/documents/manuals/88/88598001EN.pdf">Metrohm</a> · <a href="https://arxiv.org/html/2609.23418v1">HEARTH</a> · <a href="https://arxiv.org/html/2611.20792v1#S6">TRR</a> · <a href="https://github.com/microsoft/MuseVLA">MuseVLA</a></p></div>
  </div>
 </section>
-</main><footer><div class="wrap flex between"><span>Sensor Skillbook &nbsp; / &nbsp; MuJoCo &nbsp; / &nbsp; <span lang="ko">시뮬레이션 연구 기록</span></span><a class="" href="#main"><span lang="ko">위로 ↑</span></a></div></footer><script src="toolkit.js?v=639b0cfc40"></script><script src="data/ko.js?v=e2eb219520"></script><script src="data/tasks.js?v=e279f8c8ef"></script><script src="data/assay.js?v=8e1eb368e0"></script><script src="data/heat.js?v=388fa522d7"></script><script src="data/depth.js?v=777764f28c"></script><script src="data/results.js?v=5bdb7942cc"></script><script src="data/stock.js?v=4235da7345"></script><script src="home.js?v=268bf6e53c"></script><script src="intro.js?v=510beebe61"></script><script src="cinema.js?v=fa8f6508d4"></script><script src="data/rig-models.js?v=a306c37a10"></script><script src="tour.js?v=edebe16255"></script><script src="pad.js?v=2dd5909869"></script><script src="streams.js?v=929cd1c3f4"></script><script src="sync.js?v=615d1df743"></script></body></html>
+</main><footer><div class="wrap flex between"><span>Sensor Skillbook &nbsp; / &nbsp; MuJoCo &nbsp; / &nbsp; <span lang="ko">시뮬레이션 연구 기록</span></span><a class="" href="#main"><span lang="ko">위로 ↑</span></a></div></footer><script src="toolkit.js?v=8de414fd90"></script><script src="data/ko.js?v=e2eb219520"></script><script src="data/tasks.js?v=e279f8c8ef"></script><script src="data/assay.js?v=8e1eb368e0"></script><script src="data/heat.js?v=388fa522d7"></script><script src="data/depth.js?v=777764f28c"></script><script src="data/results.js?v=5bdb7942cc"></script><script src="data/stock.js?v=4235da7345"></script><script src="home.js?v=268bf6e53c"></script><script src="intro.js?v=510beebe61"></script><script src="cinema.js?v=fa8f6508d4"></script><script src="data/rig-models.js?v=a306c37a10"></script><script src="tour.js?v=bc07f537d5"></script><script src="pad.js?v=2dd5909869"></script><script src="streams.js?v=20d3e6f250"></script><script src="forces.js?v=77764e3ed2"></script><script src="sync.js?v=00b80a6bbf"></script><script src="data/example77.js?v=e7e9b20a75"></script><script src="evidence.js?v=f4aa6cba3f"></script><script src="reading.js?v=1468523f85"></script></body></html>

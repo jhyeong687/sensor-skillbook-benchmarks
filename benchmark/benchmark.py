@@ -20,6 +20,7 @@ def main():
         arg.add_argument('--mode',choices=list('ABCE'),default='A')
         arg.add_argument('--geometry',choices=['stock','fitted'],default='stock')
         arg.add_argument('--seed',type=int);arg.add_argument('--goal',type=int);arg.add_argument('--endpoint',type=int)
+        arg.add_argument('--tactile',choices=['skillbook77','pad_grid'],default='skillbook77')
         arg.add_argument('--out',type=Path)
     a=parser.parse_args()
     ko=load('kit/task_korean.json')
@@ -31,8 +32,9 @@ def main():
     group,row=resolve(a.task)
     profile=load('benchmark.json')['profiles'][group]
     k='m3l-api' if group=='M3L' else 'api'
-    args=['bash','run.sh',k,'--mode',a.mode,'--format','pad_grid']
+    args=['bash','run.sh',k,'--mode',a.mode,'--format',a.tactile]
     cfg={'profile':group,'mode':a.mode,'sensors':load('benchmark.json')['channels'],'detail':profile}
+    cfg['tactile']=load('benchmark.json')['touch_formats'][a.tactile]
     if group=='M3L':
         if a.geometry!='stock' or any(v is not None for v in (a.layout,a.demo,a.goal,a.endpoint)):
             parser.error('M3L에는 원본 집게와 --seed만 사용합니다.')

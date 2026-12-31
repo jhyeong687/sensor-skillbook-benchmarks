@@ -494,6 +494,37 @@
       ],
       "sample_hz": 100,
       "scope": "Panda. Local U,V projection of solver force on the two pad bodies. All faces and self contact included. Housing and object IDs excluded. No pressure interpolation. Edge masks accompany each side."
+    },
+    "skillbook77": {
+      "format": "skillbook77",
+      "shape": [
+        2,
+        77,
+        3
+      ],
+      "dtype": "float32",
+      "unit": "N",
+      "axes": [
+        "side",
+        "point",
+        "component"
+      ],
+      "side_order": [
+        "L",
+        "R"
+      ],
+      "components": [
+        "Fx",
+        "Fy",
+        "Fz"
+      ],
+      "pressure": false,
+      "coordinates": "kit/layout.csv",
+      "frame": "pad U,V,N. Positive Fz compresses the pad. This is not a world frame.",
+      "neighbours": 3,
+      "smoothing_m": 0.00065,
+      "sample_source": "Panda contact midpoint / M3L physical cell centre. PaXini-style layout only. Not hardware data.",
+      "taxels_per_pad": 77
     }
   },
   "listen": {
@@ -542,8 +573,8 @@
     "mic": "short button path, positive source-vs-base contrast and over 0.20 m clearance to sampled arm collision boxes. No localization."
   },
   "benchmark_entrypoint": "benchmark.sh",
-  "default_benchmark_format": "pad_grid",
-  "legacy_note": "The feel_contact taxels_per_pad field describes the optional pads77 backend. Use tactile_backends.pad_grid in the packaged benchmark. The measure_depth.range_m field applies to the original bench and bowl extension. See benchmark.json for overrides.",
+  "default_benchmark_format": "skillbook77",
+  "legacy_note": "The original 77-point normalized layout is fitted to each flat pad. The default benchmark format is skillbook77 since 2.0.0. Use --tactile pad_grid for the 1.0.0 projection. Older run.sh presets use different angular maps. See benchmark.json for per-environment overrides.",
   "insertion": {
     "A": {
       "native_camera": 0,

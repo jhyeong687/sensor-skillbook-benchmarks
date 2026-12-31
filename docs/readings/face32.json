@@ -1,0 +1,269 @@
+{
+  "source": "Stored relative geometry and signed loads per active pair. Geometric overlap on a flat 16 mm face, not a gel or independent sensor. Each pair force allocated in proportion to penetration depth. Zero weight sum or internal contact hides the whole pad. Status 0 covered, 1 no valid face support, 2 internal. Sum error is per axis, only shown samples. No torque guarantee.",
+  "scenes": {
+    "G3": {
+      "active_pairs": 196,
+      "complete_pad_times": 178,
+      "missing_pad_times": 18,
+      "internal_pad_times": 0,
+      "max_error_N": 5.087946277626543e-06,
+      "max_depth_difference_m": 0.0,
+      "max_depth_difference_all_m": 0.0,
+      "refined_pad_times": 133,
+      "at_focus": [
+        1,
+        1
+      ],
+      "status_at_focus": [
+        0,
+        0
+      ],
+      "shapes": [
+        "box"
+      ],
+      "source_sha256": "b0a0b210c100355cf776b7be164fa9c63661d831c105292863ec3a9b2ef59d67"
+    },
+    "G4": {
+      "active_pairs": 387,
+      "complete_pad_times": 248,
+      "missing_pad_times": 122,
+      "internal_pad_times": 0,
+      "max_error_N": 7.613354455315857e-06,
+      "max_depth_difference_m": 0.0,
+      "max_depth_difference_all_m": 0.0,
+      "refined_pad_times": 230,
+      "at_focus": [
+        2,
+        0
+      ],
+      "status_at_focus": [
+        0,
+        1
+      ],
+      "shapes": [
+        "box"
+      ],
+      "source_sha256": "8534468372c817e392a18bc41db19e55780be84fd1c025109d2144d0084f54dd"
+    },
+    "K2": {
+      "active_pairs": 1082,
+      "complete_pad_times": 1081,
+      "missing_pad_times": 1,
+      "internal_pad_times": 0,
+      "max_error_N": 3.3359053333015254e-06,
+      "max_depth_difference_m": 0.0,
+      "max_depth_difference_all_m": 0.0,
+      "refined_pad_times": 4,
+      "at_focus": [
+        1024,
+        1024
+      ],
+      "status_at_focus": [
+        0,
+        0
+      ],
+      "shapes": [
+        "box"
+      ],
+      "source_sha256": "e6aa426ff8cfdd6d27227bb368a7ba5a7cef90ed0cd796cdd8d5195e8d5d95ea"
+    },
+    "L1": {
+      "active_pairs": 265,
+      "complete_pad_times": 18,
+      "missing_pad_times": 1,
+      "internal_pad_times": 246,
+      "max_error_N": 1.817371781953625e-06,
+      "max_depth_difference_m": 0.0,
+      "max_depth_difference_all_m": 0.0,
+      "refined_pad_times": 10,
+      "at_focus": [
+        0,
+        0
+      ],
+      "status_at_focus": [
+        1,
+        0
+      ],
+      "shapes": [
+        "box"
+      ],
+      "source_sha256": "161ce1393fb4375a322764988498dcb8ddda0f8bc5958fa2d3f862192a90da20"
+    },
+    "L2": {
+      "active_pairs": 954,
+      "complete_pad_times": 672,
+      "missing_pad_times": 21,
+      "internal_pad_times": 0,
+      "max_error_N": 6.044556499773535e-07,
+      "max_depth_difference_m": 0.0,
+      "max_depth_difference_all_m": 0.0,
+      "refined_pad_times": 523,
+      "at_focus": [
+        4,
+        33
+      ],
+      "status_at_focus": [
+        0,
+        0
+      ],
+      "shapes": [
+        "box"
+      ],
+      "source_sha256": "73e7d82ab8b24359f5d2460b33aa679aa0691a1c942ee182252a024abbe31d57"
+    },
+    "O1": {
+      "active_pairs": 1322,
+      "complete_pad_times": 889,
+      "missing_pad_times": 1,
+      "internal_pad_times": 0,
+      "max_error_N": 7.126383394506774e-07,
+      "max_depth_difference_m": 0.0,
+      "max_depth_difference_all_m": 0.0,
+      "refined_pad_times": 35,
+      "at_focus": [
+        36,
+        619
+      ],
+      "status_at_focus": [
+        0,
+        0
+      ],
+      "shapes": [
+        "box"
+      ],
+      "source_sha256": "7dd025f68f00067e04ad4bbbd6b884a58a7009e60a4b7ff16d548a60feacccbb"
+    },
+    "O2": {
+      "active_pairs": 673,
+      "complete_pad_times": 667,
+      "missing_pad_times": 6,
+      "internal_pad_times": 0,
+      "max_error_N": 6.391368891911497e-07,
+      "max_depth_difference_m": 0.0,
+      "max_depth_difference_all_m": 0.0,
+      "refined_pad_times": 14,
+      "at_focus": [
+        200,
+        96
+      ],
+      "status_at_focus": [
+        0,
+        0
+      ],
+      "shapes": [
+        "box"
+      ],
+      "source_sha256": "4dddae54b245c94958bcc4b0f14af9cd14383ec0dae024c21161ad20095caf2c"
+    },
+    "S2": {
+      "active_pairs": 919,
+      "complete_pad_times": 605,
+      "missing_pad_times": 9,
+      "internal_pad_times": 0,
+      "max_error_N": 1.3626458965632082e-06,
+      "max_depth_difference_m": 0.0,
+      "max_depth_difference_all_m": 0.0,
+      "refined_pad_times": 503,
+      "at_focus": [
+        64,
+        6
+      ],
+      "status_at_focus": [
+        0,
+        0
+      ],
+      "shapes": [
+        "box"
+      ],
+      "source_sha256": "0ed3c6d1a191055dce94a854e9ca1886eed4c2ad25e61bcf5c2025c0018bd56f"
+    },
+    "T1": {
+      "active_pairs": 1154,
+      "complete_pad_times": 439,
+      "missing_pad_times": 26,
+      "internal_pad_times": 0,
+      "max_error_N": 5.13801630575017e-07,
+      "max_depth_difference_m": 0.0,
+      "max_depth_difference_all_m": 0.0,
+      "refined_pad_times": 413,
+      "at_focus": [
+        2,
+        5
+      ],
+      "status_at_focus": [
+        0,
+        0
+      ],
+      "shapes": [
+        "box"
+      ],
+      "source_sha256": "5a82231176f9f9df49f9b103d8ec44513af157c90b6d494c1e155e904adf5196"
+    },
+    "T2": {
+      "active_pairs": 587,
+      "complete_pad_times": 387,
+      "missing_pad_times": 15,
+      "internal_pad_times": 0,
+      "max_error_N": 5.287296875877701e-07,
+      "max_depth_difference_m": 0.0,
+      "max_depth_difference_all_m": 0.0,
+      "refined_pad_times": 384,
+      "at_focus": [
+        28,
+        3
+      ],
+      "status_at_focus": [
+        0,
+        0
+      ],
+      "shapes": [
+        "box"
+      ],
+      "source_sha256": "cb309401a719a5b6e6c09d4826718b1da659adea90f5c16c94c0200c440e778e"
+    },
+    "T3": {
+      "active_pairs": 519,
+      "complete_pad_times": 337,
+      "missing_pad_times": 18,
+      "internal_pad_times": 0,
+      "max_error_N": 4.7353886500900444e-07,
+      "max_depth_difference_m": 0.0,
+      "max_depth_difference_all_m": 0.0,
+      "refined_pad_times": 317,
+      "at_focus": [
+        3,
+        34
+      ],
+      "status_at_focus": [
+        0,
+        0
+      ],
+      "shapes": [
+        "box"
+      ],
+      "source_sha256": "0cf6de0a8dcc064cd6a8ac5614d9f147080618cc1b3929ca57b5b389f9ae55b4"
+    },
+    "lab": {
+      "active_pairs": 3681,
+      "complete_pad_times": 997,
+      "missing_pad_times": 0,
+      "internal_pad_times": 2684,
+      "max_error_N": 4.1513983362051476e-08,
+      "max_depth_difference_m": 9.481482265982777e-10,
+      "max_depth_difference_all_m": 9.481482265982777e-10,
+      "refined_pad_times": 0,
+      "at_focus": [
+        369,
+        382
+      ],
+      "status_at_focus": [
+        0,
+        0
+      ],
+      "shapes": [
+        "cylinder"
+      ],
+      "source_sha256": "0f4af566dc59fc4df4972e7397fe67ee159e846fd65148f617b5d2a513c03631"
+    }
+  }
+}

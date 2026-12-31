@@ -10,7 +10,7 @@
 | `look_right` | H×W×3, uint8 | 가림을 줄이는 외부 B. 이름은 호출 규약이며 반드시 로봇의 오른쪽을 뜻하지 않는다. |
 | `look_wrist` | H×W×3, uint8 | 손목 또는 삽입 집게를 따라 움직이는 시점 |
 | `measure_depth` | H×W, uint16 | 손목 RGB와 같은 시점의 광축 깊이, mm. 유효 거리 밖은 0 |
-| `feel_contact` | 2×32×32×3, float32 | 왼쪽과 오른쪽, 행·열, 전단 U·V와 수직 성분 N. 모든 성분의 단위는 뉴턴 |
+| `feel_contact` | 2×77×3, float32 | 왼쪽·오른쪽 패드, 측정점, Fx·Fy·Fz 순서. 각 성분은 뉴턴(N) |
 | `sense_heat` | 24×32, float32 | 위에서 본 겉보기 표면 온도, °C. 두 부분을 번갈아 초당 8번 읽어 한 장을 초당 4번 완성 |
 | `listen` | 12,000, int16 | 가상 마이크 1개. 48kHz 모노, 현재 시각까지의 250ms, 유효 구간은 valid_samples 참조 |
 
@@ -23,7 +23,11 @@
 
 표의 해상도는 가로×세로다. 배열은 세로, 가로 순이다. 7개 입력은 카메라나 장치 7대를 뜻하지 않는다. 두 패드를 하나의 채널로 묶고 손목 RGB와 깊이는 같은 광학 중심을 쓴다. 원본 LIBERO에서 추가 카메라는 외부 A와 손목에서 가리는 영역이 적도록 왼쪽 위에 둔다. 열화상은 위에 고정해 여러 물체의 가림을 줄이고, 마이크는 손에서 떨어진 위치에서 접촉의 일시적인 변화를 읽는다. 위치, 시야각과 주기는 [rig.json](kit/rig.json)을 참조한다.
 
-**패드의 값**은 법선과 전단 성분을 합산한 시뮬레이터 힘이다. Panda는 16mm 정사각형 패드에 0.5mm 간격으로 모든 면의 접촉을 투영한다. 패드끼리 닿으면 힘이 생기며 패드 바깥의 손가락 몸체만 닿으면 0일 수 있다. 삽입 환경은 패드당 1,024개 물리 충돌 칸에 해당하는 힘을 모은다. 원래 각도 지도와 칸의 위치가 다를 수 있다. 표면의 겹침 깊이, 실제 압력, 젤의 변형 영상과 구분한다.
+**패드의 값**은 손끝 좌표계에서 물리 엔진이 계산한 힘이다. Fx와 Fy는 전단 두 성분, Fz는 압축이 양수인 법선 성분이다. 각 축은 양쪽 패드에 따로 붙어 있어 좌우 값을 월드 좌표처럼 더할 수 없다. 서로 마주 보는 패드끼리 닿아도 힘이 생긴다. 손가락 몸체만 물체에 닿으면 패드 값은 0이다.
+
+기본 `skillbook77`은 [배치 파일](kit/layout.csv)의 데이터 행 순서대로 77점을 쓴다. 배열은 0부터, 화면과 CSV의 점 번호는 1부터 센다. Panda의 16 × 16 mm 패드는 접촉 중점을, M3L의 22 × 37.5 mm 패드는 물리 충돌 칸의 중심을 쓴다. 각 위치에서 가까운 세 점에 세 축의 힘을 같은 비율로 나눈다. [좌표와 분배식, 원본 코드, 한계](TACTILE.ko.md)를 참조한다.
+
+기존 `pad_grid`는 좌우 × 32행 × 32열 × 3축이다. Panda는 패드 쪽 접촉 좌표를 0.5 mm 간격으로 모은다. M3L은 원본 집게의 1,024개 충돌 칸을 보존한다. 두 형식의 총합은 같아도 한 점과 한 칸의 물리적 위치가 다르다. 표시용 겹침 지도, 화살표, 접촉 대상 이름과 로봇 내부 접촉 표시를 기본 배열에 추가하지 않는다.
 
 ## 인터페이스
 
@@ -41,6 +45,9 @@ LIBERO 계열은 50ms마다 이동량·회전량·집게의 7차원 제어 행�
 ```python
 from skillbook import Benchmark, describe, list_tasks
 config = describe("G1")
+assert config["channels"]["feel_contact"]["shape"] == [2, 77, 3]
+legacy = describe("G1", tactile="pad_grid")
+assert legacy["channels"]["feel_contact"]["shape"] == [2, 32, 32, 3]
 env = Benchmark("G1")
 assert len(list_tasks()) == 130
 print(config["profile"]["actions"])
@@ -68,6 +75,7 @@ bash benchmark.sh info O1 --geometry fitted --demo 0
 bash benchmark.sh info Heat --layout 0 --goal 2
 bash benchmark.sh info lab --seed 321 --goal 0 --endpoint 4
 bash benchmark.sh info M3L --seed 20100
+bash benchmark.sh info G1 --tactile pad_grid
 ```
 
-`benchmark.sh`는 모든 환경에서 `pad_grid`를 명시한다. 내부의 구형 `run.sh api`를 직접 부르면 기존 시연 호환을 위해 기본 각도 지도와 다른 카메라가 선택될 수 있다. 배포된 벤치마크에는 공통 진입점을 사용한다.
+`benchmark.sh`는 모든 환경에서 `skillbook77`을 기본값으로 쓴다. 기존 1.0 코드에는 `--tactile pad_grid`를 붙인다. Python에서는 `Benchmark("G1", tactile="pad_grid")`로 지정한다. 내부의 구형 `run.sh api`를 직접 부르면 기존 시연 호환을 위해 기본 각도 지도와 다른 카메라가 선택될 수 있다. 배포된 벤치마크에는 공통 진입점을 사용한다.

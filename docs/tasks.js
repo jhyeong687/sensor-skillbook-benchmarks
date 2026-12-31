@@ -6,8 +6,10 @@ const chips={look_left:['외부 A','View A'],look_right:['외부 B','View B'],lo
 const item=c=>PANEL.tasks.find(r=>r.code===c), name=t=>T(t.label_ko,t.label_en),fixed=x=>Math.round(x*100)/100,
  count=x=>x==null?'—':fc(fixed(x)),pct=x=>x==null?'—':(x*100).toFixed(1)+'%',track=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 let task=item((params.get('case')||'O1').toUpperCase())||item('O1'),requested=Number(params.get('demo')||'0'),
-ep=task.episodes.find(a=>a.demo===requested)||task.episodes[0],mode='pad',data=null,pos=0,generation=0,active=false,raf=0;
+ep=task.episodes.find(a=>a.demo===requested)||task.episodes[0],mode='skill',data=null,pos=0,generation=0,active=false,raf=0;
 let ready=false,wasPlaying=false,targetTag='',script=null,caseCode=task.code;
+let manualPoint=null;
+SkillForce.legend($('taskScale'));
 function catalog(){
  const word=$('search').value.toLowerCase().trim(),filter=$('suiteFilter').value,
  list=PANEL.catalog.filter(q=>(filter==='all'||filter===q.suite)&&[q.code,q.task,KO_TASKS[q.task]?.ko,q.task.replaceAll('_',' '),q.suite,q.code?name(item(q.code)):''].join(' ').toLowerCase().includes(word));
@@ -96,7 +98,7 @@ function play(){
 function jump(idx){
  if(!ready)return;
  video.pause();pos=fit(Math.round(idx),0,data.nt-1);
- video.currentTime=pos/100;show(pos,true);
+ video.currentTime=pos/100+.001;show(pos,true);
 }
 function force(a,s,k,stride){const o=(s*stride+k)*3;return Math.hypot(a[o],a[o+1],a[o+2])}
 function moment(row){
@@ -130,18 +132,32 @@ function show(i,repaint=false){
  if(!ready||!data)return;
  i=fit(i,0,data.nt-1);if(i===pos&&!repaint)return;
  pos=i;
- const actual=mode==='pad'||mode==='shear',width=actual?32:16,dir=mode==='pad'?'n':mode;
- const h=Math.floor(i/5),pair=i*2,region=i*2048,raw=actual?data.pad.cells.read(i):data.grid.subarray(1536*i,1536*(i+1)),dp=mode==='depth',finger=moment(i),forces=[0,1].map(s=>force(data.force,i,s,2));
+ $('taskSync').href='index.html?scene='+task.code+(ep.demo===0?'&tick='+i:'&contact=1')+'#streams';
+ $('taskSync').textContent=ep.demo===0?'이 시점의 일곱 입력 ↗':'대표 시연의 일곱 입력 ↗';
+ const is77=mode==='skill'||mode==='skillT',actual=is77||mode==='pad'||mode==='shear',width=actual?32:16,dir=is77?(mode==='skill'?'n':'shear'):mode==='pad'?'n':mode;
+ const h=Math.floor(i/5),pair=i*2,region=i*2048,raw=is77?data.pad.read77(i):actual?data.pad.cells.read(i):data.grid.subarray(1536*i,1536*(i+1)),dp=mode==='depth',finger=moment(i),forces=[0,1].map(s=>force(data.force,i,s,2));
+ $('taskForceInfo').hidden=!actual;$('oldLegend').hidden=actual;
+ let read=null;
+ if(actual){
+  const z=[0,1].map(s=>SkillForce.stats(raw,s));
+  const large=z[0].peak>=z[1].peak?0:1;
+  read=manualPoint||{side:large,i:z[large].top};
+  const off=(read.side*raw.length/6+read.i)*3;
+  fieldText('taskRead',read.i<0?'패드 힘 0 N':(read.side?'오른쪽 ':'왼쪽 ')+(is77?(read.i+1)+'번':(read.i%32+1)+', '+(Math.floor(read.i/32)+1))+'   ·   '+['Fx','Fy','Fz'].map((v,j)=>v+' '+SkillForce.display(raw[off+j],3)).join('   ')+' N');
+  fieldText('taskScaleTitle',dir==='n'?'Fz (N)':'전단 (N)');
+  $('taskReset').hidden=!manualPoint
+ }
  let externalPad=0,self=0,partial=false,totalSites=0;
  for(let s=0;s<2;s++){
-  const p=pair+s,surface=data.field.subarray(p*1024,(p+1)*1024),q=fieldMetrics(surface,forces[s]),b=sumPad(raw,width,s);
+  const p=pair+s,surface=data.field.subarray(p*1024,(p+1)*1024),q=fieldMetrics(surface,forces[s]),b=actual?SkillForce.stats(raw,s):sumPad(raw,width,s);
   externalPad+=Number(data.counts[p*4+1]>0);self+=data.counts[p*4];partial||=!data.covered[p];totalSites+=q.count;
-  const report=dp?(q.count?fc(q.count)+' / 1024':'0 / 1024'):(b.count+' / '+width*width);
+  const report=dp?(q.count?fc(q.count)+' / 1024':'0 / 1024'):(b.count+' / '+(is77?77:width*width));
   fieldText('n'+s,report);
-  if(dp)drawField($('face'+s),surface,q,'depth');
+  if(actual)SkillForce.draw($('face'+s),raw,s,{kind:is77?'skill':'cells',sites:data.pad.sites,axis:dir,selected:read.side===s?read.i:-1});
+  else if(dp)drawField($('face'+s),surface,q,'depth');
   else drawPad($('face'+s),raw,width,s,b,{mode:dir,maxN:8,maxS:8,drawCentroid:false});
-  let note=dp?(q.peak*1e6).toFixed(1)+' µm'+(data.width[p]>32?' · '+data.width[p]+'²':''):((dir==='n'?b.n:Math.hypot(b.u,b.v)).toFixed(2)+' N');
-  fieldText('fp'+s,(dp?T('최대 ','Max '):T('격자 합력 ','Sum '))+note)
+  let note=dp?(q.peak*1e6).toFixed(1)+' µm'+(data.width[p]>32?' · '+data.width[p]+'²':''):(actual?(dir==='n'?'ΣFz '+SkillForce.display(b.z):'|ΣT| '+SkillForce.display(b.shear))+' N':b.n.toFixed(2)+' N');
+  fieldText('fp'+s,(dp?T('최대 ','Max '):actual?'':T('격자 합력 ','Sum '))+note)
  }
  if(dp)fieldStrip($('legend'),'depth');else tactileStrip($('legend'),8,dir,dir==='n');
  fieldText('low',dir==='n'?'−8 N':'0');fieldText('high',dp?'≥ 250 µm':'≥ 8 N');
@@ -149,7 +165,10 @@ function show(i,repaint=false){
  let desc=externalPad===2?T('양쪽 패드에 외부 접촉','External contact at both pads'):externalPad===1?T('한쪽 패드에 외부 접촉','External contact at one pad'):touching?T('손가락 몸체 또는 손바닥에만 외부 접촉','External load only on housing or palm'):self?T('두 패드가 서로 닿음','The two pads touch each other'):T('외부 접촉 없음','No external gripper contact');
  if(partial)desc+=T(' · 안쪽 면 일부 누락',' · Incomplete inner-face support');
  if(self&&touching)desc+=T(' · 패드끼리도 접촉',' · Mutual pad contact');
- fieldText('explain',actual?SkillTracks.detail(data.pad,i):desc);$('explain').classList.toggle('warn',dp&&partial||!!touching&&!externalPad);
+ fieldText('explain',actual?SkillTracks.detail(data.pad,i,!is77):desc);
+ const peak=Math.max(+$('face0').dataset.peak, +$('face1').dataset.peak);
+ if(actual&&peak>=100)$('explain').textContent+='  ·  한 '+(is77?'점':'칸')+'의 힘 크기 '+SkillForce.display(peak)+' N (시뮬레이션 피크)';
+ fieldText('loadState','영상 '+(h*.05).toFixed(2)+'초  ·  촉각 '+(i*.01).toFixed(2)+'초');$('explain').classList.toggle('warn',dp&&partial||!!touching&&!externalPad);
  $('forces').innerHTML=[T('좌측 패드','Left pad'),T('우측 패드','Right pad'),T('좌측 손가락','Left finger'),T('우측 손가락','Right finger'),T('손바닥','Palm')].map((s,j)=>'<div><span>'+s+'</span><strong>'+[...forces,...finger][j].toFixed(2)+' <i>N</i></strong></div>').join('');
  $('cursor').style.left=(i*100/(data.nt-1))+'%';$('seek').value=i;
  fieldText('clock',(i*.01).toFixed(2)+' / '+((data.nt-1)*.01).toFixed(2)+' s');
@@ -192,6 +211,19 @@ function resolve(){
  if(!mediaReady||!loadedClip||ready)return;
  ready=true;$('replay').classList.remove('pending');
  buttons(true);$('seek').max=data.nt-1;diagram();fieldText('loadState',T('20 Hz 영상 · 100 Hz 촉각','20 Hz RGB · 100 Hz touch'));
+ // Keep discovery of first touch and deliberate no-pad examples honest.
+ const rows=data.pad.events,original=data.center;
+ const both=[],one=[],hand=[];
+ rows.forEach((r,j)=>{
+  if(r[0].some(v=>r[1].includes(v)))both.push(j);
+  if(r[0].length||r[1].length)one.push(j);
+  if(r[2].length||r[3].length)hand.push(j);
+ });
+ const valid=both.length?both:one.length?one:hand;
+ if(valid.length&&!valid.includes(original)){
+   data.center=valid[Math.floor(valid.length/2)];
+   fieldText('keyRule',both.length?'같은 물체가 양쪽 패드에 닿은 구간에서 골랐다.':one.length?'한쪽 패드에 외부 접촉이 있는 구간에서 골랐다.':'손가락 몸체 또는 손바닥에 외부 접촉이 있는 구간에서 골랐다.')
+ }
  const t=params.has('t')&&generation===1?Math.round(Number(params.get('t'))*100):data.center;
  jump(Number.isFinite(t)?t:data.center);
  if(params.get('play')==='1'&&generation===1)play()
@@ -208,7 +240,7 @@ window.stockReceive=async record=>{
  }catch(e){if(key===generation)fail();console.error(e)}
 };
 function loadClip(){
- const id=++generation;targetTag=ep.tag;video.pause();ready=mediaReady=loadedClip=false;data=null;
+ manualPoint=null;const id=++generation;targetTag=ep.tag;video.pause();ready=mediaReady=loadedClip=false;data=null;
  $('replay').classList.add('pending');buttons(false);if(script)script.remove();
  fieldText('loadState',T('센서 기록 여는 중…','Loading recorded signals…'));
  script=document.createElement('script');script.src='data/stock-touch/'+ep.tag+'.js?v='+ep.js_sha.slice(0,10);
@@ -235,7 +267,25 @@ $('first').onclick=()=>jump(data.target_start<0?data.first:data.target_start);
 $('center').onclick=()=>jump(data.center);$('plus').onclick=()=>jump(pos+1);$('minus').onclick=()=>jump(pos-1);
 $('trialCSV').onclick=csv;
 $('traceHit').onclick=e=>jump((data.nt-1)*e.offsetX/e.target.clientWidth);
-bind('#fieldMode',id=>{mode=id;show(pos,true)});
+bind('#fieldMode',id=>{manualPoint=null;mode=id;show(pos,true)});
+ $('taskReset').onclick=()=>{manualPoint=null;show(pos,true)};
+ for(let j=0;j<2;j++){
+  const cv=$('face'+j);
+  const pick=n=>{video.pause();manualPoint=n>=0?{side:j,i:n}:null;show(pos,true)};
+  cv.onclick=e=>{if(ready&&!$('taskForceInfo').hidden)pick(SkillForce.at(cv,e))};
+  cv.onkeydown=e=>{
+    if(!ready||$('taskForceInfo').hidden||!['Escape','ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key))return;
+    e.preventDefault();const a=mode.startsWith('skill')?data.pad.read77(pos):data.pad.cells.read(pos);
+    const i=manualPoint?.side===j?manualPoint.i:SkillForce.stats(a,j).top;
+    pick(e.key==='Escape'?-1:SkillForce.move(cv,i,e.key))
+  }
+ }
+ $('taskCsv').onclick=()=>{
+  if(!ready)return;video.pause();
+  const a=data.pad.read77(pos),rows=['time_s,side,point_1based,x_mm,y_mm,Fx_N,Fy_N,Fz_N'];
+  for(let i=0;i<154;i++)rows.push([(pos/100).toFixed(2),i<77?'L':'R',i%77+1,...data.pad.sites[i%77].map(z=>8*z),...a.subarray(i*3,i*3+3)].join(','));
+  exportFile(ep.tag+'-'+pos+'-77.csv',rows.join('\n')+'\n')
+ };
 video.onplay=()=>{syncButtons();cancelAnimationFrame(raf);cycle()};
 video.onpause=()=>{syncButtons();cancelAnimationFrame(raf)};
 video.onended=()=>{show(data.nt-1,true);syncButtons()};

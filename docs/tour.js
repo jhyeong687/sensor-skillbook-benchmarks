@@ -3,9 +3,10 @@
  const sec=$('tour'),stage=$('tourStage'),canvas=$('tourCanvas'),sel=$('tourSelect'),tip=$('tourLabel'),nav=sec.querySelector('.tourNav');
  const names=Object.fromEntries(PANEL.tasks.map(r=>[r.code,r.label_ko]));
  Object.assign(names,{lab:'화학 실험대',Heat:'온도만 바꾼 그릇',20101:'삽입 · 시연 B',20100:'삽입 · 시연 A',20102:'삽입 · 시연 C'});
- let code='L2',obj,engine=null,visible=false,ready=false,loading=false,serial=0,script=null;
- const low=matchMedia('(prefers-reduced-motion: reduce)'),short=matchMedia('(max-height:565px)');
- let off=low.matches||short.matches,progress=0,phase=-1,yaw=0,tilt=0,zoom=1,schedule=0,drag=null;
+ let code='G2',obj,engine=null,visible=false,ready=false,loading=false,serial=0,script=null;
+ const low=matchMedia('(prefers-reduced-motion: reduce)');
+ let spin=!low.matches,stageVisible=false,spinning=0,last=0,rest=0,priorY=scrollY,progress=0,phase=-1,yaw=0,tilt=0,zoom=1,schedule=0,drag=null;
+ const loops=$$('.spinGallery button'),visibleLoops=new Set();
  const views=['전체','열화상','마이크','손목','촉각'];
  const axes=['B','ir','mic','wrist','pads'];
  const labels={A:'외부 A',B:'외부 B',ir:'열화상',mic:'마이크',wrist:'손목 RGB·깊이',pads:'손끝 패드'};
@@ -40,9 +41,9 @@
     '외부에서 가려지는 손끝을 따라가기 위해 손목 영상을 쓴다. 같은 시점의 깊이 영상은 픽셀마다 손목에서 얼마나 떨어져 있는지를 보여 준다.',
     stock?'접촉 시 목표의 유효 깊이가 남은 시연은 최소 거리 195 mm에서 5/60개, 70 mm에서 60/60개였다. 이상적인 깊이에 거리 제한만 적용한 결과다.':ins?'유효 거리는 70~500 mm다. 시뮬레이터에서 계산한 깊이에 거리 제한을 적용했다.':'195 mm보다 가까운 곳은 무효로 둔다. 이때는 손목 영상과 촉각을 함께 살펴본다.'],
    ['양쪽 손끝 · 패드 2개','어디에 닿았고, 얼마나 눌렸을까?',
-    ins?'이 집게에는 좌우 32 × 32개씩 충돌 구역이 있다. 원래 각도 격자에 모인 힘과 직접 닿은 셀의 힘을 비교한다.':
+    ins?'각 패드의 32×32개 충돌 칸에서 힘을 읽어 가까운 77개 측정점 중 세 점에 나눈다. 원본 각도 지도도 비교할 수 있다.':
     '손가락 안쪽의 16 × 16 mm 패드에서 접촉 위치와 힘을 읽는다. 손가락 옆면으로 물체를 밀면 동작은 진행돼도 패드 값이 0일 수 있다.',
-    ins?'조작 주기는 22 ms다. 손잡이를 계속 잡고 있으므로 시작부터 힘이 걸리며 변화량과 절댓값을 구분해야 한다.':'초당 100회, 양쪽 패드에 수직 힘과 두 방향 전단력을 기록한다. 점의 넓이가 실제 압력 면적을 뜻하지는 않는다.']
+    ins?'조작 주기는 22 ms다. 손잡이를 계속 잡고 있으므로 시작부터 힘이 걸리며 변화량과 절댓값을 구분해야 한다.':'초당 100회, 패드마다 77점에 전단 두 축과 압축 한 축을 기록한다. 점 크기는 힘을 읽기 위한 표시다.']
   ][k];
   for(const [j,id] of ['tourType','tourTitle','tourReason','tourInfo'].entries())text(id,t[j]);
   nav.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k?'true':'false'));
@@ -53,6 +54,7 @@
   if(!obj)return;
   const idx=Math.max(0,Math.min(4,Math.round(progress*4)));
   if(phase!==idx){phase=idx;copy(idx)}
+  if(ready)canvas.dataset.orbit=yaw.toFixed(3);
   const points=ready?engine.draw(progress,yaw,tilt,zoom):obj.overview;
   $('tourBar').style.width=(progress*100).toFixed(2)+'%';
   if(!points||!points[axes[idx]]){tip.hidden=true;return}
@@ -71,50 +73,76 @@
   return q.top<innerHeight+560&&q.bottom>-560
  }
  function position(){
+  const rect=stage.getBoundingClientRect();
+  const inView=rect.top<innerHeight+90&&rect.bottom>-90;
+  if(inView!==stageVisible){stageVisible=inView;animate()}
   if(near()&&!ready&&!loading){visible=true;load()}
-  if(off||sec.classList.contains('tourLarge')||short.matches)return;
-  const rect=sec.getBoundingClientRect(),size=Math.max(1,rect.height-sec.querySelector('.tourPin').offsetHeight);
-  const p=fit(-rect.top/size,0,1);
-  if(p!==progress){progress=p;update()}
+  if(spin&&stageVisible&&!low.matches&&!drag&&!sec.classList.contains('tourLarge')&&performance.now()>rest){
+   const dy=scrollY-priorY;
+   if(Math.abs(dy)<innerHeight*.7){yaw=(yaw+dy*.045)%360;update()}
+  }
+  priorY=scrollY
  }
  function choose(k){
-  yaw=tilt=0;zoom=1;progress=k/4;
-  if(!off&&!short.matches&&!sec.classList.contains('tourLarge')){
-   const rect=sec.getBoundingClientRect();window.scrollTo({top:scrollY+rect.top+progress*Math.max(1,rect.height-sec.querySelector('.tourPin').offsetHeight),behavior:'instant'})
+  yaw=tilt=0;zoom=1;progress=k/4;rest=performance.now()+2800;update()
+ }
+ function cycle(now){
+  spinning=0;
+  if(!spin||!stageVisible||document.hidden||!ready)return;
+  const delta=last?Math.min(130,now-last):0;
+  if(!last||now-last>=1000/25){
+   if(!drag&&now>rest){yaw=(yaw+delta*.012)%360;draw()}
+   last=now;
   }
-  update();
+  spinning=requestAnimationFrame(cycle)
+ }
+ function animate(){
+  const on=spin&&!document.hidden;
+  for(const b of loops){
+   const v=b.querySelector('video');
+   if(on&&visibleLoops.has(b)&&!sec.classList.contains('tourLarge')){
+    if(!v.getAttribute('src')){v.muted=true;v.src=v.dataset.path}
+    if(v.paused)v.play().catch(()=>{})
+   }else if(!v.paused)v.pause()
+  }
+  if(!on||!stageVisible||!ready){
+   if(spinning)cancelAnimationFrame(spinning);spinning=0;last=0;
+  }else if(!spinning)spinning=requestAnimationFrame(cycle)
+ }
+ function controls(){
+   $('tourMode').textContent=spin?'회전 멈춤':'자동 회전';
+   $('spinMode').textContent=spin?'Ⅱ  전체 회전 멈춤':'▶  전체 자동 회전';
+   for(const b of [$('tourMode'),$('spinMode')])b.setAttribute('aria-pressed',String(spin));
+   if(ready)text('tourHint',spin?'자동 회전 중 · 드래그하거나 방향키로 각도를 바꿀 수 있습니다.':'드래그하거나 방향키로 각도를 바꿀 수 있습니다.');
+   animate()
  }
  function useEngine(){
   if(window.createInstrument)return Promise.resolve();
   return script??=new Promise((ok,no)=>{const n=document.createElement('script');n.onload=ok;n.onerror=no;n.src='rig-engine.js';document.head.appendChild(n)})
  }
  async function load(){
-  if((!visible&&!near())||!obj||off||ready||loading)return;loading=true;const loadId=++serial;
+  if((!visible&&!near())||!obj||ready||loading||stage.dataset.failed===code)return;loading=true;const loadId=++serial;
   text('tourBadge','3D 불러오는 중');
   try{
-   await useEngine();if(loadId!==serial||off)return;
+   await useEngine();if(loadId!==serial)return;
    if(!engine)engine=window.createInstrument(canvas);
    await engine.change(code,obj);
-   if(loadId!==serial||off)return;
+   if(loadId!==serial)return;
    loading=false;ready=true;draw();stage.classList.add('live');text('tourBadge','3D · '+(code==='Heat'?'열 대조':code==='lab'?'실험대':code));
-   text('tourHint','스크롤로 둘러보거나 장비를 좌우로 드래그하세요.');
+   controls();
   }catch(err){
    if(loadId!==serial)return;
-   console.warn('Viewer fallback',err.message);
+   stage.dataset.failed=code;console.warn('Viewer fallback',err.message);
    loading=false;ready=false;stage.classList.remove('live');text('tourBadge','정지 배치도');
    text('tourHint','센서 이름을 누르면 정지 배치도에서 위치를 볼 수 있어요.');update();
   }
  }
- function toggle(){
-  sec.classList.toggle('reduced',off);
-  $('tourMode').textContent=off?'3D 켜기':'회전 끄기';$('tourMode').setAttribute('aria-pressed',String(!off));
-  if(off){++serial;loading=false;ready=false;stage.classList.remove('live');text('tourBadge','정지 배치도');text('tourHint','센서 이름을 눌러 배치와 근거를 확인하세요.')}
-  else{position();load()}
-  update();
- }
  function change(){
-  ++serial;code=sel.value;obj=RIG_MODELS[code];phase=-1;ready=false;loading=false;yaw=tilt=0;zoom=1;
-  stage.classList.remove('live');
+  ++serial;code=sel.value;progress=0;rest=0;
+  $('tourFeel').href='?scene='+code+'&contact=1#streams';
+  for(const card of loops)card.setAttribute('aria-pressed',String(card.dataset.scene===code));
+  obj=RIG_MODELS[code];phase=-1;ready=false;loading=false;yaw=tilt=0;zoom=1;
+  delete stage.dataset.failed;stage.classList.remove('live');
   const lab=code==='lab',heat=code==='Heat',insert=code.startsWith('20');
   $('tourPoster').src=lab?'figures/rig-main.webp':'figures/models/'+code+'.webp';
   $('tourPoster').alt=names[code]+' 센서 위치 설명도';
@@ -131,16 +159,27 @@
   $('tourCoords').innerHTML=Object.entries(xyz).map(([k,v])=>'<tr><th>'+ (labels[k]||k)+'</th>'+v.map(z=>'<td>'+Number(z.toFixed(4))+'</td>').join('')+'</tr>').join('');
   const a=$('tourLink');a.href=lab?'#assay':heat?'#heat':insert?'touch.html?clip='+code:'tasks.html?case='+code;
   a.textContent=(insert?'삽입 기록 보기':lab?'실험대 보기':heat?'온도 대조 보기':'원본 시연 보기')+' ↗';
-  update();load();
+  animate();update();load();
  }
  for(let i=0;i<5;i++){
   const b=document.createElement('button');b.type='button';b.textContent=views[i];b.onclick=()=>choose(i);nav.appendChild(b)
  }
- sel.value=RIG_MODELS.L2?'L2':sel.options[0].value;sel.onchange=change;
- $('tourMode').onclick=()=>{const t=sec.getBoundingClientRect().top;off=!off;toggle();if(t<0||!off)sec.scrollIntoView({block:'start',behavior:'instant'})};
- $('tourReset').onclick=()=>{yaw=tilt=0;zoom=1;update()};
+ const query=new URLSearchParams(location.search).get('scene');
+ sel.value=Object.prototype.hasOwnProperty.call(RIG_MODELS,query)?query:'G2';
+ sel.onchange=change;
+ $('spinMode').onclick=$('tourMode').onclick=()=>{spin=!spin;rest=0;position();controls()};
+ $('tourReset').onclick=()=>{yaw=tilt=0;zoom=1;rest=performance.now()+2200;update()};
+ const preview=new IntersectionObserver(rows=>{
+  for(const r of rows)if(r.isIntersecting)visibleLoops.add(r.target);else visibleLoops.delete(r.target);animate()
+ },{threshold:0});
+ for(const card of loops){
+  preview.observe(card);
+  card.onclick=()=>{sel.value=card.dataset.scene;change()}
+ }
+ new IntersectionObserver(position,{rootMargin:'90px'}).observe(stage);
+ document.addEventListener('visibilitychange',animate);
  function large(state){
-  sec.classList.toggle('tourLarge',state);
+  sec.classList.toggle('tourLarge',state);animate();
   document.documentElement.style.overflow=state?'hidden':'';
   $('tourExpand').textContent=state?'×':'⛶';$('tourExpand').setAttribute('aria-label',state?'크게 보기 닫기':'배치도 크게 보기');
   if(state)canvas.focus({preventScroll:true});else $('tourExpand').focus({preventScroll:true});
@@ -150,14 +189,14 @@
  addEventListener('keydown',e=>{if(e.key==='Escape'&&sec.classList.contains('tourLarge'))large(false)});
  canvas.onpointerdown=e=>{if(!ready||e.button!==0)return;canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,yaw,tilt}};
  canvas.onpointermove=e=>{if(!drag||!ready)return;yaw=drag.yaw-(e.clientX-drag.x)*.45;tilt=fit(drag.tilt+(e.clientY-drag.y)*.27,-44,54);update()};
- canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>drag=null;
- canvas.onkeydown=e=>{if(!ready)return;if(e.key==='ArrowLeft')yaw-=15;else if(e.key==='ArrowRight')yaw+=15;else if(e.key==='ArrowDown')tilt-=6;else if(e.key==='ArrowUp')tilt+=6;else if(e.key==='Home')yaw=tilt=0;else return;e.preventDefault();update()};
+ canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>{drag=null;rest=performance.now()+3000};
+ canvas.onkeydown=e=>{if(!ready)return;if(e.key==='ArrowLeft')yaw-=15;else if(e.key==='ArrowRight')yaw+=15;else if(e.key==='ArrowDown')tilt-=6;else if(e.key==='ArrowUp')tilt+=6;else if(e.key==='Home')yaw=tilt=0;else return;e.preventDefault();rest=performance.now()+3000;update()};
  canvas.addEventListener('webglcontextlost',ev=>{ev.preventDefault();loading=false;ready=false;stage.classList.remove('live');text('tourBadge','정지 배치도');update()});
  canvas.addEventListener('webglcontextrestored',()=>{load()});
  const onHeight=()=>{position();update()};
  addEventListener('scroll',position,{passive:true});addEventListener('resize',onHeight);new ResizeObserver(onHeight).observe(stage);
  new IntersectionObserver(items=>{visible=items[0].isIntersecting;if(visible){position();load()}},{rootMargin:'420px'}).observe(sec);
- low.addEventListener('change',()=>{off=low.matches;toggle()});
- change();toggle();
+ low.addEventListener('change',()=>{spin=!low.matches;controls()});
+ change();controls();
  addEventListener("load",position);addEventListener("pageshow",position);requestAnimationFrame(position);
 })();

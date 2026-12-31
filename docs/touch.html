@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>손끝 촉각 뷰어 · 센서 스킬북</title><link rel="stylesheet" href="base.css?v=6493475ccb"><link rel="stylesheet" href="touch.css?v=bdc41051d7"><link rel="stylesheet" href="blue.css?v=6ed9d5a92f"></head><body><a href="#main" class="skip"><span lang="ko">본문으로</span></a>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>손끝 촉각 뷰어 · 센서 스킬북</title><link rel="stylesheet" href="base.css?v=6493475ccb"><link rel="stylesheet" href="touch.css?v=bdc41051d7"><link rel="stylesheet" href="blue.css?v=6ed9d5a92f"><link rel="stylesheet" href="forces.css?v=888d18aa5a"><link rel="stylesheet" href="aux.css?v=a2d5417a5a"></head><body><a href="#main" class="skip"><span lang="ko">본문으로</span></a>
     <header class="top"><div class="wrap"><a class="brand" data-local="index.html" href="index.html">Sensor Skillbook</a>
     <nav><a class="" href="#probe"><span lang="ko">전송 형식</span></a><a class="" href="tasks.html" data-local="tasks.html"><span lang="ko">과제 선정</span></a><a class="" href="index.html#rig" data-local="index.html#rig"><span lang="ko">센서 배치</span></a><a class="keep" href="index.html" data-local="index.html"><span lang="ko">연구 개요 ↗</span></a></nav></div></header><main id="main">
     <section class="wrap viewer">
@@ -6,7 +6,7 @@
     <h1><span lang="ko">손끝에 걸리는 힘</span></h1></div>
     <div class="pick"><label class="sub" for="clip"><span lang="ko">시뮬레이션 기록</span></label>
     <select id="clip"><option value="lab" data-ko="실험대 · 시료 옮기기" data-en="Lab · Sample transfer">실험대 · 시료 옮기기</option><option value="20101" data-ko="M3L · 삽입 성공  /  20101" data-en="M3L · Inserted  /  20101">M3L · 삽입 성공  /  20101</option><option value="20100" data-ko="M3L · 삽입 실패  /  20100" data-en="M3L · Missed  /  20100">M3L · 삽입 실패  /  20100</option><option value="20102" data-ko="M3L · 삽입 실패  /  20102" data-en="M3L · Missed  /  20102">M3L · 삽입 실패  /  20102</option></select></div></div>
-    <div class="actions" style="margin:0 0 14px"><a class="btn primary" id="physicalLink" href="index.html#streams">패드 충돌 칸과 비교 ↗</a></div><div class="worktop">
+    <div class="actions" style="margin:0 0 14px"><a class="btn primary" id="physicalLink" href="index.html#streams">패드 충돌 칸과 비교 ↗</a><a class="btn" href="tactile-method.html">촉각 설정 근거 ↗</a></div><div class="worktop">
     <div class="leftpane">
     <div class="flex between toolrow">
     <b id="scenario"></b><span class="sub" id="rate"></span></div>
@@ -16,8 +16,9 @@
     <div class="leftcap"><span id="state"></span><span id="sent"></span></div></div>
     <div class="rightpane">
     <div class="flex between toolrow">
-    <div class="seg" id="signal"><button data-id="depth"><span lang="ko">표면 눌림</span></button><button data-id="load"><span lang="ko">추정 하중</span></button><button data-id="n"><span lang="ko">원본 점</span></button><button data-id="shear"><span lang="ko">전단력</span></button></div>
+    <div class="seg" id="signal"><button data-id="skill">스킬북 77점</button><button data-id="depth"><span lang="ko">표면 눌림</span></button><button data-id="load"><span lang="ko">추정 하중</span></button><button data-id="n"><span lang="ko">원본 점</span></button><button data-id="shear"><span lang="ko">전단력</span></button></div>
     <label class="toggle"><input id="delta" type="checkbox"> <span lang="ko">시작 대비 변화</span></label></div>
+    <div id="pointChoices"><div class="seg" id="pointAxis"><button data-id="n" aria-pressed="true">압축력</button><button data-id="shear">전단력</button></div><div class="seg" id="pointView"><button data-id="oblique" aria-pressed="true">입체</button><button data-id="front">정면</button></div><label class="toggle"><input type="checkbox" id="detailVectors" checked> 힘 벡터</label></div>
     <div class="pinch"><figure class="pad">
     <div class="padhead"><span><i class="dot mark0"></i><span lang="ko">왼쪽 패드</span></span><b id="force0">—</b></div>
     <div class="surface"><canvas id="pad0" width="640" height="640" tabindex="0" data-ako="왼쪽 패드 촉각 지도. 방향키로 한 칸씩 선택" data-aen="Left finger map. Arrow keys select cells" role="img"></canvas><span class="axis">+V ↑</span><span class="axis hori">+U →</span></div>
@@ -27,6 +28,7 @@
     <div class="surface"><canvas id="pad1" width="640" height="640" tabindex="0" data-ako="오른쪽 패드 촉각 지도. 방향키로 한 칸씩 선택" data-aen="Right finger map. Arrow keys select cells" role="img"></canvas><span class="axis">+V ↑</span><span class="axis hori">+U →</span></div>
     <div class="padfoot" id="meta1"></div>
     </figure></div>
+    <div id="pointLegend"><div class="smallSegment"><span id="pointKey">Fz (N)</span><div class="forceStops" id="pointScale"></div></div><div id="pointLine"></div></div>
     <div class="bar"><span id="lower"></span><canvas width="256" height="9" id="scale" aria-hidden="true"></canvas><span id="upper"></span><span id="freq"></span></div></div></div>
     <div class="shapeDesc" id="shapeDesc"></div>
     <div class="player">
@@ -43,25 +45,25 @@
     <div class="flex between legend"><span><i class="dot mark0"></i><span lang="ko">왼쪽</span> &nbsp; <i class="dot mark1"></i><span lang="ko">오른쪽</span> &nbsp; <i class="diamond"></i> <span id="marker"></span></span><span id="graphlabel"></span></div>
     <div class="chapters" id="chapters"></div></div>
     <div class="probegrid">
-    <article><div class="flex between"><h3><span lang="ko">한 칸의 힘 읽기</span></h3>
+    <article><div class="flex between"><h3><span lang="ko">한 지점의 힘 읽기</span></h3>
     <button class="btn compact" id="strong"><span lang="ko">최대 힘 따라가기</span></button></div>
-    <p class="caption"><span lang="ko">지도에서 한 칸을 누르거나 방향키로 선택한다. 시점을 바꿔도 선택한 칸은 유지된다.</span></p>
+    <p class="caption"><span lang="ko">패드의 점이나 칸을 누르거나 방향키로 선택한다. 시점을 바꿔도 선택한 지점은 유지된다.</span></p>
     <div id="cell"></div>
     <p class="note" id="padnote"></p><div class="actions" id="fieldsOut"><button id="savefield" class="btn compact"><span lang="ko">표면 원본 NPY ↓</span></button><button id="savepatch" class="btn compact"><span lang="ko">깊이·추정 하중 CSV ↓</span></button></div></article>
-    <article><h3><span lang="ko">로봇이 받은 정보</span></h3>
+    <article><h3><span lang="ko">기존 기록의 관측 시점</span></h3>
     <p id="controller"></p><p id="explain"></p>
     <div class="actions"><button class="btn compact" id="frames"><span lang="ko">원본 힘 CSV ↓</span></button>
     <button id="series" class="btn compact"><span lang="ko">전체 힘 기록 CSV ↓</span></button></div>
     </article></div>
     </section>
     <section class="rule padY" id="probe"><div class="wrap">
-     <div class="eyebrow">직접 요청하기 &nbsp; / &nbsp; 센서 API</div>
+     <div class="eyebrow">저장 기록으로 확인하는 센서 API</div>
      <h2><span lang="ko">몇 장을 보낼까?</span></h2>
      <p class="intro mt"><span lang="ko">위에서 고른 시점까지의 기록으로 지도와 요약을 요청할 수 있다. 실험대에서는 표면 깊이와 추정 하중도 선택할 수 있다. 전송 크기는 압축 전 배열만 계산한다.</span></p>
      <div class="request">
      <div class="kit">
      <div class="fields">
-     <label><span lang="ko">데이터 형태</span><select id="fmt"><option value="map" data-ko="원본 힘 지도" data-en="Full force map">원본 힘 지도</option><option value="imprint" data-ko="32 × 32 표면 눌림" data-en="32 × 32 surface overlap">32 × 32 표면 눌림</option><option value="load32" data-ko="32 × 32 추정 하중" data-en="32 × 32 estimated load">32 × 32 추정 하중</option><option value="summary" data-ko="힘과 중심 요약" data-en="Forces and centroid">힘과 중심 요약</option><option value="grid8" data-ko="8 × 8 블록 합" data-en="8 × 8 block sums">8 × 8 블록 합</option><option value="grid16" data-ko="16 × 16 블록 합" data-en="16 × 16 block sums">16 × 16 블록 합</option></select></label>
+     <label><span lang="ko">데이터 형태</span><select id="fmt"><option value="skillbook77">스킬북 77점 · 3축</option><option value="map" data-ko="원본 힘 지도" data-en="Full force map">원본 힘 지도</option><option value="imprint" data-ko="32 × 32 표면 눌림" data-en="32 × 32 surface overlap">32 × 32 표면 눌림</option><option value="load32" data-ko="32 × 32 추정 하중" data-en="32 × 32 estimated load">32 × 32 추정 하중</option><option value="summary" data-ko="힘과 중심 요약" data-en="Forces and centroid">힘과 중심 요약</option><option value="grid8" data-ko="8 × 8 블록 합" data-en="8 × 8 block sums">8 × 8 블록 합</option><option value="grid16" data-ko="16 × 16 블록 합" data-en="16 × 16 block sums">16 × 16 블록 합</option></select></label>
      <label><span lang="ko">선택 규칙</span><select id="rule"><option value="latest" data-ko="가장 최근 1장" data-en="Latest sample">가장 최근 1장</option><option value="event" data-ko="양쪽 접촉 변화" data-en="Bilateral event">양쪽 접촉 변화</option><option value="peak" data-ko="구간별 최대" data-en="Window peaks">구간별 최대</option><option value="uniform" data-ko="균일 간격" data-en="Uniform spacing">균일 간격</option><option value="all" data-ko="모든 시점" data-en="Entire window">모든 시점</option></select></label>
      <label><span lang="ko">과거 구간</span><select id="hist"><option value="250">250 ms</option><option value="500" selected>500 ms</option><option value="1000">1,000 ms</option></select></label>
      <label><span lang="ko">요청 장수</span><select id="howmany"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>10</option></select></label>
@@ -78,8 +80,8 @@
      <p class="caption"><span lang="ko">이 뷰어는 저장된 기록을 읽는다. 실제 시뮬레이터에서는 현재 제어 시각 또는 최근 동작의 종료 시각을 기준으로 요청한다.</span></p>
     </div></section>
     <section class="wrap rule padY more"><div class="eyebrow">측정 방식과 한계</div>
-    <h2><span lang="ko">이 지도가 말해 주는 것</span></h2>
-    <div class="profileIntro"><h3>MuJoCo tactile · 32 × 32</h3>
+    <h2><span lang="ko">함께 비교하는 기존 센서 표현</span></h2>
+    <div class="profileIntro"><h3>실험대의 표면 겹침 · 32 × 32</h3>
     <p><span lang="ko">손끝의 16 × 16 mm 표면을 한 변이 0.5 mm인 칸으로 나눴다. 원래 LIBERO 동작은 MuJoCo 3.3.0이 계산한다. 접촉한 형상과 자세를 별도의 3.9.0 모델로 보내 공식 mesh tactile 센서로 각 칸의 겹침 깊이를 측정했다.</span></p>
     <p><span lang="ko">표면 눌림은 강체 형상의 겹침이며 실리콘의 실제 변형과 다르다. 추정 하중은 각 칸의 깊이에 비례해 원래 손끝의 압축력을 나눈 값이다. 깊이의 총합이 0이면 분배하지 않는다. 이 가정은 힘의 합만 보존하며 원래 접촉 모멘트와 국소 응력을 재현하지 않는다.</span></p>
     <div class="actions"><a class="affordance" href="readings/surface_audit.json"><span lang="ko">3,681개 접촉 쌍 검증 ↗</span></a><a class="affordance" href="https://mujoco.readthedocs.io/en/latest/XMLreference.html#sensor-tactile"><span lang="ko">센서 명세 ↗</span></a></div></div>
@@ -91,4 +93,4 @@
     <p><span lang="ko">표시한 힘은 모두 시뮬레이터가 계산한 값이다. 누르는 압력, 젤 변형 영상, 실물 센서의 안전 한도로 해석할 수 없다. 두 환경의 손가락과 접촉 모델이 달라서 힘의 크기도 직접 비교하기 어렵다.</span></p>
     <a class="affordance" href="https://github.com/carlosferrazza/tactile_envs"><span lang="ko">M3L 원본 환경 ↗</span></a></div></div>
     <div class="actions mt"><a class="btn primary" href="index.html#registration" data-local="index.html#registration"><span lang="ko">접촉 정합성 보기 →</span></a><a class="btn" href="readings/grid-summary.json"><span lang="ko">원자료 검증표</span></a><a class="btn" href="readings/rig.json"><span lang="ko">센서 설정</span></a></div>
-    </section></main><footer><div class="wrap flex between"><span>Sensor Skillbook &nbsp; / &nbsp; MuJoCo &nbsp; / &nbsp; <span lang="ko">시뮬레이션 연구 기록</span></span><a class="" href="#main"><span lang="ko">위로 ↑</span></a></div></footer><script src="toolkit.js?v=639b0cfc40"></script><script src="data/touch.js?v=b23932fd44"></script><script src="data/surface.js?v=1d389b0727"></script><script src="pad.js?v=2dd5909869"></script><script src="surface.js?v=23ab980b74"></script><script src="streams.js?v=929cd1c3f4"></script><script src="touch.js?v=e374a55c49"></script></body></html>
+    </section></main><footer><div class="wrap flex between"><span>Sensor Skillbook &nbsp; / &nbsp; MuJoCo &nbsp; / &nbsp; <span lang="ko">시뮬레이션 연구 기록</span></span><a class="" href="#main"><span lang="ko">위로 ↑</span></a></div></footer><script src="toolkit.js?v=8de414fd90"></script><script src="data/touch.js?v=b23932fd44"></script><script src="data/surface.js?v=1d389b0727"></script><script src="pad.js?v=2dd5909869"></script><script src="surface.js?v=23ab980b74"></script><script src="forces.js?v=77764e3ed2"></script><script src="streams.js?v=20d3e6f250"></script><script src="touch.js?v=1172e93348"></script></body></html>

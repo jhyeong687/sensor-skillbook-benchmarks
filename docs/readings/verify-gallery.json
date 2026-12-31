@@ -1,0 +1,13 @@
+{
+  "sync_files": 37,
+  "video_frames": 6714,
+  "tactile_samples": 32234,
+  "arrow_records": 53473,
+  "valid_scene_patch_files": 12,
+  "task_files": 150,
+  "task_samples_with_overlap": 116435,
+  "tolerance_N": 0.0001,
+  "max_pad_axis_delta_grid_N": 3.24249267578125e-05,
+  "max_site_axis_delta_reconstructed_N": 2.439982199575752e-05,
+  "max_pad_axis_delta_eligible_patch_N": 1.8440186977386475e-05
+}

@@ -68,7 +68,8 @@ def sample_indices(grids,k,when):
     k=min(k,n)
     if when=='uniform':return np.floor((np.arange(k)+.5)*(n/k)).astype(int)
     if when not in ('event','peak'):raise ValueError('Unknown temporal selector')
-    load=np.asarray(grids)[...,2].sum((-1,-2))
+    z=np.asarray(grids)[...,2]
+    load=z.sum(axis=-1,dtype=np.float64) if z.ndim==3 else z.sum((-1,-2))
     if when=='peak':
         return np.array([b[np.argmax(load[b].max(1))] for b in np.array_split(np.arange(n),k)])
     found=[];active=False
@@ -103,7 +104,9 @@ class Buffer:
         if not rows or abs(rows[-1][0]-t)>1e-6:raise ValueError('No tactile sample at this time in buffer')
         if q=='latest':rows=rows[-1:]
         else:rows=[x for x in rows if x[0]>t-.001*win+1e-8]
-        ids=sample_indices([x[1] for x in rows],k,q)
+        # The selector sees the same signed Fz values as the requested stream.
+        points=fmt=='raw' and rows[0][2].shape==(2,77,3)
+        ids=sample_indices([x[2 if points else 1] for x in rows],k,q)
         x=np.stack([rows[i][2 if fmt=='raw' else 1] for i in ids])
         times=[round(rows[i][0],8) for i in ids]
         meta=dict(source=self.name,format=fmt,select=q,units='N',t_s=times[-1],
