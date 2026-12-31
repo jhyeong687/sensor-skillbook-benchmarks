@@ -6,6 +6,8 @@
 
 [실행 키트 다운로드](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v1.0.0/Bench-Kit.zip) · [설치 및 사용법](benchmark/README.md) · [한국어 과제 목록](benchmark/tasks.ko.csv) · [센서·동작 규격](benchmark/benchmark.json) · [저장된 시연과 3D 배치도](https://jhyeong687.github.io/sensor-skillbook-benchmarks/)
 
+[장면 20개의 Blender·GLB 원본 다운로드](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v1.0.0/Sensor-Scenes.zip) (226 MB)에는 센서의 장착 위치와 시점을 설명하는 3D 도면이 들어 있다. 실행 키트만으로 환경을 설치할 수 있다.
+
 ## 시작하기
 
 실행 키트의 압축을 푼 뒤 `Bench-Kit`에서 실행한다. 저장소를 복제했다면 `benchmark` 폴더로 이동한다.
