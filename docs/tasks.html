@@ -1,0 +1,98 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>LIBERO 과제 선정과 시연 · 센서 스킬북</title><link rel="stylesheet" href="base.css?v=6493475ccb"><link rel="stylesheet" href="tasks.css?v=23150468d1"><link rel="stylesheet" href="blue.css?v=6ed9d5a92f"></head><body><a href="#main" class="skip"><span lang="ko">본문으로</span></a>
+    <header class="top"><div class="wrap"><a class="brand" data-local="index.html" href="index.html">Sensor Skillbook</a>
+    <nav><a class="" href="#protocol"><span lang="ko">선정 기준</span></a><a class="" href="#placement"><span lang="ko">카메라</span></a><a class="" href="#all"><span lang="ko">130개 과제</span></a><a class="" href="touch.html" data-local="touch.html"><span lang="ko">촉각 뷰어</span></a><a class="keep" href="index.html" data-local="index.html"><span lang="ko">연구 개요 ↗</span></a></nav></div></header><main id="main"><section class="wrap prolog">
+ <div><div class="eyebrow">LIBERO &nbsp; / &nbsp; 과제 선정</div>
+ <h1><span lang="ko">과제를 고른 이유</span></h1></div>
+ <p><span lang="ko">다섯 묶음에서 집기·밀기·당기기·삽입·연속 조작을 대표하는 12개를 골랐다. 그릇 3개는 위치와 온도 단서를 분리하기 위한 대조군이다. 과제마다 어떤 신호를 기대했고 실제로 무엇이 잡혔는지 비교해 보자.</span></p>
+</section>
+<section class="wrap" id="focus">
+ <div class="pickline"><div id="choices" aria-label="과제 선택"></div>
+ <div class="mobileChoice"><label for="quick"><span lang="ko">과제 선택</span></label><select id="quick"></select></div></div>
+ <div class="caseHead"><div>
+ <div class="eyebrow" id="suiteTitle"></div><h2 id="taskTitle"></h2><p id="why"></p>
+ <div class="chips" id="sensors"></div></div>
+ <div class="hypothesis"><div><strong><span lang="ko">비교할 것</span></strong><p id="test"></p></div><div><strong><span lang="ko">판단 기준</span></strong><p id="reject"></p></div></div>
+ </div>
+ <div class="replay" id="replay">
+ <div class="flex between darkTitle"><div class="flex"><label for="demo"><span lang="ko">공개 시연</span></label><select id="demo"></select>
+ <span id="outcome"></span></div><span id="loadState" role="status"></span>
+ <div class="seg" id="fieldMode"><button data-id="pad">패드 수직력</button><button data-id="depth"><span lang="ko">표면 눌림</span></button><button data-id="n">각도별 힘</button><button data-id="shear">패드 전단력</button></div></div>
+ <div class="benchScreen">
+ <div class="movie"><div class="movieIn"><video id="scene" preload="auto" muted playsinline aria-label="무조코 카메라와 깊이 영상"></video>
+ <span class="tag ta">A · agentview</span><span class="tag tw">W · <span lang="ko">손목</span></span>
+ <span class="tag tb">B · <span lang="ko">사선</span></span><span class="tag td">D · <span lang="ko">깊이</span></span>
+ <button id="movieButton" aria-label="재생 또는 일시 정지"></button></div>
+ <div class="imageKey"><span lang="ko">위는 원래 두 카메라, 아래는 추가 시점과 손목 깊이. 깊이는 노랑이 가깝고 검정은 결측이다.</span></div></div>
+ <div class="measures">
+ <div class="fingerRow"><section><div class="fieldTitle"><b><span lang="ko">왼손가락</span></b><span id="n0"></span></div><canvas id="face0" width="448" height="448" role="img" aria-label="왼쪽 손끝 촉각 지도"></canvas><div id="fp0" class="fpc"></div></section><section><div class="fieldTitle"><b><span lang="ko">오른손가락</span></b><span id="n1"></span></div><canvas id="face1" width="448" height="448" role="img" aria-label="오른쪽 손끝 촉각 지도"></canvas><div id="fp1" class="fpc"></div></section></div>
+ <div class="legend"><span id="low"></span><canvas width="196" height="8" id="legend"></canvas><span id="high"></span><span id="rate">100 Hz</span></div>
+ <div class="contactAlert" id="explain"></div>
+ <div class="forces" id="forces"></div>
+ <div class="aux"><div><b><span lang="ko">열화상</span><span>4 Hz</span></b><div class="auxBody"><canvas id="ir" width="192" height="144" role="img" aria-label="모의 열화상"></canvas><div><strong id="temp"></strong><small id="age"></small><small><span lang="ko">배경·로봇만</span></small></div></div></div>
+ <div><b><span lang="ko">합성 접촉음</span><span>48 kHz</span></b><canvas id="pcm" width="480" height="112" role="img" aria-label="소리의 진폭 변화"></canvas>
+ <div class="waveCaption"><span><span lang="ko">최근 250 ms</span></span><span id="peak"></span></div></div></div>
+ <p class="imageKey" id="sampleNote"></p>
+ </div></div>
+ <div class="contactStrip">
+ <div class="flex between graphTitle"><div class="flex"><span><i class="key1"></i><span lang="ko">패드</span></span><span><i class="key2"></i><span lang="ko">손 전체</span></span><span id="graphUnits">log(1 + N)</span></div><output id="clock"></output></div>
+ <div class="trace"><canvas id="trace" width="1840" height="126" aria-label="시간에 따른 힘의 변화" role="img"></canvas><div id="cursor"></div><button id="traceHit" tabindex="-1" aria-label="시간 탐색"></button></div>
+ <input id="seek" type="range" min="0" max="1" value="0" step="1" aria-label="시간 이동">
+ <div class="playerActions"><div class="flex"><button class="pbtn mainBtn" id="play"></button><button class="pbtn" id="sound"></button><select id="speed" aria-label="재생 배속"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select></div>
+ <div class="flex"><button class="pbtn" id="minus">−10 ms</button><button class="pbtn" id="plus">+10 ms</button><button class="pbtn" id="first"><span lang="ko">첫 목표 접촉</span></button><button class="pbtn" id="center"><span lang="ko">대표 장면</span></button></div></div>
+ </div>
+ </div>
+ <div class="below"><p id="keyRule"></p><div class="actions"><a class="btn compact" id="clip" download>MP4 ↓</a><button id="trialCSV" class="btn compact"><span lang="ko">시계열</span> CSV ↓</button></div></div>
+ <details><summary><span lang="ko">이 화면을 읽는 법과 제한점</span></summary>
+ <div class="help">
+ <p><span lang="ko">패드 수직력과 전단력은 패드에 닿은 충돌점을 32×32칸에 직접 합산한다. 손가락 몸체만 닿으면 비어 있다. 표면 눌림 지도는 16mm 정사각형 안쪽 면의 기하학적 겹침 깊이다. 간격은 0.5mm다. 값이 있는 칸 수는 물리적 접촉 면적이나 압력이 아니다. 경계 접촉은 128 또는 256칸으로 더 잘게 계산해 평균한다. 일부 접촉에 해당하는 면이 없으면 경고한다.</span></p>
+ <p><span lang="ko">16×16 접촉점은 같은 손가락의 ±12.5° 시야 안에서 힘을 합한다. 몸체가 들어오거나 일부 패드가 빠질 수 있다. 패드 힘은 패드 상자 전체, 손 전체는 양쪽 손가락과 손바닥 세 부위에 걸리는 합력 중 가장 큰 크기다. 센서에는 손가락끼리 닿는 힘도 들어간다.</span></p>
+ <p><span lang="ko">카메라와 깊이는 20Hz, 손 접촉은 100Hz다. 10ms씩 이동할 때 영상은 직전 카메라 프레임을 유지한다. 열화상은 주변과 로봇의 온도를 가정한 합성값이며 원본 과제의 물체 온도를 알려주지 않는다. 오디오는 접촉 힘 변화로 합성했다. 목표 픽셀과 물체별 접촉은 분석 전용이다.</span></p>
+ </div></details>
+ <div class="caseEvidence">
+ <div class="flex between"><div><div class="eyebrow">시연 10개</div><h2 id="measured"></h2></div><div class="actions"><a class="btn compact" id="srcTask" target="_blank" rel="noopener">BDDL ↗</a><a id="srcDemo" class="btn compact" target="_blank" rel="noopener">HDF5 ↗</a></div></div><code id="bddl"></code>
+ <div class="observationBox"><div><h3><span lang="ko">어디에 닿았나</span></h3><p id="exploreContact"></p><div class="compareBars" id="what"></div></div>
+ <div><h3><span lang="ko">어디에서 보였나</span></h3><p id="cameraIntro"></p><div class="matrix" id="cameraStats"></div></div></div>
+ <p class="fine"><span lang="ko">왼쪽은 조작 대상과 손 사이의 법선력 합이 0.2N을 넘는 시점의 검출률이다. 각 검출기에는 물체 ID가 들어가지 않는다. 정답과 신호 모두 같은 시뮬레이터에서 계산되므로 센서 범위를 점검하는 수치다. 오른쪽은 128×128 프레임에서 첫 조작 대상이 보이는 픽셀 수의 중앙값이다.</span></p>
+ <div class="episodeList" id="episodes"></div>
+ </div>
+</section>
+<section class="allTasks" id="protocol"><div class="wrap padY">
+<div class="eyebrow">01 &nbsp; / &nbsp; 선정 방식</div>
+<h2><span lang="ko">열다섯 과제의 역할</span></h2>
+<p class="lead"><span lang="ko">같은 그릇, 같은 목적지, 다른 접촉 방식처럼 비교할 축을 먼저 정했다. 이어서 짧은 접촉과 지속 파지가 함께 나오는 과제를 넣었다. 각 행을 누르면 같은 조건의 시연 10개와 반례를 볼 수 있다.</span></p>
+<div class="tablePane"><table class="dataTable" id="pickTable"></table></div>
+<p class="fine"><span lang="ko">각 과제에서 시연 번호 0, 5, …, 45를 사용했다. 손, 패드, 눌림은 각각 해당 신호가 외부 접촉 중 한 번이라도 기록된 시연 수다. 양쪽은 두 패드에 동시에 외부 하중이 있었던 시연 수다. 원래 목표는 동작을 끝까지 넣은 뒤 원본 판정이 참인 횟수다.</span></p>
+<div class="smallGrid"><article><b><span lang="ko">선정 기준</span></b><p><span lang="ko">12개는 시야·형상·비파지·정렬·단계 전환을 차례로 비교한다. 집기 위주의 평균이 손잡이와 밀기의 사각지대를 감추지 않도록 과제별로 보고한다. 일부는 초기 시험에도 사용했다. 이 표본은 무작위 표본이 아니다.</span></p></article>
+<article><b><span lang="ko">열을 검증하는 방법</span></b><p><span lang="ko">T1–T3의 원래 지시는 위치를 지정한다. 열을 시험할 때만 지시를 바꾸고 동일 배치에서 가장 따뜻한 위치를 세 번 바꾼다. Lab에서는 시간에 따라 변하는 표면 온도를 쓴다. 이 점수들은 따로 표시한다.</span></p>
+<a href="index.html#heat" data-local="index.html#heat"><span lang="ko">열화상 조건 보기</span> ↗</a></article>
+<article><b><span lang="ko">일곱 신호의 역할</span></b><p><span lang="ko">외부 A·B는 위치와 가림, 손목 RGB·깊이는 근접 정렬, 촉각은 파지와 당김, 소리는 짧은 사건, 열화상은 숨겨진 온도와 변화에 대응한다. 각 신호의 필요성은 같은 예산에서 하나씩 빼서 시험해야 한다.</span></p></article></div>
+<div class="actions mt"><a class="btn" href="readings/task_suite.json"><span lang="ko">과제 목록</span> ↗</a><a class="btn" href="readings/task_logic.json"><span lang="ko">선정 논리</span> ↗</a><a class="btn" href="readings/signals-gates.csv"><span lang="ko">접촉 검출</span> ↓</a><a class="btn" href="readings/signals-views.csv"><span lang="ko">목표 가시성</span> ↓</a></div>
+</div></section>
+<section class="wrap padY" id="placement">
+<div class="eyebrow">02 &nbsp; / &nbsp; 별도 시연으로 확인한 카메라 배치</div>
+<h2><span lang="ko">어디에 카메라를 둘까?</span></h2>
+<p class="lead"><span lang="ko">원래 외부 A와 손목 카메라는 고정했다. 150개 시연으로 추가 카메라 B의 후보 10곳을 비교한 뒤 위치를 잠그고, 같은 15개 과제에서 번호가 겹치지 않는 시연 60개로 확인했다. 위 영상은 비교 기준이 된 기존 설정이다.</span></p>
+<div class="mountHeader flex between"><div class="flex"><label for="cameraCase"><span lang="ko">검증 장면</span></label><select id="cameraCase"></select></div><span class="sub" id="mountTime"></span></div>
+<div id="mountGrid"></div>
+<div class="fine"><span lang="ko">첫 목표 접촉 직후의 카메라 프레임이다. 같은 가상 깊이 버퍼에 두 가지 최소 거리를 적용했다. 검은색은 유효 거리를 벗어난 픽셀이다. 오른쪽 아래 수치는 목표 물체의 유효 픽셀만 센다.</span></div>
+<div class="observed"><div><b>98 → 7</b><strong><span lang="ko">추가 시점에 목표가 안 보인 횟수 / 660</span></strong><p><span lang="ko">기존 사선에서 높은 왼쪽으로 옮겼다. 월드 위치는 (0.44, 0.35, 1.70)m, 수직 시야각은 48°다. 원래 A와 손목이 모두 놓친 4개 시점은 새 위치도 놓쳤다.</span></p></div>
+<div><b>5 → 60</b><strong><span lang="ko">목표 깊이가 하나라도 유효한 첫 접촉 / 60</span></strong><p><span lang="ko">최소 거리를 195mm에서 70mm로 줄이면 유효 픽셀 수는 정의상 줄지 않는다. 이 비교는 거리 제한의 영향만 보여 준다. 실제 스테레오 오차와 반사는 모델에 없다.</span></p></div></div>
+<details><summary><span lang="ko">후보 10곳의 좌표, 선택 규칙과 검증 결과</span></summary>
+<p><span lang="ko">시연마다 11시점에서 첫 조작 대상의 픽셀 수를 세고 64 이상이면 1로 제한한 비율을 평균했다. 64는 화면의 0.39%로 확대에 과한 점수를 주지 않기 위한 기준이다. 팔의 충돌 상자와 100mm, 마이크·열화상 중심과 90mm 이상 떨어진 후보에서 가장 낮은 과제 평균이 큰 위치를 골랐다. 팔 간격은 제어 시점에서만 측정했다.</span></p>
+<div class="tablePane"><table class="dataTable" id="candidateTable"></table></div>
+<p><span lang="ko">검증 시연 번호는 2, 12, 27, 42다. 가장 낮은 과제의 평균은 0.119에서 0.252, 전체 평균은 0.780에서 0.868로 변했다. 카메라 가시성은 조작 성공이나 학습 성능을 보장하지 않는다.</span></p>
+<pre>bash run.sh api --domain stock --code O1 --demo 0 --view-b high_left --near-mm 70</pre>
+</details>
+<div class="actions mt"><a class="btn" href="readings/stock_mount_plan.json"><span lang="ko">사전 선택 규칙</span> ↗</a><a class="btn" href="readings/mount-stock-verification_candidates.csv"><span lang="ko">검증표</span> ↓</a><a class="btn" href="readings/mount-stock-verification_depth.csv"><span lang="ko">깊이 60개</span> ↓</a></div>
+</section>
+<section class="rule wrap padY" id="all">
+<div class="eyebrow">03 &nbsp; / &nbsp; 호환성</div><h2><span lang="ko">원본 과제 130개에서 확인한 것</span></h2>
+<div class="observed"><div><b>265 / 265</b><strong><span lang="ko">센서 유무에 따른 물리 상태와 반환값 일치</span></strong><p><span lang="ko">모든 과제의 첫 시연에 선정 과제마다 9개를 추가했다. 원래 동작 41,359개와 시작 상태를 포함한 41,624개 시점의 물리 상태 해시를 비교했다. 시연은 같은 Mac에서 두 조건으로 재생했다.</span></p></div>
+<div><b>246 / 265</b><strong><span lang="ko">재생이 끝난 순간 원래 목표 충족</span></strong><p><span lang="ko">센서 유무와 관계없이 248개는 한 번 이상 목표를 만족했다. 2개는 이후에 다시 풀렸다. 저장 동작을 그대로 입력한 실험이므로 정책 성공률과 다르다.</span></p></div></div>
+<div class="filters flex between"><select id="suiteFilter" aria-label="과제 묶음"></select>
+<input id="search" type="search" aria-label="과제 검색" placeholder="그릇, 서랍, K1…"><span id="rowCount" class="sub"></span></div>
+<div class="tablePane catalog"><table class="dataTable" id="catalog"></table></div>
+<p class="fine"><span lang="ko">† 거실 장면 4의 네 과제는 보관된 모델과 현행 BDDL에서 드레싱 병 이름이 달랐다. 재생용 복사본의 방해물 이름만 맞췄고 목표식은 동일하다. 원본 파일은 편집하지 않았다. 손·패드·눌림 수는 접촉을 한 번 이상 본 시연 수다.</span></p>
+<div class="actions mt"><a href="readings/paired-tasks.csv" class="btn primary"><span lang="ko">과제별 130행</span> ↓</a><a href="readings/paired-episodes.csv" class="btn"><span lang="ko">시연별 265행</span> ↓</a><a href="readings/paired-stock_plate.json" class="btn"><span lang="ko">촉각 교차 검증</span> ↗</a><a href="readings/paired-grid_scope.json" class="btn"><span lang="ko">시야각 점검</span> ↗</a><a href="readings/panel-media.csv" class="btn"><span lang="ko">영상 색인</span> ↓</a></div>
+</section>
+</main><footer><div class="wrap flex between"><span>Sensor Skillbook &nbsp; / &nbsp; MuJoCo &nbsp; / &nbsp; <span lang="ko">시뮬레이션 연구 기록</span></span><a class="" href="#main"><span lang="ko">위로 ↑</span></a></div></footer><script src="toolkit.js?v=639b0cfc40"></script><script src="data/ko.js?v=e2eb219520"></script><script src="data/tasks.js?v=e279f8c8ef"></script><script src="data/mounts.js?v=259f0ad173"></script><script src="pad.js?v=2dd5909869"></script><script src="surface.js?v=23ab980b74"></script><script src="streams.js?v=929cd1c3f4"></script><script src="tasks.js?v=3ed8ba754b"></script></body></html>

@@ -1,0 +1,10 @@
+.venv/
+env-m3l/
+__pycache__/
+cache/
+runs/
+ext/LIBERO-*/
+ext/LIBERO-*.tar.gz
+*.pyc
+.DS_Store
+MUJOCO_LOG.TXT

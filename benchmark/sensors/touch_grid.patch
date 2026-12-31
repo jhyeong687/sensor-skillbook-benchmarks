@@ -1,0 +1,81 @@
+--- a/plugin/sensor/touch_grid.cc
++++ b/plugin/sensor/touch_grid.cc
+@@ -1,3 +1,4 @@
++// Modified in Sensor Skillbook. See sensors/NOTICE.md for the patch manifest.
+ // Copyright 2023 DeepMind Technologies Limited
+ //
+ // Licensed under the Apache License, Version 2.0 (the "License");
+@@ -29,7 +30,7 @@
+ #include <mujoco/mjvisualize.h>
+ #include <mujoco/mujoco.h>
+ 
+-namespace mujoco::plugin::sensor {
++namespace skillbook::plugin::sensor {
+ 
+ namespace {
+ 
+@@ -311,9 +312,9 @@
+       mju_mulMatTVec3(tmp1, d->contact[i].frame, tmp_force + 3);
+       mju_mulMatTVec3(forces + 6*contact + 3, site_mat, tmp1);
+ 
+-      // Forces point from the smaller to larger body, so flip sign if
+-      // the parent body has smaller id.
+-      if (parent_body < mjMAX(body1, body2)) {
++      // Modified by Sensor Skillbook. Normal and tangential reactions are
++      // signed for the instrumented welded body, independent of geom sorting.
++      if (weld1 == parent_weld) {
+         mju_scl(forces + 6*contact, forces + 6*contact, -1, 6);
+       }
+ 
+@@ -486,7 +487,7 @@
+   mjpPlugin plugin;
+   mjp_defaultPlugin(&plugin);
+ 
+-  plugin.name = "mujoco.sensor.touch_grid";
++  plugin.name = "skillbook.sensor.touch_grid";
+   plugin.capabilityflags |= mjPLUGIN_SENSOR;
+ 
+   // Parameterized by 4 attributes.
+@@ -546,11 +547,16 @@
+                          mjvScene* scn, int instance) {
+     auto* TouchGrid =
+         reinterpret_cast<class TouchGrid*>(d->plugin_data[instance]);
+-    TouchGrid->Visualize(m, d, opt, scn, instance);
++    if (opt->flags[mjVIS_CONTACTPOINT]) TouchGrid->Visualize(m, d, opt, scn, instance);
+   };
+ 
+   // Register the plugin.
+   mjp_registerPlugin(&plugin);
+ }
+ 
+-}  // namespace mujoco::plugin::sensor
++}  // namespace skillbook::plugin::sensor
++
++// Local name keeps the wheel's bundled plugin available for side-by-side audits.
++mjPLUGIN_LIB_INIT {
++  skillbook::plugin::sensor::TouchGrid::RegisterPlugin();
++}
+--- a/plugin/sensor/touch_grid.h
++++ b/plugin/sensor/touch_grid.h
+@@ -1,3 +1,4 @@
++// Modified in Sensor Skillbook. Renamed namespace only.
+ // Copyright 2023 DeepMind Technologies Limited
+ //
+ // Licensed under the Apache License, Version 2.0 (the "License");
+@@ -23,7 +24,7 @@
+ #include <mujoco/mjtnum.h>
+ #include <mujoco/mjvisualize.h>
+ 
+-namespace mujoco::plugin::sensor {
++namespace skillbook::plugin::sensor {
+ 
+ // A touch grid sensor is associated with a site and senses contact forces
+ // and torques between the site's parent body and all other bodies. The site's
+@@ -68,6 +69,6 @@
+   std::vector<mjtNum> distance_;
+ };
+ 
+-}  // namespace mujoco::plugin::sensor
++}  // namespace skillbook::plugin::sensor
+ 
+ #endif  // MUJOCO_PLUGIN_SENSOR_TOUCH_GRID_H_

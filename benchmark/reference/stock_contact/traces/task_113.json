@@ -1,0 +1,21 @@
+{
+ "read": "partial HTTP 206",
+ "ranges": 65,
+ "bytes": 10674440,
+ "headers": 65,
+ "index": 113,
+ "code": "K2",
+ "demos": [
+  0,
+  5,
+  10,
+  15,
+  20,
+  25,
+  30,
+  35,
+  40,
+  45
+ ],
+ "seconds": 40.13
+}

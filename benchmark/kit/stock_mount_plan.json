@@ -1,0 +1,159 @@
+{
+ "purpose": "Choose one additional external camera for the unchanged first and wrist cameras. The base front view is retained in release 1 paired replay. No success-based selection and no mixture with a native benchmark score.",
+ "dev": [
+  0,
+  5,
+  10,
+  15,
+  20,
+  25,
+  30,
+  35,
+  40,
+  45
+ ],
+ "verification": [
+  2,
+  12,
+  27,
+  42
+ ],
+ "unit": "Per episode, 11 chronological positions rounded to nearest control boundary, including both ends. First manipulation target only, declared in record_panel.TARGETS. Equal weight for each demo then each of 15 tasks.",
+ "criteria": "Eligible mount centres have at least 100 mm arm-box clearance at every control boundary and at least 90 mm to heat and microphone centres. Maximize the smallest of the 15 task mean fractional supports min(B visible pixels / 64, 1). Tie-break by mean gain in log2(1+max visible pixels) over the A and wrist pair. Further ties go to listed order. The 64 px cap corresponds to 0.39% of a 128x128 frame, a design scale that limits gains from zoom. Also report 16 and 256 px. No recognition threshold is implied.",
+ "validation": "Freeze selection using development records before calculation on the 60 additional action sequences. Record the selected view, the original B, and A and W. No threshold adjustment. Prefer a supplemental profile only when verification validates clearance, improves the minimum task support, and does not worsen the mean support vs original B. Camera support is diagnostic and cannot imply manipulation success.",
+ "depth": "Apply exact 195 to 2000 and 70 to 2000 mm masks to the same ideal metric wrist buffer. Count valid target pixels at the first control boundary on/after first positive target contact (normal force over 1e-6 N in 100 Hz diagnostic sampling). No-contact trials count separately. A pure range relaxation is monotone by construction. No hardware claim.",
+ "seen": "The new verification indices are disjoint from calibration for this mounting analysis. Selected tasks and some archival examples were seen for other diagnostics. No public preregistration, no untouched task-generalization claim.",
+ "version": 1,
+ "candidates": {
+  "front": [
+   [
+    0.56,
+    -0.44,
+    1.49
+   ],
+   [
+    0,
+    0.06,
+    0.94
+   ],
+   46
+  ],
+  "front_mirror": [
+   [
+    0.56,
+    0.44,
+    1.49
+   ],
+   [
+    0,
+    0.06,
+    0.94
+   ],
+   46
+  ],
+  "overhead": [
+   [
+    0,
+    0.09,
+    1.75
+   ],
+   [
+    0,
+    0.09,
+    0.9
+   ],
+   44
+  ],
+  "overhead_wide": [
+   [
+    0,
+    0.09,
+    1.75
+   ],
+   [
+    0,
+    0.09,
+    0.9
+   ],
+   56
+  ],
+  "high_right": [
+   [
+    0.44,
+    -0.35,
+    1.7
+   ],
+   [
+    0,
+    0.04,
+    0.92
+   ],
+   48
+  ],
+  "high_left": [
+   [
+    0.44,
+    0.35,
+    1.7
+   ],
+   [
+    0,
+    0.04,
+    0.92
+   ],
+   48
+  ],
+  "shoulder_right": [
+   [
+    -0.5,
+    -0.56,
+    1.41
+   ],
+   [
+    0,
+    0.04,
+    0.94
+   ],
+   44
+  ],
+  "shoulder_left": [
+   [
+    -0.5,
+    0.56,
+    1.41
+   ],
+   [
+    0,
+    0.04,
+    0.94
+   ],
+   44
+  ],
+  "side_right": [
+   [
+    0,
+    -0.65,
+    1.46
+   ],
+   [
+    0,
+    0,
+    0.94
+   ],
+   50
+  ],
+  "side_left": [
+   [
+    0,
+    0.65,
+    1.46
+   ],
+   [
+    0,
+    0,
+    0.94
+   ],
+   50
+  ]
+ }
+}

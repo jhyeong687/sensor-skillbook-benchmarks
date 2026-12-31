@@ -1,0 +1,154 @@
+<mujoco model="meter_dock">
+  <asset>
+    <mesh name="station_rubber" file="geo/station_rubber.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_rubber" rgba="0.078431373 0.1254902 0.16470588 1" specular=".15" shininess=".23" />
+    <mesh name="station_ivory" file="geo/station_ivory.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_ivory" rgba="0.89019608 0.90980392 0.90588235 1" specular=".15" shininess=".23" />
+    <mesh name="station_graphite" file="geo/station_graphite.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_graphite" rgba="0.21176471 0.29019608 0.34117647 1" specular=".15" shininess=".23" />
+    <mesh name="station_pale" file="geo/station_pale.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_pale" rgba="0.50196078 0.58431373 0.62745098 1" specular=".15" shininess=".23" />
+    <mesh name="station_black" file="geo/station_black.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_black" rgba="0.070588235 0.12156863 0.15686275 1" specular=".15" shininess=".23" />
+    <mesh name="station_mint" file="geo/station_mint.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_mint" rgba="0.31372549 0.91764706 0.75686275 1" specular=".15" shininess=".23" />
+    <mesh name="station_tungsten" file="geo/station_tungsten.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_tungsten" rgba="0.25490196 0.3372549 0.40784314 1" specular=".78" shininess=".68" />
+    <mesh name="station_fog" file="geo/station_fog.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_fog" rgba="0.69411765 0.76078431 0.78823529 1" specular=".15" shininess=".23" />
+    <mesh name="station_silver" file="geo/station_silver.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_silver" rgba="0.75686275 0.81568627 0.83529412 1" specular=".78" shininess=".68" />
+    <mesh name="station_ink" file="geo/station_ink.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_ink" rgba="0.11372549 0.18039216 0.22352941 1" specular=".15" shininess=".23" />
+    <mesh name="station_steel" file="geo/station_steel.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_steel" rgba="0.56862745 0.62745098 0.6627451 1" specular=".78" shininess=".68" />
+    <mesh name="station_white" file="geo/station_white.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_white" rgba="0.98039216 0.98823529 0.98039216 1" specular=".15" shininess=".23" />
+    <mesh name="station_sea" file="geo/station_sea.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_sea" rgba="0 0.48235294 0.48627451 1" specular=".15" shininess=".23" />
+    <mesh name="station_petrol" file="geo/station_petrol.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_petrol" rgba="0.023529412 0.32941176 0.36470588 1" specular=".15" shininess=".23" />
+    <mesh name="station_amber" file="geo/station_amber.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_amber" rgba="0.50980392 0.21176471 0.035294118 0.84" specular=".78" shininess=".68" />
+    <mesh name="station_deep" file="geo/station_deep.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_deep" rgba="0.22352941 0.08627451 0.019607843 1" specular=".15" shininess=".23" />
+    <mesh name="station_honey" file="geo/station_honey.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_honey" rgba="0.72156863 0.39215686 0.090196078 1" specular=".15" shininess=".23" />
+    <mesh name="station_burette" file="geo/station_burette.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_burette" rgba="0.42745098 0.78823529 0.76862745 0.43" specular=".15" shininess=".23" />
+    <mesh name="station_greenglass" file="geo/station_greenglass.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_greenglass" rgba="0.1254902 0.48235294 0.49803922 0.68" specular=".78" shininess=".68" />
+    <mesh name="station_glass" file="geo/station_glass.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_glass" rgba="0.73333333 0.9254902 0.95294118 0.25" specular=".78" shininess=".68" />
+    <mesh name="station_edge" file="geo/station_edge.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_edge" rgba="0.85490196 1 1 0.7" specular=".78" shininess=".68" />
+    <mesh name="station_water" file="geo/station_water.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_water" rgba="0.56862745 0.8627451 0.90196078 0.57" specular=".78" shininess=".68" />
+    <mesh name="station_blue" file="geo/station_blue.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="station_blue" rgba="0.19215686 0.36078431 0.60784314 1" specular=".15" shininess=".23" />
+    <mesh name="key_rust" file="geo/key_rust.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="key_rust" rgba="0.72156863 0.2627451 0.090196078 1" specular=".15" shininess=".23" />
+    <mesh name="key_orange" file="geo/key_orange.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="key_orange" rgba="0.93333333 0.4 0.17647059 1" specular=".15" shininess=".23" />
+    <mesh name="key_gold" file="geo/key_gold.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="key_gold" rgba="0.98431373 0.69019608 0.30980392 1" specular=".15" shininess=".23" />
+    <mesh name="key_ivory" file="geo/key_ivory.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="key_ivory" rgba="0.89019608 0.90980392 0.90588235 1" specular=".15" shininess=".23" />
+    <mesh name="guide_steel" file="geo/guide_steel.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="guide_steel" rgba="0.56862745 0.62745098 0.6627451 1" specular=".78" shininess=".68" />
+    <mesh name="guide_tungsten" file="geo/guide_tungsten.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="guide_tungsten" rgba="0.25490196 0.3372549 0.40784314 1" specular=".78" shininess=".68" />
+    <mesh name="guide_fog" file="geo/guide_fog.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="guide_fog" rgba="0.69411765 0.76078431 0.78823529 1" specular=".15" shininess=".23" />
+    <mesh name="guide_petrol" file="geo/guide_petrol.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="guide_petrol" rgba="0.023529412 0.32941176 0.36470588 1" specular=".15" shininess=".23" />
+    <mesh name="head_silver" file="geo/head_silver.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="head_silver" rgba="0.75686275 0.81568627 0.83529412 1" specular=".78" shininess=".68" />
+    <mesh name="head_tungsten" file="geo/head_tungsten.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="head_tungsten" rgba="0.25490196 0.3372549 0.40784314 1" specular=".78" shininess=".68" />
+    <mesh name="head_ink" file="geo/head_ink.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="head_ink" rgba="0.11372549 0.18039216 0.22352941 1" specular=".15" shininess=".23" />
+    <mesh name="head_petrol" file="geo/head_petrol.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="head_petrol" rgba="0.023529412 0.32941176 0.36470588 1" specular=".15" shininess=".23" />
+    <mesh name="head_fog" file="geo/head_fog.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="head_fog" rgba="0.69411765 0.76078431 0.78823529 1" specular=".15" shininess=".23" />
+    <mesh name="head_ivory" file="geo/head_ivory.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="head_ivory" rgba="0.89019608 0.90980392 0.90588235 1" specular=".15" shininess=".23" />
+    <mesh name="head_steel" file="geo/head_steel.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="head_steel" rgba="0.56862745 0.62745098 0.6627451 1" specular=".78" shininess=".68" />
+    <mesh name="head_white" file="geo/head_white.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="head_white" rgba="0.98039216 0.98823529 0.98039216 1" specular=".15" shininess=".23" />
+    <mesh name="head_gold" file="geo/head_gold.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="head_gold" rgba="0.98431373 0.69019608 0.30980392 1" specular=".15" shininess=".23" />
+    <mesh name="head_burette" file="geo/head_burette.obj" scale=".001 .001 .001" smoothnormal="false" />
+    <material name="head_burette" rgba="0.42745098 0.78823529 0.76862745 0.43" specular=".15" shininess=".23" />
+  </asset>
+  <worldbody>
+    <body>
+      <body name="object">
+        <geom name="base" type="box" pos="0 -.080 .0445" size=".072 .148 .0055" group="0" rgba="0 0 0 0" />
+        <geom name="disk" type="cylinder" pos="0 0 .0535" size=".055 .0035" group="0" friction="1.1 .003 .0001" rgba="0 0 0 0" />
+        <geom name="console" type="box" pos="0 -.158 .061" size=".06 .06 .011" group="0" rgba="0 0 0 0" />
+        <body name="plunger" pos="0 -.158 .088">
+          <joint name="stroke" type="slide" axis="0 0 -1" limited="true" range="0 .013" damping="3.5" stiffness="230" springref="0" />
+          <geom name="button" type="cylinder" size=".034 .008" mass=".025" friction=".8 .002 .0001" group="0" rgba="0 0 0 0" />
+          <geom name="key_rust" type="mesh" mesh="key_rust" material="key_rust" mass="0" group="1" contype="0" conaffinity="0" />
+          <geom name="key_orange" type="mesh" mesh="key_orange" material="key_orange" mass="0" group="1" contype="0" conaffinity="0" />
+          <geom name="key_gold" type="mesh" mesh="key_gold" material="key_gold" mass="0" group="1" contype="0" conaffinity="0" />
+          <geom name="key_ivory" type="mesh" mesh="key_ivory" material="key_ivory" mass="0" group="1" contype="0" conaffinity="0" />
+        </body>
+        <geom name="station_rubber" type="mesh" mesh="station_rubber" material="station_rubber" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_ivory" type="mesh" mesh="station_ivory" material="station_ivory" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_graphite" type="mesh" mesh="station_graphite" material="station_graphite" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_pale" type="mesh" mesh="station_pale" material="station_pale" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_black" type="mesh" mesh="station_black" material="station_black" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_mint" type="mesh" mesh="station_mint" material="station_mint" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_tungsten" type="mesh" mesh="station_tungsten" material="station_tungsten" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_fog" type="mesh" mesh="station_fog" material="station_fog" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_silver" type="mesh" mesh="station_silver" material="station_silver" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_ink" type="mesh" mesh="station_ink" material="station_ink" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_steel" type="mesh" mesh="station_steel" material="station_steel" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_white" type="mesh" mesh="station_white" material="station_white" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_sea" type="mesh" mesh="station_sea" material="station_sea" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_petrol" type="mesh" mesh="station_petrol" material="station_petrol" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_amber" type="mesh" mesh="station_amber" material="station_amber" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_deep" type="mesh" mesh="station_deep" material="station_deep" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_honey" type="mesh" mesh="station_honey" material="station_honey" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_burette" type="mesh" mesh="station_burette" material="station_burette" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_greenglass" type="mesh" mesh="station_greenglass" material="station_greenglass" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_glass" type="mesh" mesh="station_glass" material="station_glass" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_edge" type="mesh" mesh="station_edge" material="station_edge" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_water" type="mesh" mesh="station_water" material="station_water" mass="0" group="1" contype="0" conaffinity="0" />
+        <geom name="station_blue" type="mesh" mesh="station_blue" material="station_blue" mass="0" group="1" contype="0" conaffinity="0" />
+        <body name="carriage" gravcomp="1" pos=".098 0 0">
+          <joint name="reach" type="slide" axis="-1 0 0" range="0 .101" limited="true" damping="2" armature=".007" />
+          <inertial mass=".04" pos=".065 0 .218" diaginertia=".0002 .0002 .0002" />
+          <geom name="guide_steel" type="mesh" mesh="guide_steel" material="guide_steel" mass="0" group="1" contype="0" conaffinity="0" />
+          <geom name="guide_tungsten" type="mesh" mesh="guide_tungsten" material="guide_tungsten" mass="0" group="1" contype="0" conaffinity="0" />
+          <geom name="guide_fog" type="mesh" mesh="guide_fog" material="guide_fog" mass="0" group="1" contype="0" conaffinity="0" />
+          <geom name="guide_petrol" type="mesh" mesh="guide_petrol" material="guide_petrol" mass="0" group="1" contype="0" conaffinity="0" />
+          <body name="pipette" gravcomp="1">
+            <joint name="dip" type="slide" axis="0 0 -1" range="0 .064" limited="true" damping="2" armature=".007" />
+            <inertial mass=".06" pos="0 0 .22" diaginertia=".0003 .0003 .0003" />
+            <geom name="head_silver" type="mesh" mesh="head_silver" material="head_silver" mass="0" group="1" contype="0" conaffinity="0" />
+            <geom name="head_tungsten" type="mesh" mesh="head_tungsten" material="head_tungsten" mass="0" group="1" contype="0" conaffinity="0" />
+            <geom name="head_ink" type="mesh" mesh="head_ink" material="head_ink" mass="0" group="1" contype="0" conaffinity="0" />
+            <geom name="head_petrol" type="mesh" mesh="head_petrol" material="head_petrol" mass="0" group="1" contype="0" conaffinity="0" />
+            <geom name="head_fog" type="mesh" mesh="head_fog" material="head_fog" mass="0" group="1" contype="0" conaffinity="0" />
+            <geom name="head_ivory" type="mesh" mesh="head_ivory" material="head_ivory" mass="0" group="1" contype="0" conaffinity="0" />
+            <geom name="head_steel" type="mesh" mesh="head_steel" material="head_steel" mass="0" group="1" contype="0" conaffinity="0" />
+            <geom name="head_white" type="mesh" mesh="head_white" material="head_white" mass="0" group="1" contype="0" conaffinity="0" />
+            <geom name="head_gold" type="mesh" mesh="head_gold" material="head_gold" mass="0" group="1" contype="0" conaffinity="0" />
+            <geom name="head_burette" type="mesh" mesh="head_burette" material="head_burette" mass="0" group="1" contype="0" conaffinity="0" />
+          </body>
+        </body>
+        <geom name="stand_barrier" type="cylinder" pos="0.145 0 0.188" size="0.009 0.148" group="0" rgba="0 0 0 0" />
+        <geom name="bottle_barrier" type="cylinder" pos="0.232 -0.122 0.143" size="0.042 0.103" group="0" rgba="0 0 0 0" />
+        <geom name="rail_base" type="cylinder" pos="0.232 -0.122 0.286" size="0.026 0.07" group="0" rgba="0 0 0 0" />
+      </body>
+      <site name="bottom_site" pos="0 0 0" size=".001" rgba="0 0 0 0" />
+      <site name="top_site" pos="0 0 .096" size=".001" rgba="0 0 0 0" />
+      <site name="horizontal_radius_site" pos=".073 .073 0" size=".001" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>

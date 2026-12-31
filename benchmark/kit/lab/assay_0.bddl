@@ -1,0 +1,18 @@
+(define (problem LIBERO_Kitchen_Tabletop_Manipulation)
+ (:domain robosuite)
+ (:language dock the room temperature cell and find the thermometric endpoint)
+ (:regions
+  (rack_a (:target kitchen_table) (:ranges ((-0.158 0.167 -0.106 0.217))) (:yaw_rotation ((0.0 0.0))))
+  (rack_b (:target kitchen_table) (:ranges ((0.015 0.164 0.062 0.215))) (:yaw_rotation ((0.0 0.0))))
+  (station (:target kitchen_table) (:ranges ((-0.037 0.005 -0.018 0.025))) (:yaw_rotation ((0.0 0.0))))
+ )
+ (:fixtures kitchen_table - kitchen_table meter_dock_1 - meter_dock)
+ (:objects sample_cell_1 sample_cell_2 - sample_cell)
+ (:obj_of_interest sample_cell_1 sample_cell_2 meter_dock_1)
+ (:init
+  (On sample_cell_1 kitchen_table_rack_a)
+  (On sample_cell_2 kitchen_table_rack_b)
+  (On meter_dock_1 kitchen_table_station)
+ )
+ (:goal (And (On sample_cell_1 meter_dock_1)))
+)

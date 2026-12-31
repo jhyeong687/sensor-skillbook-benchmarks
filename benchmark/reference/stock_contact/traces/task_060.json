@@ -1,0 +1,12 @@
+{
+ "read": "partial HTTP 206",
+ "ranges": 5,
+ "bytes": 942344,
+ "headers": 5,
+ "index": 60,
+ "code": "",
+ "demos": [
+  0
+ ],
+ "seconds": 4.72
+}

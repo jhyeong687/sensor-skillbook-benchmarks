@@ -1,35 +1,625 @@
 {
-  "schema": "skillbook-mujoco/2.2",
+  "schema": "skillbook-mujoco/2.4",
   "units": "m, second, degree, newton. MuJoCo +z up. +x from robot base toward bench, +y robot left. All optical centres are virtual. No mounts in physics.",
-  "table_reference_xyz": [0,0,0.9],
-  "lab_base_xyz": [-0.66,0,0.912],
-  "engine": {"physics_hz":500, "control_hz":20, "render_hz_max":20, "display_order":"HWC top-left RGB, optical +z forward in CV, pixel centre offsets 0.5"},
+  "table_reference_xyz": [
+    0,
+    0,
+    0.9
+  ],
+  "lab_base_xyz": [
+    -0.66,
+    0,
+    0.912
+  ],
+  "engine": {
+    "physics_hz": 500,
+    "control_hz": 20,
+    "render_hz_max": 20,
+    "display_order": "HWC top-left RGB, optical +z forward in CV, pixel centre offsets 0.5"
+  },
   "profiles": {
-    "archive": {"size_wh":[128,128],"look_left":"agentview","look_right":"front","look_wrist":"robot0_eye_in_hand","measure_depth":"robot0_eye_in_hand","original_policy_views":["agentview","robot0_eye_in_hand"]},
-    "paired_bowls": {"size_wh":[384,288],"look_left":"overhead","look_right":"front","look_wrist":"robot0_eye_in_hand","measure_depth":"robot0_eye_in_hand"},
-    "lab": {"size_wh":[384,288],"look_left":"overhead","look_right":"right","look_wrist":"robot0_eye_in_hand","measure_depth":"robot0_eye_in_hand"},
-    "shoulder_pair": {"size_wh":[384,288],"look_left":"left","look_right":"right","look_wrist":"robot0_eye_in_hand","measure_depth":"robot0_eye_in_hand"}
+    "archive": {
+      "size_wh": [
+        128,
+        128
+      ],
+      "look_left": "agentview",
+      "look_right": "front",
+      "look_wrist": "robot0_eye_in_hand",
+      "measure_depth": "robot0_eye_in_hand",
+      "original_policy_views": [
+        "agentview",
+        "robot0_eye_in_hand"
+      ]
+    },
+    "stock_supplement": {
+      "size_wh": [
+        128,
+        128
+      ],
+      "look_left": "agentview",
+      "look_right": "high_left",
+      "look_wrist": "robot0_eye_in_hand",
+      "measure_depth": "robot0_eye_in_hand",
+      "activate": "--domain stock --view-b high_left --near-mm 70",
+      "depth_range_mm": [
+        70,
+        2000
+      ],
+      "design": "stock_mount_plan.json",
+      "scope": "Optional external B and independent near mask. Validated for 15 tasks, 60 additional demonstration replays. Original packet gallery remains front / 195."
+    },
+    "paired_bowls": {
+      "size_wh": [
+        384,
+        288
+      ],
+      "look_left": "overhead",
+      "look_right": "front",
+      "look_wrist": "robot0_eye_in_hand",
+      "measure_depth": "robot0_eye_in_hand"
+    },
+    "lab": {
+      "size_wh": [
+        384,
+        288
+      ],
+      "look_left": "overhead",
+      "look_right": "right",
+      "look_wrist": "robot0_eye_in_hand",
+      "measure_depth": "robot0_eye_in_hand"
+    },
+    "shoulder_pair": {
+      "size_wh": [
+        384,
+        288
+      ],
+      "look_left": "left",
+      "look_right": "right",
+      "look_wrist": "robot0_eye_in_hand",
+      "measure_depth": "robot0_eye_in_hand"
+    }
   },
   "names": "look_left is the historical external A slot. In archive it retains agentview. In paired_bowls and lab it is overhead. The shoulder_pair alternate is a simulation geometry probe, unrelated to the exact Apple extrinsics.",
   "camera": {
-    "agentview":{"from_model":true,"example_only":{"frame":"world","xyz":[0.65861317,0,1.61035002],"quat_wxyz":[0.63801772,0.30484972,0.30484984,0.63801772],"vfov":45}},
-    "robot0_eye_in_hand":{"from_model":true,"example_only":{"frame":"robot0_right_hand","xyz":[0.05,0,0],"quat_wxyz":[0,0.70710678,0.70710678,0],"vfov":75}},
-    "overhead":{"xyz":[0,0.09,1.75],"aim":[0,0.09,0.90],"up":[-1,0,0],"vfov":44},
-    "right":{"xyz":[-0.50,-0.56,1.41],"aim":[-0.014,0.012,1.017],"up":[0,0,1],"vfov":35},
-    "left":{"xyz":[-0.50,0.56,1.41],"aim":[-0.014,0.012,1.017],"up":[0,0,1],"vfov":35},
-    "front":{"xyz":[0.56,-0.44,1.49],"aim":[0,0.06,0.94],"up":[0,0,1],"vfov":46}
+    "agentview": {
+      "from_model": true,
+      "example_only": {
+        "frame": "world",
+        "xyz": [
+          0.65861317,
+          0,
+          1.61035002
+        ],
+        "quat_wxyz": [
+          0.63801772,
+          0.30484972,
+          0.30484984,
+          0.63801772
+        ],
+        "vfov": 45
+      }
+    },
+    "robot0_eye_in_hand": {
+      "from_model": true,
+      "example_only": {
+        "frame": "robot0_right_hand",
+        "xyz": [
+          0.05,
+          0,
+          0
+        ],
+        "quat_wxyz": [
+          0,
+          0.70710678,
+          0.70710678,
+          0
+        ],
+        "vfov": 75
+      }
+    },
+    "overhead": {
+      "xyz": [
+        0,
+        0.09,
+        1.75
+      ],
+      "aim": [
+        0,
+        0.09,
+        0.9
+      ],
+      "up": [
+        -1,
+        0,
+        0
+      ],
+      "vfov": 44
+    },
+    "high_left": {
+      "xyz": [
+        0.44,
+        0.35,
+        1.7
+      ],
+      "aim": [
+        0,
+        0.04,
+        0.92
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "vfov": 48
+    },
+    "right": {
+      "xyz": [
+        -0.5,
+        -0.56,
+        1.41
+      ],
+      "aim": [
+        -0.014,
+        0.012,
+        1.017
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "vfov": 35
+    },
+    "left": {
+      "xyz": [
+        -0.5,
+        0.56,
+        1.41
+      ],
+      "aim": [
+        -0.014,
+        0.012,
+        1.017
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "vfov": 35
+    },
+    "front": {
+      "xyz": [
+        0.56,
+        -0.44,
+        1.49
+      ],
+      "aim": [
+        0,
+        0.06,
+        0.94
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "vfov": 46
+    }
   },
-  "measure_depth":{"count":1,"frame":"coaxial robot0_eye_in_hand","range_m":[0.195,2.0],"quantize_mm":1,"invalid":0,"source":"MuJoCo metric z-buffer. This is a near-range mask on an ideal depth image, not stereo emulation."},
-  "sense_heat":{"count":1,"mount":"rear_left","xyz":[-0.08,0.17,1.75],"aim":[-0.08,0.17,0.90],"up":[-1,0,0],"fov_xy":[55,35],"size_wh":[32,24],"sample_grid":[3,3],"chess_subpage_hz":8,"full_hz":4,"initial":"complete pre-roll at t=0","noise_offset_K":0.12,"noise_white_K":0.24,"round_K":0.1,"room_C":22,"surface_epsilon":0.95,"bowl_epsilon":0.94,"lab_target":"apparent surface with lag, no through-glass or bulk thermometer"},
-  "feel_contact":{"count":2,"anchors":["gripper0_finger1_pad_collision","gripper0_finger2_pad_collision"],"frame":"pad local x tangent U, V=N cross U, compression N points away from opposite pad","example_tip_frame_local_m":[[0,-0.005,-0.015],[0,0.005,-0.015]],"half_box_m":[0.008,0.004,0.008],"taxels_per_pad":77,"components":["U","V","N"],"sample_hz":100,"layout":"layout.csv","neighbours":3,"smoothing_m":0.00065,"source":"MuJoCo contact force projection, synthetic interpolation, no material sensor calibration"},
-  "tactile_backends":{
-    "bridge_default":"grid16",
-    "compatibility":"feel_contact above describes pads77 in the historical trials, sidecars and interface baseline. The message name stays feel_contact for every backend. Do not mix arrays.",
-    "grid16":{"plugin":"skillbook.sensor.touch_grid","field_of_view_half_deg":[12.5,12.5],"gamma":0,"side_order":["L","R"],"side_count":2,"frame":"gripper0_finger_joint{1,2}_tip","origin_from_pad_center_m":[[0,0.036,0],[0,-0.036,0]],"u_axis":[[-1,0,0],[-1,0,0]],"v_axis":[[0,0,1],[0,0,-1]],"n_axis":[[0,1,0],[0,-1,0]],"face_offset_m":0.040,"shape":[2,16,16,3],"resolutions":[8,16,32],"order":"side,row +V,column +U,U V N in newtons","sample_hz":100,"map_dtype":"float32","raw_dtype":"float64","raw_order":"side,component N U V,row,column","sign":"weld of geom1 determines force flip. No densification."},
-    "surface32":{"profile":"Lab only","sensors":2,"sample_hz":100,"size_mm":[16,16],"pitch_mm":0.5,"shape":[2,32,32],"order":"L,R and increasing row +V and column +U","public_mesh":"MuJoCo 3.9.0 mjSENS_TACTILE, builtin plate, penetration only on active pairs","online":"Geometric primitive signed distances in MuJoCo 3.3.0, validated on the lab trace against an isolated 3.9.0 mirror. No pressure or velocity calibration.","imprint":"float32 metres, nonnegative overlap","load32":"float32 estimated N, allocate on positive overlap in proportion to depth, unsupported surfaces stay empty. Does not preserve torque."},
-    "M3L":{"plugin":"mujoco.sensor.touch_grid","mujoco":"3.1.2","profile":"Insertion-v0 original","shape":[2,32,32,3],"native_shape":[6,32,32],"native_order":"Rxyz Lxyz, no symlog","dt_s":0.022,"source":"Original sensors at touch_left and touch_right. Retain preloaded force and native site axes. No gripper rescaling."},
-    "summary":{"fields":["U_N","V_N","normal_N","centroid_u","centroid_v","centroid_valid"],"min_positive_total_N":0.01,"shape":[2,6],"bytes":48}
+  "measure_depth": {
+    "count": 1,
+    "frame": "coaxial robot0_eye_in_hand",
+    "range_m": [
+      0.195,
+      2.0
+    ],
+    "quantize_mm": 1,
+    "invalid": 0,
+    "source": "MuJoCo metric z-buffer. This is a near-range mask on an ideal depth image, not stereo emulation."
   },
-  "listen":{"count":1,"mount":"off_axis","xyz":[0.14,-0.43,1.13],"directivity":"omni","sample_hz":48000,"mono":true,"history_s":0.25,"solver_events_hz":500,"direct_sound_m_s":343,"amplitude_reference_m":0.32,"distance_floor_m":0.08,"contact_modes_hz":[1130,2971],"snap_modes_hz":[4430,6210],"gain":"1/r proxy before clipping, deterministic uncalibrated PCM16. No measured impulse response."},
-  "selection":{"development_layouts":[322,323,324,325],"validation_layouts":[442,443,444,445],"fixed_before_validation":true,"external_A":"single frame plane localization with small z error and full task coverage","external_B":"opposing oblique view inside room. Visibility under carry and after release; avoid wall behind left camera.","thermal":"common overhead rail z>=1.75, lateral space >=0.09 m. Maximize worst-case fractional target radiance support at read stages.","mic":"short button path, positive source-vs-base contrast and over 0.20 m clearance to sampled arm collision boxes. No localization."}
+  "sense_heat": {
+    "count": 1,
+    "mount": "rear_left",
+    "xyz": [
+      -0.08,
+      0.17,
+      1.75
+    ],
+    "aim": [
+      -0.08,
+      0.17,
+      0.9
+    ],
+    "up": [
+      -1,
+      0,
+      0
+    ],
+    "fov_xy": [
+      55,
+      35
+    ],
+    "size_wh": [
+      32,
+      24
+    ],
+    "sample_grid": [
+      3,
+      3
+    ],
+    "chess_subpage_hz": 8,
+    "full_hz": 4,
+    "initial": "complete pre-roll at t=0",
+    "noise_offset_K": 0.12,
+    "noise_white_K": 0.24,
+    "round_K": 0.1,
+    "room_C": 22,
+    "surface_epsilon": 0.95,
+    "bowl_epsilon": 0.94,
+    "lab_target": "apparent surface with lag, no through-glass or bulk thermometer"
+  },
+  "feel_contact": {
+    "count": 2,
+    "anchors": [
+      "gripper0_finger1_pad_collision",
+      "gripper0_finger2_pad_collision"
+    ],
+    "frame": "pad local x tangent U, V=N cross U, compression N points away from opposite pad",
+    "example_tip_frame_local_m": [
+      [
+        0,
+        -0.005,
+        -0.015
+      ],
+      [
+        0,
+        0.005,
+        -0.015
+      ]
+    ],
+    "half_box_m": [
+      0.008,
+      0.004,
+      0.008
+    ],
+    "taxels_per_pad": 77,
+    "components": [
+      "U",
+      "V",
+      "N"
+    ],
+    "sample_hz": 100,
+    "layout": "layout.csv",
+    "neighbours": 3,
+    "smoothing_m": 0.00065,
+    "source": "MuJoCo contact force projection, synthetic interpolation, no material sensor calibration"
+  },
+  "tactile_backends": {
+    "bridge_default": "grid16",
+    "compatibility": "feel_contact above describes pads77 in the historical trials, sidecars and interface baseline. The message name stays feel_contact for every backend. Do not mix arrays.",
+    "grid16": {
+      "plugin": "skillbook.sensor.touch_grid",
+      "field_of_view_half_deg": [
+        12.5,
+        12.5
+      ],
+      "gamma": 0,
+      "side_order": [
+        "L",
+        "R"
+      ],
+      "side_count": 2,
+      "frame": "gripper0_finger_joint{1,2}_tip",
+      "origin_from_pad_center_m": [
+        [
+          0,
+          0.036,
+          0
+        ],
+        [
+          0,
+          -0.036,
+          0
+        ]
+      ],
+      "u_axis": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "v_axis": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "n_axis": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ]
+      ],
+      "face_offset_m": 0.04,
+      "shape": [
+        2,
+        16,
+        16,
+        3
+      ],
+      "resolutions": [
+        8,
+        16,
+        32
+      ],
+      "order": "side,row +V,column +U,U V N in newtons",
+      "sample_hz": 100,
+      "map_dtype": "float32",
+      "raw_dtype": "float64",
+      "raw_order": "side,component N U V,row,column",
+      "scope": "Angular field of view on a welded finger. May include housing and omit peripheral pad contacts. Use pad_force to isolate the whole pad collision box.",
+      "sign": "weld of geom1 determines force flip. No densification."
+    },
+    "surface32": {
+      "profile": "Panda fingertip, Lab and stock LIBERO. Only the flat inner face is sampled. Incomplete support is flagged when the active geometry does not cover this face. Supported primitives are box, cylinder, sphere, capsule and plane. No inferred load on unsupported contact pairs.",
+      "sensors": 2,
+      "sample_hz": 100,
+      "size_mm": [
+        16,
+        16
+      ],
+      "pitch_mm": 0.5,
+      "shape": [
+        2,
+        32,
+        32
+      ],
+      "order": "L,R and increasing row +V and column +U",
+      "public_mesh": "MuJoCo 3.9.0 mjSENS_TACTILE, builtin plate, penetration only on active pairs",
+      "online": "Geometric primitive signed distances in MuJoCo 3.3.0, compared with an isolated 3.9.0 mirror. Shortest distance to the box boundary differs from 3.9 radial penetration for deep or oblique contacts. See stock_plate.json. No pressure or velocity calibration.",
+      "imprint": "float32 metres, nonnegative overlap",
+      "load32": "float32 estimated N, allocate on positive overlap in proportion to depth, unsupported surfaces stay empty. Does not preserve torque."
+    },
+    "wrench": {
+      "links": [
+        "L",
+        "R",
+        "hand"
+      ],
+      "sample_hz": 100,
+      "shape": [
+        3,
+        6
+      ],
+      "dtype": "float32",
+      "bytes": 72,
+      "order": "Fx Fy Fz Tx Ty Tz",
+      "units": "N, N m",
+      "origin": "Pad centres in UVN frames and palm body origin in its local frame",
+      "scope": "Contact-only resultant of welded links, including housing and mutual contact. No inertia, gravity, target labels or partner identity. Event and peak use finger norms."
+    },
+    "pad_force": {
+      "shape": [
+        2,
+        3
+      ],
+      "bytes": 24,
+      "sample_hz": 100,
+      "components": [
+        "U",
+        "V",
+        "N"
+      ],
+      "dtype": "float32",
+      "units": "N",
+      "scope": "All faces of two pad collision boxes including mutual contact. No finger housings."
+    },
+    "M3L": {
+      "plugin": "mujoco.sensor.touch_grid",
+      "mujoco": "3.1.2",
+      "profile": "Insertion-v0 original",
+      "shape": [
+        2,
+        32,
+        32,
+        3
+      ],
+      "native_shape": [
+        6,
+        32,
+        32
+      ],
+      "native_order": "Rxyz Lxyz, no symlog",
+      "dt_s": 0.022,
+      "source": "Original sensors at touch_left and touch_right. Retain preloaded force and native site axes. No gripper rescaling."
+    },
+    "summary": {
+      "fields": [
+        "U_N",
+        "V_N",
+        "normal_N",
+        "centroid_u",
+        "centroid_v",
+        "centroid_valid"
+      ],
+      "min_positive_total_N": 0.01,
+      "shape": [
+        2,
+        6
+      ],
+      "bytes": 48
+    },
+    "pad_grid": {
+      "shape": [
+        2,
+        32,
+        32,
+        3
+      ],
+      "side_order": [
+        "left",
+        "right"
+      ],
+      "components": [
+        "U",
+        "V",
+        "N"
+      ],
+      "unit": "N",
+      "dtype": "float32",
+      "pitch_mm": [
+        0.5,
+        0.5
+      ],
+      "sample_hz": 100,
+      "scope": "Panda. Local U,V projection of solver force on the two pad bodies. All faces and self contact included. Housing and object IDs excluded. No pressure interpolation. Edge masks accompany each side."
+    }
+  },
+  "listen": {
+    "count": 1,
+    "mount": "off_axis",
+    "xyz": [
+      0.14,
+      -0.43,
+      1.13
+    ],
+    "directivity": "omni",
+    "sample_hz": 48000,
+    "mono": true,
+    "history_s": 0.25,
+    "solver_events_hz": 500,
+    "direct_sound_m_s": 343,
+    "amplitude_reference_m": 0.32,
+    "distance_floor_m": 0.08,
+    "contact_modes_hz": [
+      1130,
+      2971
+    ],
+    "snap_modes_hz": [
+      4430,
+      6210
+    ],
+    "gain": "1/r proxy before clipping, deterministic uncalibrated PCM16. No measured impulse response."
+  },
+  "selection": {
+    "development_layouts": [
+      322,
+      323,
+      324,
+      325
+    ],
+    "validation_layouts": [
+      442,
+      443,
+      444,
+      445
+    ],
+    "fixed_before_validation": true,
+    "external_A": "single frame plane localization with small z error and full task coverage",
+    "external_B": "opposing oblique view inside room. Visibility under carry and after release; avoid wall behind left camera.",
+    "thermal": "common overhead rail z>=1.75, lateral space >=0.09 m. Maximize worst-case fractional target radiance support at read stages.",
+    "mic": "short button path, positive source-vs-base contrast and over 0.20 m clearance to sampled arm collision boxes. No localization."
+  },
+  "benchmark_entrypoint": "benchmark.sh",
+  "default_benchmark_format": "pad_grid",
+  "legacy_note": "The feel_contact taxels_per_pad field describes the optional pads77 backend. Use tactile_backends.pad_grid in the packaged benchmark. The measure_depth.range_m field applies to the original bench and bowl extension. See benchmark.json for overrides.",
+  "insertion": {
+    "A": {
+      "native_camera": 0,
+      "size_wh": [
+        64,
+        64
+      ]
+    },
+    "B": [
+      [
+        0.185,
+        0.211,
+        0.315
+      ],
+      [
+        0.016,
+        0.016,
+        0.054
+      ],
+      45
+    ],
+    "wrist": [
+      [
+        0,
+        0.075,
+        0.059
+      ],
+      [
+        0,
+        0,
+        0.214
+      ],
+      64
+    ],
+    "thermal": {
+      "position": [
+        0.025,
+        0.02,
+        0.54
+      ],
+      "fov_xy_deg": [
+        55,
+        35
+      ],
+      "facing": "top, -z, image up -x",
+      "grid_wh": [
+        32,
+        24
+      ],
+      "nominal_degC": {
+        "mount_and_hand": 26,
+        "peg_socket_and_background": 22
+      },
+      "assumption": "Fixed per category. No privileged goal or dynamic success temperature."
+    },
+    "microphone": {
+      "position": [
+        0.024,
+        -0.215,
+        0.115
+      ],
+      "transducer": "single off-axis. Sum positive contact-force increments per welded body pair. Same sound path and kernel as the LIBERO proxy."
+    },
+    "touch": {
+      "shape": [
+        2,
+        32,
+        32,
+        3
+      ],
+      "period_s": 0.022,
+      "unit": "N",
+      "pitch_mm": [
+        0.6875,
+        1.171875
+      ]
+    }
+  }
 }

@@ -1,0 +1,13 @@
+{
+  "version":"m3l-observed/1.0",
+  "task":"tactile_envs/Insertion-v0",
+  "world":"metres. z up. Wrist offsets in the native base_mount frame. No change to model geometry, contact or inertia.",
+  "A":{"native_camera":0,"size_wh":[64,64]},
+  "B":{"opposite":[[0.185,0.211,0.315],[0.016,0.016,0.054],45],"cross_left":[[0.256,-0.132,0.273],[0.016,0.016,0.046],46],"cross_right":[[-0.224,0.177,0.31],[0.016,0.016,0.05],45],"steep":[[0.16,0.09,0.44],[0.016,0.016,0.05],43],"native_wide":1,"native_top":3},
+  "wrist":{"front":[[0,0.075,0.059],[0,0,0.214],64],"rear":[[0,-0.075,0.059],[0,0,0.214],64],"left":[[-0.084,0,0.05],[0,0,0.214],64],"angled":[[0.064,0.075,0.057],[0,0,0.214],64],"close":[[0,0.065,0.092],[0,0,0.216],68]},
+  "readout":{"aux_wh":[128,128],"range_mm":[70,500],"control_ms":22,"step_ms":2,"thermal_chess_hz":8,"audio_Hz":48000},
+  "thermal":{"position":[0.025,0.02,0.54],"fov_xy_deg":[55,35],"facing":"top, -z, image up -x","grid_wh":[32,24],"nominal_degC":{"mount_and_hand":26,"peg_socket_and_background":22},"assumption":"Fixed per category. No privileged goal or dynamic success temperature."},
+  "microphone":{"position":[0.024,-0.215,0.115],"transducer":"single off-axis. Sum positive contact-force increments per welded body pair. Same sound path and kernel as the LIBERO proxy."},
+  "sampling":{"development":[52100,52101,52102,52103],"verification":[52200,52201,52202,52203],"unseen":[52300,52301,52302,52303],"motions":[20100,20101,20102,20101],"boundary_stride":10,"last_boundary":80,"reason":"Probe identical open-loop commands on new resets. A missed insertion is still an informative view. No reward-based filtering."},
+  "rule":"For each 128-square image, score min(visible peg pixels,visible socket pixels,256)/256. Use range-valid pixels only for wrist. Require optical centre at least 15 mm from all visual geoms (distance to oriented bounding boxes, lower bound). Maximize minimum mean by development seed, break ties by pooled mean, then declared order. Lock choices before the two other splits. Counts are for offline mounting checks only."
+}

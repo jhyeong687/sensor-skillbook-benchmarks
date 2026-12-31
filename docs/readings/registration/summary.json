@@ -1,0 +1,101 @@
+{
+  "runs": {
+    "n": 265,
+    "frames": 207060,
+    "stock_angular_mismatch": 5898,
+    "stock_direct_mismatch": 0,
+    "max_force_delta_N": 2.7285485430184053e-05,
+    "terminal_transitions": {
+      "00": 8,
+      "01": 11,
+      "10": 31,
+      "11": 215
+    },
+    "pressure_model": false,
+    "object_surface_mm": {
+      "stock": {
+        "n": 287309,
+        "median_mm": 0.8616645220752801,
+        "p95_mm": 2.9941305311726096,
+        "max_mm": 8.758758205935361,
+        "gt2": 39821,
+        "gt5": 3340,
+        "gt10": 0
+      },
+      "fitted": {
+        "n": 151257,
+        "median_mm": 0.05358433821144689,
+        "p95_mm": 0.8236528499482917,
+        "max_mm": 2.040590155595646,
+        "gt2": 1,
+        "gt5": 0,
+        "gt10": 0
+      }
+    }
+  },
+  "extension": {
+    "n": 159,
+    "frames": 199109,
+    "stock_angular_mismatch": 0,
+    "stock_direct_mismatch": 0,
+    "max_force_delta_N": 4.747964990059472e-07,
+    "terminal_transitions": {
+      "00": 0,
+      "01": 0,
+      "10": 10,
+      "11": 149
+    },
+    "pressure_model": false,
+    "object_surface_mm": {
+      "stock": {
+        "n": 578560,
+        "median_mm": 0.47888631403822257,
+        "p95_mm": 2.6913840860751908,
+        "max_mm": 3.346763458857152,
+        "gt2": 43831,
+        "gt5": 0,
+        "gt10": 0
+      },
+      "fitted": {
+        "n": 406186,
+        "median_mm": 0.039047114088160584,
+        "p95_mm": 1.1779902142536363,
+        "max_mm": 1.2361102624692673,
+        "gt2": 0,
+        "gt5": 0,
+        "gt10": 0
+      }
+    }
+  },
+  "streams": {
+    "stock": 3207,
+    "fitted": 3207,
+    "m3l": 300,
+    "m3l_surface": {
+      "n": 72287,
+      "median_mm": 0.010520134934405324,
+      "p95_mm": 0.020242574290865224,
+      "max_mm": 0.025233064281181293,
+      "gt2": 0,
+      "gt5": 0,
+      "gt10": 0
+    }
+  },
+  "coverage": {
+    "profiles": 134,
+    "stock": 130,
+    "arrays": 1876,
+    "packets": 268,
+    "channels": [
+      "look_left",
+      "look_right",
+      "look_wrist",
+      "measure_depth",
+      "feel_contact",
+      "sense_heat",
+      "listen"
+    ],
+    "note": "A handshake and 5 neutral control rows. Not a policy trial."
+  },
+  "scope": "Engineering replay check. Nearest visible surface on the other body, external solver contacts only. Rows correlated. Shapes change trajectories, counts and terminal predicates."
+}
