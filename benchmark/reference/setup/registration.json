@@ -1,0 +1,201 @@
+{
+  "stock": {
+    "archives": 267,
+    "pad_rows": 308854,
+    "samples": 210802,
+    "max_force_error_N": 1.9027643702429486e-05,
+    "peak_pad_N": 1399.7428494228122,
+    "excess_mm": 0.2327137115387245,
+    "centroid_shift": {
+      "rows": 308854,
+      "median_mm": 0.43356698065542987,
+      "p95_mm": 0.43736928696712096,
+      "max_mm": 0.8132345249457797,
+      "over_2_mm": 0,
+      "over_5_mm": 0
+    },
+    "visible_gap": {
+      "rows": 287309,
+      "median_mm": 0.8616645336151123,
+      "p95_mm": 2.994130563735959,
+      "max_mm": 8.758758544921875,
+      "over_2_mm": 39821,
+      "over_5_mm": 3340
+    },
+    "external_hand_ticks": 102590,
+    "external_shell_only_ticks": 28694,
+    "libero": {
+      "0.0001": {
+        "intervals": 41359,
+        "active": 15545,
+        "quiet_end": 600,
+        "both_ends_quiet": 220
+      },
+      "0.01": {
+        "intervals": 41359,
+        "active": 15545,
+        "quiet_end": 601,
+        "both_ends_quiet": 220
+      },
+      "0.1": {
+        "intervals": 41359,
+        "active": 15535,
+        "quiet_end": 624,
+        "both_ends_quiet": 236
+      },
+      "1.0": {
+        "intervals": 41359,
+        "active": 15176,
+        "quiet_end": 675,
+        "both_ends_quiet": 255
+      }
+    },
+    "selected": {
+      "0.0001": {
+        "intervals": 23257,
+        "active": 7898,
+        "quiet_end": 328,
+        "both_ends_quiet": 123
+      },
+      "0.01": {
+        "intervals": 23257,
+        "active": 7898,
+        "quiet_end": 328,
+        "both_ends_quiet": 123
+      },
+      "0.1": {
+        "intervals": 23257,
+        "active": 7894,
+        "quiet_end": 342,
+        "both_ends_quiet": 133
+      },
+      "1.0": {
+        "intervals": 23257,
+        "active": 7752,
+        "quiet_end": 371,
+        "both_ends_quiet": 134
+      }
+    },
+    "short_interval_peaks": {
+      "records": 112,
+      "endpoints_below_or_equal_N": 0.01,
+      "intervals": 220,
+      "external_at_peak": 220,
+      "self_at_peak": 0
+    }
+  },
+  "fitted": {
+    "archives": 267,
+    "pad_rows": 183629,
+    "samples": 210802,
+    "max_force_error_N": 2.7154869940204662e-05,
+    "peak_pad_N": 609.1950815427685,
+    "excess_mm": 0.0021416769784704526,
+    "centroid_shift": {
+      "rows": 183629,
+      "median_mm": 0.40175320034098005,
+      "p95_mm": 0.43736928696715005,
+      "max_mm": 0.7665309435502837,
+      "over_2_mm": 0,
+      "over_5_mm": 0
+    },
+    "visible_gap": {
+      "rows": 151257,
+      "median_mm": 0.05358433723449707,
+      "p95_mm": 0.8236528754234314,
+      "max_mm": 2.0405900478363037,
+      "over_2_mm": 1,
+      "over_5_mm": 0
+    },
+    "external_hand_ticks": 99769,
+    "external_shell_only_ticks": 31330,
+    "libero": {
+      "0.0001": {
+        "intervals": 41359,
+        "active": 14702,
+        "quiet_end": 585,
+        "both_ends_quiet": 198
+      },
+      "0.01": {
+        "intervals": 41359,
+        "active": 14702,
+        "quiet_end": 586,
+        "both_ends_quiet": 199
+      },
+      "0.1": {
+        "intervals": 41359,
+        "active": 14690,
+        "quiet_end": 597,
+        "both_ends_quiet": 211
+      },
+      "1.0": {
+        "intervals": 41359,
+        "active": 14130,
+        "quiet_end": 619,
+        "both_ends_quiet": 218
+      }
+    },
+    "selected": {
+      "0.0001": {
+        "intervals": 23257,
+        "active": 7171,
+        "quiet_end": 344,
+        "both_ends_quiet": 118
+      },
+      "0.01": {
+        "intervals": 23257,
+        "active": 7171,
+        "quiet_end": 345,
+        "both_ends_quiet": 119
+      },
+      "0.1": {
+        "intervals": 23257,
+        "active": 7165,
+        "quiet_end": 351,
+        "both_ends_quiet": 127
+      },
+      "1.0": {
+        "intervals": 23257,
+        "active": 6818,
+        "quiet_end": 358,
+        "both_ends_quiet": 128
+      }
+    },
+    "short_interval_peaks": {
+      "records": 109,
+      "endpoints_below_or_equal_N": 0.01,
+      "intervals": 199,
+      "external_at_peak": 199,
+      "self_at_peak": 0
+    }
+  },
+  "m3l": {
+    "archives": 3,
+    "pad_rows": 72287,
+    "samples": 300,
+    "max_force_error_N": 5.276873707771301e-06,
+    "peak_pad_N": 186.55771244012348,
+    "excess_mm": 0.0,
+    "centroid_shift": {
+      "rows": 72287,
+      "median_mm": 0.8191574292763398,
+      "p95_mm": 1.4207725686647852,
+      "max_mm": 1.9241429518253625,
+      "over_2_mm": 0,
+      "over_5_mm": 0
+    },
+    "visible_gap": {
+      "rows": 72287,
+      "median_mm": 0.010520135052502155,
+      "p95_mm": 0.02024257369339466,
+      "max_mm": 0.025233063846826553,
+      "over_2_mm": 0,
+      "over_5_mm": 0
+    },
+    "max_tile_excess_mm": 0.025310802936014547
+  },
+  "changed_terminal": 42,
+  "scope": "Panda pad_rows, samples and centroid include two extensions. Visible gaps and time windows are LIBERO only. M3L is archived at control boundaries.",
+  "threshold": "max over sides of the norm of net local pad force in N. For saved Panda samples only. Both endpoints at or below threshold, at least one of four interior ticks above it.",
+  "metric": "Shortest distance in mm from the object-side contact point to a visible surface of that body, excluding hand self contacts. Samples are not independent."
+}

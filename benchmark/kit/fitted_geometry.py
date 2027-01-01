@@ -1,4 +1,4 @@
-"""Optional, simulation-only hand collision model. Does not edit LIBERO files.
+"""Default simulation-only hand collision model. Does not edit LIBERO files.
 Non-hand pairs, visible geoms, states, action space and task logic are preserved.
 The hand now interacts with convex approximations of the visible surfaces.
 """
@@ -8,13 +8,13 @@ import json,numpy as np
 import mujoco as mj
 from functools import lru_cache
 from .touch_grid import NativeGrid,specification,attach
-import os
-PROFILE=Path(os.environ.get('SKILLBOOK_GEOMETRY',Path(__file__).with_name('fitted')))
+from .registration import verify_files,verify_registration
+PROFILE=Path(__file__).with_name('fitted')
 def text(x):return ' '.join(format(float(i),'.10g') for i in np.ravel(x))
 @lru_cache(maxsize=4)
 def profiles(root=PROFILE):
     data={}
-    for p in sorted(root.glob('*.json')):
+    for p in verify_files(root):
         z=json.loads(p.read_text())
         for n in z['names']:
             if n in data:raise ValueError('overlapping recipes '+n)
@@ -95,7 +95,7 @@ def assert_unchanged(before,after):
         for i in range(n):assert getattr(before,typ)(i).name==getattr(after,typ)(i).name
     assert (before.nq,before.nv,before.nu)==(after.nq,after.nv,after.nu)
     # Original geoms retain the same ordering within each body and the new geoms
-    # have zero mass, zero alpha and a separate group, invisible to the cameras.
+    # have zero mass. Collision proxies are invisible. The two pad skins are visible.
     retained=[i for i in range(after.ngeom) if not after.geom(i).name.startswith('padfit_')]
     assert [before.geom(i).name for i in range(before.ngeom)]==[after.geom(j).name for j in retained]
     for k in ['geom_type','geom_size','geom_pos','geom_quat','geom_rgba','geom_friction','geom_group','geom_bodyid']:
@@ -121,6 +121,7 @@ def assert_unchanged(before,after):
         b=before.geom_bodyid==body;new=(after.geom_bodyid==body)&allnew
         assert not choices[np.ix_(idx[partner],idx[b])].any()
         assert np.array_equal(old[np.ix_(partner,b)].any(1),choices[np.ix_(idx[partner],new)].any(1))
+    verify_registration(before,after)
     return max(delta.values())
 def attach_fitted(env,resolution=16,lab=False):
     from .grid_build import load

@@ -10,11 +10,11 @@ case "${1:-help}" in
   bash benchmark.sh setup                의존성 설치와 LIBERO 소스 준비
   bash benchmark.sh list                 LIBERO 과제 이름과 번호 130개
   bash benchmark.sh list --selected      대표 과제 15개
-  bash benchmark.sh info O1              양쪽 손가락과 손바닥의 3축 접촉력 확인
-  bash benchmark.sh info O1 --tactile optical   광학 촉각 모사와 유효 표시
+  bash benchmark.sh info O1              양쪽 패드에 각각 77점, 3축 힘, 동작마다 25개 시점
+  bash benchmark.sh info O1 --geometry stock   원본 충돌 형상으로 설정 확인
   bash benchmark.sh info Heat --mode B    사선 RGB를 쓰는 고정 구성 확인
   bash benchmark.sh info Heat --mode B --fixed look_left,sense_heat,feel_contact,listen
-  bash benchmark.sh info M3L --tactile pad_grid  삽입 환경의 양쪽 32×32 접촉 격자
+  bash benchmark.sh info M3L --tactile skillbook77  핀 삽입의 같은 패드 형식, 동작마다 11개 시점
   bash benchmark.sh info lab             실험대 설정 확인
   bash benchmark.sh info Heat            열화상 대조 조건 확인
   bash benchmark.sh info M3L             핀 삽입 설정 확인

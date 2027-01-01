@@ -1,4 +1,4 @@
-"""Test only the message adapters. No environment construction, stepping or reset.
+"""Legacy archive adapters only. For the benchmark see check_delivery.py. No environment construction, stepping or reset.
 
 From the installed Bench-Kit, use its own Python environments, e.g.
   .venv/bin/python tests/check_packets.py panda ../Project-Page
@@ -45,12 +45,12 @@ def check(directory, kind):
             buf = PadPlane.__new__(PadPlane)
             Buffer.__init__(buf, "replay", 32, 100., "physical")
             buf.flags = deque()
-            bridge = Record(observer=True, pad_plane=buf, r=Record(t=stop), p={},
+            bridge = Record(contract=False, observer=True, pad_plane=buf, r=Record(t=stop), p={},
                             logs=[{}], directory=None)
         else:
             buf = Buffer("replay", 32, 1. / dt, "physical")
             bridge = Record(tiles=buf, window=buf, id=1, mode="E", step=i, t=stop, done=False,
-                            finished=False, names=("feel_contact",), fmt="skillbook77", directory=None,
+                            contract=False, finished=False, names=("feel_contact",), fmt="skillbook77", directory=None,
                             b=Record(get_proprio=lambda: np.zeros(0)))
         for j in range(max(0, i - 101), min(i + 2, len(raw))):
             t = round(j * dt, 8)

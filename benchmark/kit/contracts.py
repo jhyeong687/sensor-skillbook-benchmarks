@@ -1,4 +1,4 @@
-"""Shared v3 entry-point rules. This module is safe to import without MuJoCo."""
+"""Shared v4 entry-point rules. This module is safe to import without MuJoCo."""
 import json
 from pathlib import Path
 
@@ -17,15 +17,29 @@ def fixed_channels(value, allowed):
     return tuple(value)
 
 
+def geometry_for(config, name, geometry):
+    profile = config['profiles'][name]
+    if geometry in (None, 'auto'):
+        geometry = profile['default_geometry']
+    if geometry not in profile['geometry']:
+        raise ValueError('Unavailable geometry for ' + name)
+    return geometry
+
+
+def touch_schema(config, name):
+    p = config['profiles'][name]
+    default = config['touch_formats'][p['default_touch']]
+    return dict(default, shape=p['touch_shape'], payload_bytes=p['touch_bytes'])
+
+
 def resolve(config, name, mode, geometry, tactile=None, fixed=None):
     if mode not in ('A', 'B', 'C', 'E'):
         raise ValueError('Unknown mode')
     profile = config['profiles'][name]
-    if geometry not in profile['geometry']:
-        raise ValueError('Unknown geometry for ' + name)
+    geometry_for(config, name, geometry)
     if tactile in (None, 'auto'):
         tactile = profile['default_touch']
-    if tactile not in profile['touch_formats'] or (geometry == 'fitted' and tactile == 'optical'):
+    if tactile not in profile['touch_formats']:
         raise ValueError('Tactile format unavailable for this profile or geometry')
     if fixed is not None and mode != 'B':
         raise ValueError('Use --fixed only in mode B')

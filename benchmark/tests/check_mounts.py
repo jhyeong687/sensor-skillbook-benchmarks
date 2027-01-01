@@ -9,7 +9,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from kit.contact_mount import instrument, palm_residual, mount_bases, ROOTS, FACES, WRIST
+from kit.contact_mount import instrument, FACES
 
 
 def vec(node,key):
@@ -33,20 +33,17 @@ def xml_record(xml):
         same(vec(slider,'axis'),[0,1,0])
         same(vec(pad,'quat'),[0,0,0,1])
         same(vec(pad,'size'),[.008,.004,.008])
-        root = finger.find(f"site[@name='{ROOTS[i]}']")
         face = tip.find(f"site[@name='{FACES[i]}']")
-        same(vec(root,'pos'),vec(slider,'pos'))
         same(vec(face,'pos'),[0,-sign*.009,-.015])
         same(vec(face,'pos')-vec(pad,'pos'),[0,-sign*.004,0])
-        for site in (root,face):
+        for site in (face,):
             assert site.get('group')=='5' and vec(site,'rgba')[-1]==0
             x,y=vec(site,'xyaxes').reshape(2,3)
             same(np.cross(x,y),[0,sign,0])
         offsets=vec(tip,'pos')+vec(face,'pos')
         positions.append(offsets[1]+vec(slider,'range'))
-        finger.remove(root)
         tip.remove(face)
-    # Apart from four removed sites, even the XML element order must be identical.
+    # Apart from two removed sites, even the XML element order must be identical.
     assert ET.tostring(before)==ET.tostring(after)
     same(np.asarray(positions[0])-positions[1][::-1],[-.001,.079])
     return 1
@@ -72,36 +69,10 @@ def check_m3l():
     return 2048
 
 
-def check_axes():
-    # Two oppositely facing pads. The wrist basis is rotated relative to the world.
-    frames=[np.array([[-1.,0,0],[0,0,sgn],[0,sgn,0]]) for sgn in (1,-1)]
-    frames.append(np.array([[0.,1,0],[-1,0,0],[0,0,1]]))
-    for mat in frames:
-        same(np.linalg.det(mat),1.)
-    centres=[np.array([0.,.02*sgn,-.01]) for sgn in (1,-1)]
-    sites={name:SimpleNamespace(xmat=m) for name,m in zip((*ROOTS,WRIST),frames)}
-    for i,name in enumerate(FACES):
-        sites[name]=SimpleNamespace(xmat=frames[i],xpos=centres[i]-.004*frames[i][:,2])
-    data=SimpleNamespace(site=sites.__getitem__)
-    same(mount_bases(data,centres,frames),frames)
-    sites[FACES[0]].xpos[0]+=.0005
-    try:mount_bases(data,centres,frames)
-    except ValueError:pass
-    else:raise AssertionError('misplaced pad accepted')
-    # Equal and opposite normal loads cancel at the wrist, not at the fingers.
-    same(palm_residual(np.zeros(3),np.array([[0.,0.,40.],[0.,0.,40.]]),frames),np.zeros(3))
-    records=json.loads((ROOT/'tests/contact_cases.json').read_text())
-    for case in records.values():
-        for signals in np.asarray(case['links_N']):
-            wrist=frames[-1].T@sum(m@x for m,x in zip(frames,signals))
-            same(palm_residual(wrist,signals[:2],frames),signals[2])
-
-
 if __name__=='__main__':
-    check_axes()
     count=0
     for src in sorted((ROOT/'reference/stock_contact/traces').glob('task_*.npz')):
         with np.load(src,allow_pickle=False) as z:
             count+=xml_record(str(z['xml']))
     assert count==265
-    print(f'{count} stored Panda XMLs, {check_m3l()} M3L cells, frame and balance checks OK')
+    print(f'{count} stored Panda XMLs, {check_m3l()} M3L cells, attachment and dimensions OK')

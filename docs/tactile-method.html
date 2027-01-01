@@ -5,7 +5,8 @@
 <link rel="icon" href="data:,">
 <title>벤치마크 설계 근거 · When a Robot Needs to Sense</title>
 <meta name="description" content="같은 조작에서 센서 선택을 비교하려면 무엇을 고정해야 할까요? 카메라와 촉각의 설계 근거를 저장된 접촉 기록, 논문, 구현과 함께 설명합니다.">
-<link rel="stylesheet" href="setup.css?v=3"><link rel="stylesheet" href="evidence.css?v=3">
+<link rel="stylesheet" href="setup.css?v=4"><link rel="stylesheet" href="evidence.css?v=4">
+<script defer src="evidence.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#content">본문으로</a>
@@ -13,21 +14,115 @@
 <nav aria-label="다른 페이지"><a href="index.html#streams">시연</a><a href="index.html#tour">센서 배치</a><a href="index.html">처음으로 ↗</a></nav></div></header>
 <main id="content" class="paper">
 <div class="first">
- <p>벤치마크 설계 근거 · v3.0</p>
- <h1>센서를 고르는 능력은<br><em>어떻게 비교할까?</em></h1>
- <p>같은 과제와 시작 상태에서 로봇이 받을 수 있는 감각을 바꿉니다. 어떤 정보가 실제로 들어오고 어디서 사라지는지, 저장된 시연을 따라가며 확인했습니다.</p>
- <nav class="jump" aria-label="본문 순서"><a href="#scope">비교 조건</a><a href="#camera">카메라</a><a href="#force">촉각</a><a href="#spike">힘의 급변</a><a href="#heat">온도와 소리</a><a href="#sources">논문과 검산</a></nav>
+ <p>벤치마크 설계 근거 · v4.0</p>
+ <h1>언제 닿았고,<br><em>어디에 힘이 걸렸을까?</em></h1>
+ <p>감각을 고르는 시점을 비교하려면 먼저 두 가지를 확인해야 합니다. 영상 사이의 접촉이 기록에 남는지, 그 힘이 물체와 손끝이 만나는 곳에서 나오는지입니다.</p>
+ <nav class="jump" aria-label="본문 순서"><a href="#time">시점</a><a href="#geometry">충돌 형상</a><a href="#force">촉각</a><a href="#spike">힘의 급변</a><a href="#scope">비교 조건</a><a href="#camera">카메라</a><a href="#heat">온도와 소리</a><a href="#sources">논문</a></nav>
 </div>
+
+<section id="time">
+ <h2>영상 두 장만 보면 놓치는 순간</h2>
+ <p>따뜻한 그릇에 손을 뻗는 장면입니다. 왼쪽 패드에 걸린 힘은 4.20초와 4.25초에 모두 0&nbsp;N입니다. 그사이 <strong>4.21초에는 7.89&nbsp;N</strong>이 걸렸습니다. 아래 시각을 누르면 같은 기록을 패드 위에서 볼 수 있습니다.</p>
+ <figure>
+  <div class="graph">
+   <div class="chartHeader"><b>왼쪽 패드 합력의 크기</b><span>Heat · 보정 형상 · N</span></div>
+   <div class="timeline">
+    <a href="index.html?scene=Heat&amp;tick=420#streams" class="boundary" aria-label="4.20초, 0 뉴턴 장면 열기"><b>0</b><i style="--h:0px"></i><span>4.20</span></a>
+    <a href="index.html?scene=Heat&amp;tick=421#streams" class="peak" aria-label="4.21초, 7.89 뉴턴 장면 열기"><b>7.89</b><i style="--h:100px"></i><span>4.21</span></a>
+    <a href="index.html?scene=Heat&amp;tick=422#streams" class="" aria-label="4.22초, 0.008 뉴턴 장면 열기"><b>0.008</b><i style="--h:0.097px"></i><span>4.22</span></a>
+    <a href="index.html?scene=Heat&amp;tick=423#streams" class="" aria-label="4.23초, 0 뉴턴 장면 열기"><b>0</b><i style="--h:0px"></i><span>4.23</span></a>
+    <a href="index.html?scene=Heat&amp;tick=424#streams" class="" aria-label="4.24초, 0 뉴턴 장면 열기"><b>0</b><i style="--h:0px"></i><span>4.24</span></a>
+    <a href="index.html?scene=Heat&amp;tick=425#streams" class="boundary" aria-label="4.25초, 0 뉴턴 장면 열기"><b>0</b><i style="--h:0px"></i><span>4.25</span></a>
+   </div>
+   <div class="chartLabels"><span>양 끝에만 영상이 있습니다.</span><b>10&nbsp;ms 간격 · 초</b></div>
+  </div>
+  <figcaption>이전 시연의 저장 간격은 촉각 10&nbsp;ms, 영상 50&nbsp;ms입니다. 힘의 정확한 시작 시각과 지속 시간은 이 기록만으로 알 수 없습니다. 사이를 보간하지 않았습니다.</figcaption>
+ </figure>
+ <p>새 키트는 물리 엔진이 힘을 계산할 때마다 <strong>2&nbsp;ms 간격</strong>으로 양쪽의 세 축을 기록합니다. 촉각을 요청하면 직전 동작 구간을 시간순으로 전부 받습니다. Panda는 25개, 핀 삽입 집게는 11개 시점입니다. 한순간의 큰 힘도, 방향이 바뀌는 과정도 그대로 둡니다.</p>
+ <div class="box"><p><strong>기록과 반응은 다릅니다.</strong> 동작을 바꿀 기회는 여전히 50&nbsp;ms 또는 22&nbsp;ms마다 옵니다. 요청하지 않은 감각으로 접촉 알림을 주지 않습니다. 그다음 동작까지 지나면 지난 구간을 소급해서 받을 수 없습니다. 2&nbsp;ms보다 짧은 실제 접촉을 항상 감지한다는 의미도 아닙니다.</p></div>
+ <details><summary>저장된 LIBERO 시연에서는 얼마나 자주 보였나</summary>
+  <p>보정 형상 265편에서 완전한 50&nbsp;ms 구간 41,359개를 확인했습니다. 양쪽 중 더 큰 패드 합력이 양 끝에서 0.01&nbsp;N 이하이고 내부 네 시점 중 한 번이라도 이를 넘은 구간은 <strong>199개</strong>였습니다. 원본 형상에서는 220개였습니다. 보정형 199개 구간은 109편에 걸쳐 있습니다. 각 구간의 최대 시점에 모두 패드와 외부 물체 사이의 접촉이 있었습니다. 물체가 지시한 대상인지, 이 신호가 동작에 꼭 필요한지는 이 숫자로 알 수 없습니다.</p>
+  <p>0.01 N은 저장된 사례를 찾기 위한 기준입니다. 새 입력에서는 이 기준으로 값을 버리지 않습니다. 원기록의 저장 정밀도보다 약하거나 기록 사이에 지나간 힘은 복원할 수 없습니다. M3L의 옛 기록은 22&nbsp;ms마다 한 점만 있어 이 집계에서 뺐습니다.</p>
+  <div class="refs"><a href="readings/v4/registration.json">네 가지 기준으로 다시 센 결과</a><a href="readings/v4/short-events.csv">구간별 시작·최대·끝 값</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/blob/main/benchmark/kit/pad_window.py">시각과 전달 규칙</a></div>
+ </details>
+</section>
+
+<section id="geometry">
+ <h2>보이는 테두리와 실제로 닿는 면</h2>
+ <p>시뮬레이터는 화면에 그리는 물체와 충돌을 계산하는 물체를 따로 둡니다. 예를 들어 그릇을 단순한 상자로 둘러싸면 손끝이 빈 공간에 있어도 힘이 생길 수 있습니다. 손과 만나는 부분의 충돌체를 물체 표면에 맞춰 다시 나눴습니다.</p>
+ <figure id="sections">
+  <div class="cutChoice" role="group" aria-label="물체 단면 선택">
+   <button type="button" data-cut="bowl" aria-pressed="true" aria-controls="cut-bowl">검은 그릇</button>
+   <button type="button" data-cut="can" aria-pressed="false" aria-controls="cut-can">수프 캔</button>
+   <button type="button" data-cut="pot" aria-pressed="false" aria-controls="cut-pot">모카포트</button>
+   <button type="button" data-cut="box" aria-pressed="false" aria-controls="cut-box">크림치즈 상자</button>
+  </div>
+  <div aria-live="polite">
+   <div class="cut" id="cut-bowl"><div class="pair">
+    <div><img src="figures/v4/bowl-stock.svg" width="400" height="230" loading="lazy" alt="검은 그릇의 시각 표면과 원본 충돌체 단면"><b class="orange">원본 · 40개 조각</b><span>거리 95백분위 3.25&nbsp;mm</span></div>
+    <div><img src="figures/v4/bowl-fitted.svg" width="400" height="230" loading="lazy" alt="검은 그릇의 시각 표면과 보정 충돌체 단면"><b class="blue">보정 · 160개 조각</b><span>거리 95백분위 0.97&nbsp;mm</span></div>
+   </div>
+   <div class="cutInfo">물체 좌표 Y = 0.7&nbsp;mm에서 자른 단면 · 접촉점 수는 원본 80,408개, 보정 56,175개</div></div>
+   <div class="cut" id="cut-can" hidden><div class="pair">
+    <div><img src="figures/v4/can-stock.svg" width="400" height="230" loading="lazy" alt="수프 캔의 시각 표면과 원본 충돌체 단면"><b class="orange">원본 · 21개 조각</b><span>거리 95백분위 1.93&nbsp;mm</span></div>
+    <div><img src="figures/v4/can-fitted.svg" width="400" height="230" loading="lazy" alt="수프 캔의 시각 표면과 보정 충돌체 단면"><b class="blue">보정 · 41개 조각</b><span>거리 95백분위 0.15&nbsp;mm</span></div>
+   </div>
+   <div class="cutInfo">물체 좌표 X = 0.7&nbsp;mm에서 자른 단면 · 접촉점 수는 원본 35,783개, 보정 9,604개</div></div>
+   <div class="cut" id="cut-pot" hidden><div class="pair">
+    <div><img src="figures/v4/pot-stock.svg" width="400" height="230" loading="lazy" alt="모카포트의 시각 표면과 원본 충돌체 단면"><b class="orange">원본 · 15개 조각</b><span>거리 95백분위 8.60&nbsp;mm</span></div>
+    <div><img src="figures/v4/pot-fitted.svg" width="400" height="230" loading="lazy" alt="모카포트의 시각 표면과 보정 충돌체 단면"><b class="blue">보정 · 124개 조각</b><span>거리 95백분위 0.07&nbsp;mm</span></div>
+   </div>
+   <div class="cutInfo">물체 좌표 X = 0.7&nbsp;mm에서 자른 단면 · 접촉점 수는 원본 13,282개, 보정 7,872개</div></div>
+   <div class="cut" id="cut-box" hidden><div class="pair">
+    <div><img src="figures/v4/box-stock.svg" width="400" height="230" loading="lazy" alt="크림치즈 상자의 시각 표면과 원본 충돌체 단면"><b class="orange">원본 · 1개 조각</b><span>거리 95백분위 1.53&nbsp;mm</span></div>
+    <div><img src="figures/v4/box-fitted.svg" width="400" height="230" loading="lazy" alt="크림치즈 상자의 시각 표면과 보정 충돌체 단면"><b class="blue">보정 · 1개 조각</b><span>거리 95백분위 0.69&nbsp;mm</span></div>
+   </div>
+   <div class="cutInfo">물체 좌표 Y = 0.7&nbsp;mm에서 자른 단면 · 접촉점 수는 원본 29,589개, 보정 9,031개</div></div>
+  </div>
+  <figcaption>남색 선은 렌더링에 쓰는 표면, 색을 채운 부분은 충돌체의 합집합입니다. 조각 수는 물체 전체 기준입니다. 거리는 단면과 별개로 저장된 3차원 접촉점에서 같은 물체의 가장 가까운 시각 표면까지 쟀습니다. 95백분위는 접촉점 100개 중 약 95개가 그 거리 안에 있다는 뜻입니다.</figcaption>
+ </figure>
+ <p>LIBERO 130개 과제의 저장 시연 265쌍에서 이 거리의 95백분위는 <strong>원본 2.99&nbsp;mm, 보정 0.82&nbsp;mm</strong>였습니다. 두 조건의 접촉점 수와 궤적이 달라 각 점을 일대일로 비교한 값은 아닙니다. 보정 뒤에도 수프 캔 위쪽에 2.04&nbsp;mm가 남았습니다.</p>
+ <details><summary>무엇이 바뀌고, 무엇이 유지되나</summary>
+  <p>기본 보정형은 Panda 손과 지정된 물체 사이의 충돌에만 별도 형상을 씁니다. 목표와 판정식, 물체 질량과 관성, 물체의 외관은 유지합니다. 손에는 실제 패드 상자와 크기가 같은 표면을 표시합니다. 손 이외의 접촉에는 원래 물체 형상을 씁니다. 130개 모델에서 손가락 패드의 기준면과 물체별 형상 연결을 정적으로 검사했습니다. 핀 삽입에는 M3L의 원래 집게와 핀을 씁니다.</p>
+  <p>원본 접촉점 287,309개 중 39,821개, 보정 151,257개 중 1개가 2&nbsp;mm를 넘었습니다. 집게 자체 접촉은 제외했습니다. 같은 접촉이 여러 번 집계되며, 손이 닿지 않은 곳의 형상이나 접촉 방향, 힘의 크기를 검증하는 수치는 아닙니다.</p>
+  <p>같은 명령을 사용한 저장 시연 265쌍 중 42쌍은 마지막 상태의 목표 충족 여부가 달랐습니다. 원래 LIBERO 시연과의 비교에는 <code>--geometry stock</code>을 씁니다. 센서 선택 방식을 비교할 때는 충돌 형상을 모두 같게 고정합니다.</p>
+  <div class="refs"><a href="readings/v4/cuts.json">단면 자료</a><a href="readings/v4/registered-models.json">130개 모델</a><a href="readings/v4/registration.csv">시연별 거리</a><a href="readings/v4/geometry-pairs.csv">명령과 마지막 상태</a></div>
+ </details>
+</section>
+
+<section id="force">
+ <h2>패드의 한 점은 무엇을 재나</h2>
+ <p><a href="https://jhyeong687.github.io/so101-sensing-cost/bench.html">기존 센서 스킬북</a>처럼 손가락 안쪽에 패드를 한 장씩 두고 한 장에 77개 지점을 정했습니다. 서로 마주 보는 두 패드를 하나의 촉각 입력으로 읽습니다. <strong>X와 Y는 표면을 따라 미는 힘, Z는 패드 안으로 누르는 힘</strong>입니다. 단위는 세 축 모두 뉴턴(N)입니다.</p>
+ <p>색은 각 지점의 Z값, 화살표는 힘의 방향입니다. 정면에서는 X·Y, 3D에서는 Z까지 보여 줍니다. 패드 위 숫자는 77개 힘을 벡터로 합친 뒤 구한 크기입니다. 점을 선택하면 그 지점의 부호 있는 세 성분을 볼 수 있습니다.</p>
+ <details><summary>물체 윤곽이 패드에 그대로 나오지 않는 이유</summary>
+  <p>컵처럼 둥근 물체도 모서리 몇 곳만 닿을 수 있습니다. 엔진이 계산한 접촉마다 패드 쪽 표면 위치를 구한 뒤 가까운 세 점에 힘을 나눕니다. 거리 제곱에 (0.65&nbsp;mm)²을 더한 값의 역수를 쓰고 가중치의 합을 1로 맞춥니다. 이 방식은 세 축의 합력을 보존합니다. 접촉 면적과 물체 윤곽을 복원하거나 77곳을 독립적으로 실측한 결과는 아닙니다.</p>
+  <p>Panda는 16 × 16&nbsp;mm, 핀 삽입은 22 × 37.5&nbsp;mm에 같은 점 배치를 맞춥니다. 패드의 옆면과 뒤쪽 접촉은 안쪽 면에 투영하므로 음의 Z값도 나옵니다. 집게끼리 맞닿은 힘도 기록합니다. 점당 색 범위는 ±10&nbsp;N으로 고정하고 범위 밖의 값도 숫자와 원자료에 남깁니다.</p>
+ </details>
+ <details><summary>접시를 밀고 있는데 왜 0 N일까?</summary>
+  <p>접시 밀기에서는 손가락 몸체가 먼저 닿습니다. 패드 밖에 닿은 힘은 손끝으로 옮기지 않습니다. 보정형의 저장 기록에서 외부 물체가 손에 닿은 99,769개 시점 중 31,330개는 패드 바깥쪽만 닿았습니다. 이때도 위치와 자세를 영상에서 확인할 수 있습니다.</p>
+  <div class="refs"><a href="index.html?scene=G2&amp;contact=1#streams">접시 밀기</a><a href="index.html?scene=K1&amp;contact=1#streams">손바닥 접촉</a><a href="index.html?scene=20101&amp;contact=1#streams">핀 접촉</a></div>
+ </details>
+ <div class="refs"><a href="index.html#tour">3D 장착 위치</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/blob/main/benchmark/kit/layout.csv">점 배치</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/blob/main/benchmark/TACTILE.ko.md">좌표와 계산식</a></div>
+</section>
+
+<section id="spike">
+ <h2>큰 힘을 그대로 남기는 이유</h2>
+ <p>원본 와인병 시연의 11.74초에 왼쪽 패드 합력이 1,399.74&nbsp;N까지 튑니다. 이미 접촉 해석 단계에서 생긴 값입니다. 패드 가장자리의 세 접촉 모두 마찰 한계에 닿았습니다. 이 값을 무조건 깎거나 주변 시점으로 바꾸면 실제로 짧게 닿은 순간도 함께 잃을 수 있습니다.</p>
+ <p>같은 명령을 쓴 보정 기록에서는 이 시연의 최대가 174.89&nbsp;N입니다. 다른 보정 시연에서는 여전히 609.20&nbsp;N까지 나옵니다. 큰 힘이 모두 사라졌거나 실물 센서로 보정됐다고 해석할 수 없습니다.</p>
+ <details><summary>큰 값의 원인을 어디까지 확인했나</summary>
+  <p>원본 G4의 세 접촉에서 법선력은 각각 165.54, 179.54, 346.16&nbsp;N이었습니다. 접선력 크기를 법선력으로 나누면 모두 2.00으로, 설정한 마찰계수와 같습니다. 77개 점으로 나누기 전의 접촉력으로 계산했습니다. 물체 형상을 바꾸면 궤적 자체가 달라지기 때문에 특정 요인의 기여도를 이 기록으로 분리하지 않았습니다.</p>
+  <div class="refs"><a href="index.html?scene=G4&amp;geometry=stock&amp;tick=1174#streams">원본 11.74초 보기</a><a href="https://mujoco.readthedocs.io/en/3.3.0/modeling.html#contact-parameters">MuJoCo 마찰 규칙</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/blob/main/benchmark/tests/check_readout.py">원본 마찰 검산</a></div>
+ </details>
+</section>
 
 <section id="scope">
  <h2>같은 출발점에서 무엇을 바꾸나</h2>
- <p>처음에는 실제 로봇으로 옮기는 과정을 고려해 SO-ARM101에 맞춘 작업대를 썼습니다. 이번에는 다른 연구자도 같은 조건을 만들 수 있도록 <a href="https://arxiv.org/abs/2306.03310">LIBERO</a>를 기준으로 삼았습니다. LIBERO는 언어 지시와 물체 배치, 성공 조건, 전문가 시연을 공개한 로봇 조작 벤치마크입니다.</p>
- <p>원본 130개 과제의 물체와 성공 조건을 기본 설정에서 유지합니다. 이 중 <strong>12개</strong>로 집기·밀기·당기기·누르기와 연속 동작을 살펴봅니다. 그릇 위치를 지시하는 <strong>3개</strong>는 온도 조건과 비교할 때 씁니다. 이 15개는 동작을 고르게 살펴보려 고른 예시입니다. 전체 과제의 난이도를 대표하지 않습니다.</p>
- <div class="box"><p><strong>비교할 때 고정할 것</strong>　과제와 배치, 시드, 충돌 형상, 카메라, 촉각 형식, 동작 횟수를 맞춥니다. 지시문과 로봇 상태는 모두에게 줍니다. 일곱 채널을 모두 받을지, 미리 정한 조합을 받을지, 필요할 때 요청할지만 달리합니다.</p></div>
- <details>
-  <summary>같은 채널 수가 같은 정보량을 보장할까?</summary>
-  <p>손 전체의 힘은 한 번에 36바이트, 양쪽 패드 격자는 24,576바이트입니다. 형식은 시작할 때 고정합니다. 관측을 거듭 요청해도 물리 시간은 멈춰 있습니다. 정책을 비교할 때는 요청 수, 전달 바이트, 지연과 동작 수를 따로 제한하고 기록해야 합니다. 현재 키트에는 공통 비용 상한이 없습니다.</p>
-  <p>원본 LIBERO, 같은 배치에서 온도를 바꾸는 Heat, 정밀 삽입용 M3L, 자체 실험대는 로봇이나 목표가 다릅니다. 점수를 합쳐 하나의 LIBERO 성능으로 해석할 수 없습니다. 현재 자료는 설정과 저장 기록에 관한 것으로 정책 성능은 평가하지 않았습니다.</p>
+ <p>처음에는 실제 로봇으로 옮길 수 있도록 SO-ARM101에 맞춘 작업대를 썼습니다. 이번에는 다른 연구자도 같은 조건을 만들 수 있도록 언어 지시와 물체 배치, 성공 조건과 전문가 시연을 공개한 로봇 조작 벤치마크 <a href="https://arxiv.org/abs/2306.03310">LIBERO</a>를 기준으로 삼았습니다.</p>
+ <p>130개 과제 가운데 12개로 집기·밀기·당기기·누르기와 연속 동작을 살펴봅니다. 그릇 위치를 지시하는 3개는 온도 조건과 비교할 때 씁니다. 이 15개는 동작에 따라 단서가 달라지는 장면을 고른 예시입니다. 전체 과제의 난이도를 대표하지 않습니다.</p>
+ <div class="box"><p><strong>비교할 때 고정할 것</strong>　과제와 배치, 시드, 충돌 형상, 카메라, 촉각 형식, 동작 횟수를 맞춥니다. 지시문과 로봇 상태는 모두에게 줍니다. 일곱 채널을 모두 받을지, 미리 정한 조합만 받을지, 필요한 순간에 요청할지를 달리합니다.</p></div>
+ <details><summary>같은 채널 수가 같은 정보량을 보장할까?</summary>
+  <p>한 동작 뒤 촉각 배열만 해도 Panda는 46,200바이트, 핀 삽입은 20,328바이트입니다. 관측을 거듭 요청해도 물리 시간은 멈춰 있습니다. 요청 수, 전달 바이트, 지연과 동작 수를 따로 제한하고 기록해야 합니다. 현재 키트에는 공통 비용 상한이 없습니다.</p>
+  <p>원본 LIBERO, 보정형, 같은 배치에서 온도를 바꾸는 Heat, 정밀 삽입용 M3L, 자체 실험대는 구분해서 보고합니다. 지금 공개한 것은 벤치마크 설정과 저장 기록입니다. 정책 성능은 평가하지 않았습니다.</p>
  </details>
  <div class="refs"><a href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO 원본</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/blob/main/benchmark/TASKS.ko.md">과제별 선정 이유</a><a href="readings/benchmark.json">입력·동작 규격</a></div>
 </section>
@@ -40,7 +135,7 @@
    <div><img src="figures/heat-670-a.png" width="384" height="288" alt="위쪽 화면에서 로봇 팔이 빨간 테두리의 접시를 거의 다 가린 장면"><b>외부 A · 위쪽</b><span>접시 면적의 12.1%가 보임</span></div>
    <div><img src="figures/heat-670-b.png" width="384" height="288" alt="앞 사선 화면에서 같은 접시의 테두리 전체가 보이는 장면"><b>외부 B · 앞 사선</b><span>접시 면적의 100%가 보임</span></div>
   </div>
-  <figcaption>Heat의 같은 시점인 6.70초. 각 시점에서 팔을 숨겼을 때 보이는 접시 면적을 기준으로 삼았습니다. 저장된 자세를 3D로 투영해 얻은 값으로 위쪽은 259 / 2,147픽셀, 앞 사선은 1,228 / 1,228픽셀입니다.</figcaption>
+  <figcaption>Heat 원본 형상의 같은 시점인 6.70초. 각 시점에서 팔을 숨겼을 때 보이는 접시 면적을 기준으로 삼았습니다. 저장된 자세를 3D로 투영해 얻은 값으로 위쪽은 259 / 2,147픽셀, 앞 사선은 1,228 / 1,228픽셀입니다.</figcaption>
  </figure>
  <p><strong>원본 LIBERO의 접시 밀기(G2)</strong>에는 처음부터 사선인 기본 카메라 A와 손목 시점을 유지했습니다. 보조 B는 왼쪽 위에서 비스듬히 봅니다. 반면 <strong>Heat</strong>는 위쪽 A를 배치 확인용으로 남기고, 외부 시점 하나만 쓰는 고정 조합에 앞 사선 B를 넣었습니다. 전체 입력 모드에는 두 화면이 모두 있습니다.</p>
  <details>
@@ -48,83 +143,15 @@
   <p>15개 과제에서 시연 10개씩, 시연마다 11개 시점을 사용했습니다. 먼저 로봇과 센서 사이의 간격 조건을 확인했습니다. 각 시점의 첫 대상 픽셀 수를 64로 나누고 최댓값을 1로 제한했습니다. 이 값을 과제별로 평균 낸 뒤 후보별 최저 과제 점수가 가장 높은 위치를 골랐습니다. 64픽셀은 가까운 물체의 영향이 지나치게 커지지 않게 정한 기준입니다.</p>
   <p>G2의 110개 시점 중 목표가 64픽셀 미만인 경우는 원래 A에서 0회, 수직 후보에서 27회, 선택한 B에서 2회였습니다. G2만 보면 다른 후보도 좋았습니다. 15개 과제 공통 배치로 고른 뒤 과제당 다른 시연 4개에서 확인한 최저 과제 값은 앞 사선 0.119, 왼쪽 위 0.252였습니다.</p>
   <p>기준을 바꿔 보면 선택도 달라집니다. 후보를 고르는 자료에서 16픽셀과 64픽셀은 왼쪽 위, 256픽셀은 오른쪽 위의 최저 과제 값이 가장 컸습니다. 공개 설정은 처음 정한 64픽셀을 따릅니다.</p>
-  <p>원본 LIBERO는 손목 깊이의 허용 범위를 70–2,000 mm로 정했습니다. 별도 60개 시연에서 첫 목표 접촉 직후 거리 하한을 195 mm로 두면 5개, 70 mm로 두면 60개에서 목표 픽셀이 남았습니다. 같은 거리 영상의 허용 범위를 넓힌 효과입니다. 실물 근거리 성능이나 로봇 성공률을 뜻하지 않습니다.</p>
+  <p>원본 LIBERO는 손목 깊이의 허용 범위를 70–2,000&nbsp;mm로 정했습니다. 별도 60개 시연에서 첫 목표 접촉 직후 거리 하한을 195&nbsp;mm로 두면 5개, 70&nbsp;mm로 두면 60개에서 목표 픽셀이 남았습니다. 같은 거리 영상의 허용 범위를 넓힌 효과입니다. 실물 근거리 성능이나 로봇 성공률을 뜻하지 않습니다.</p>
   <div class="refs"><a href="readings/stock_mount_plan.json">후보와 선택식</a><a href="readings/mount-stock-summary.json">전체 집계</a><a href="readings/v3/views.json">시연 210개 원자료</a><a href="readings/v3/G2_dev.csv">G2 시점별 픽셀</a><a href="readings/v3/G2_verification.csv">별도 시연</a></div>
  </details>
  <details>
   <summary>카메라 지지대가 로봇과 부딪히지는 않나</summary>
-  <p>카메라는 시뮬레이션의 가상 시점입니다. Blender 배치도에서는 Heat의 지지대를 뒤쪽 외곽으로 옮겨 접시 위를 비웠습니다. 저장 자세 235개에서 로봇과 고정 장치의 경계 상자 사이 최소 거리는 약 167 mm였습니다. 원래 광학 중심은 유지했습니다. 이 수치는 연속 경로나 배선, 실물 안전을 보증하지 않습니다.</p>
+  <p>카메라는 시뮬레이션의 가상 시점입니다. Blender 배치도에서는 Heat의 지지대를 뒤쪽 외곽으로 옮겨 접시 위를 비웠습니다. 저장 자세 235개에서 로봇과 고정 장치의 경계 상자 사이 최소 거리는 약 167&nbsp;mm였습니다. 원래 광학 중심은 유지했습니다. 이 수치는 연속 경로나 배선, 실물 안전을 보증하지 않습니다.</p>
   <div class="refs"><a href="readings/v3/heat-clearance.json">간격</a><a href="readings/v3/pose_comparison.json">수정 전후 좌표</a></div>
  </details>
- <div class="refs"><a href="index.html?scene=Heat&amp;contact=1#streams">같은 순간 열기</a><a href="readings/v3/Heat_visibility.csv">235개 시점의 가림</a><a href="readings/rig.json">카메라 좌표와 시야각</a></div>
-</section>
-
-<section id="force">
- <h2>접시를 미는데 왜 패드는 0 N일까?</h2>
- <p>접시에 손가락 옆면이 닿았기 때문입니다. G2 시연의 5.00초 구간에서 양쪽 패드의 대표 힘은 모두 0 N이었습니다. 손가락 전체를 읽으면 4.98초의 왼쪽 <strong>27.81 N</strong>, 오른쪽 <strong>49.28 N</strong>이 잡힙니다.</p>
- <figure>
-  <div class="meter" aria-label="첫 대상에 손이 닿은 시점 중 패드도 닿은 비율">
-   <b>수프 캔 · O1</b><span style="--pct:98.26%"></span><output>98.3%</output>
-   <b>접시 밀기 · G2</b><span style="--pct:4.08%"></span><output>4.1%</output>
-   <b>전자레인지 문 · K1</b><span style="--pct:.706%"></span><output>0.7%</output>
-  </div>
-  <figcaption>손이 첫 조작 대상에 닿은 시점 중 패드도 그 대상에 닿은 비율입니다. 각 과제의 시연 10개에서 10 ms마다 센 값입니다. 위에서부터 4,296 / 4,372, 198 / 4,855, 10 / 1,416입니다.</figcaption>
- </figure>
- <p>15개 과제의 150개 시연을 합치면 손이 첫 대상에 닿은 49,440개 시점 중 14,354개에서 패드가 그 대상에 닿지 않았습니다. 그래서 Panda의 기본 입력은 손가락 두 개와 손바닥에 걸린 힘을 각각 기록합니다. 한 곳에 여러 힘이 반대 방향으로 걸리면 합력은 작아질 수 있습니다.</p>
- <details open>
-  <summary>세 축과 화살표 읽기</summary>
-  <p>세 부위마다 X·Y·Z 성분을 뉴턴(N)으로 줍니다. 굵은 숫자는 벡터 길이, 화살표는 X·Y 방향, 색은 부호가 있는 Z 값입니다. 손가락 X와 Y는 패드에 평행합니다. Z는 마주 보는 패드에서 멀어지는 쪽이 양수입니다. 손바닥은 손 본체 좌표를 씁니다. 좌우 Z를 같은 세계 방향으로 더할 수 없습니다.</p>
-  <p>색은 부위별 ±40 N, 격자는 칸당 ±2 N에서 끝납니다. 큰 힘도 숫자는 그대로 표시합니다. 화살표 길이는 작은 힘도 보이게 비선형으로 줄였습니다. 격자는 4×4칸마다 X·Y 힘이 가장 큰 한 칸에 화살표를 그립니다.</p>
- </details>
- <details>
-  <summary>손가락 뿌리 두 곳과 손목 한 곳을 쓰는 이유</summary>
-  <p>손끝 안쪽과 손가락 몸체에 가해지는 접촉력을 함께 얻으려고 움직이는 손가락 뿌리에 가상 기준점을 뒀습니다. 손목을 지나는 전체 접촉력에서 두 손가락의 힘을 같은 좌표계로 바꿔 뺍니다. 남은 손바닥 힘은 손바닥에 직접 작용한 접촉력의 합과 다시 대조합니다.</p>
-  <p><a href="https://arxiv.org/html/2609.14156v1#S4.SS1">Visible Touch §4.1</a>도 LIBERO 손가락의 MuJoCo 접촉 벡터를 읽습니다. 이 키트에서는 세 부위의 합력을 별도 채널로 보냅니다. 영상에 보이는 원과 화살표는 설명용입니다. 실물 센서에서 생길 중력, 구동력, 관성, 전자 잡음은 모델링하지 않았습니다.</p>
- </details>
- <details>
-  <summary>물체의 모양은 언제 보이나</summary>
-  <p>합력으로 물체의 윤곽을 복원할 수는 없습니다. 격자는 충돌점이 놓인 칸에만 힘이 들어갑니다. 광학 모사는 안쪽 16 × 16 mm 면에 들어온 물체 표면을 32 × 32칸으로 읽어 가상 빛을 비춥니다. 평평한 곳은 회색이고, 지원하지 않는 형상이나 바깥쪽 접촉은 측정 불가로 표시합니다. 광학 화면에 힘 단위는 없습니다.</p>
-  <p>기존 77점 배열은 비교용으로 남겨 두었습니다. 핀 삽입용 M3L에서는 원래 집게의 22 × 37.5 mm 패드별 충돌 칸을 22 ms마다 읽습니다. 이미 핀을 쥐고 시작해 좁은 띠가 나타날 수 있고, 초기 힘을 빼지 않습니다.</p>
-  <p>모든 장면은 일곱 관측 종류를 제공합니다. 저장된 실험대 시연에는 손바닥의 고속 좌표 기록이 부족해 패드만 표시합니다. Heat 시연에는 광학 모사에 필요한 원래의 눌림 깊이가 없습니다. 실행 키트의 Panda 기본 형상에서는 두 대안을 모두 고를 수 있습니다.</p>
-  <div class="refs"><a href="index.html?scene=O2&amp;touch=optical&amp;contact=1#streams">상자의 눌림</a><a href="index.html?scene=20101&amp;contact=1#streams">핀의 접촉 띠</a></div>
- </details>
- <details>
-  <summary>화면과 촉각의 위치가 맞는지 확인한 방법</summary>
-  <p><strong>먼저 좌우와 칸 위치를 확인했습니다.</strong> Panda 패드 쪽 접촉점 308,854개의 좌표를 0.5 mm 단위로 나누자 모두 원래 칸에 배정됐습니다. 저장된 17개 장면의 3,207프레임에서 좌우 패드별로 힘이 0.0001 N을 넘는 칸도 일치했습니다. M3L의 300프레임은 실제로 충돌한 칸의 번호로 힘을 다시 더해 대조했습니다.</p>
-  <p><strong>보이는 표면과 부딪히는 표면은 얼마나 다를까요?</strong> 원본 LIBERO에서 패드에 닿은 외부 물체의 충돌점 287,309개를 같은 물체의 표시용 표면과 비교했습니다. 가장 가까운 표면까지의 거리는 중앙값 0.86 mm, 95번째 백분위 2.99 mm, 최대 8.76 mm였습니다. 5 mm를 넘는 경우도 3,340개 있었습니다.</p>
-  <p>따라서 칸을 정확히 찾더라도 보이는 윤곽과 어긋날 수 있습니다. 원본을 보존하는 설정에서는 이 차이를 남겨 두었습니다. 충돌 형상을 바꾼 선택형 설정은 물체의 움직임도 달라질 수 있어 따로 구분합니다. 같은 동작에서 반복된 접촉점이므로 개수를 독립적인 실험 횟수로 셀 수 없습니다.</p>
-  <div class="refs"><a href="readings/v3/registration.json">위치와 힘 검산표</a><a href="readings/v3/viewer.json">20개 시연 대조표</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/blob/main/benchmark/tests/check_registration.py">계산 코드</a></div>
- </details>
- <div class="refs"><a href="index.html?scene=G2&amp;contact=1#streams">접시 밀기</a><a href="index.html?rig=PandaGrip#tour">3D 장착도</a><a href="readings/v3/by_task.csv">15개 과제의 분자와 분모</a><a href="readings/v3/record_counts.csv">시연별 기록</a></div>
-</section>
-
-<section id="spike">
- <h2>한 번 튄 힘과 계속 걸리는 힘</h2>
- <p>와인병을 잡은 G4 시연에서 왼쪽 패드의 합력이 11.74초에 <strong>1,399.74&nbsp;N</strong>까지 올랐습니다. 접촉점 세 곳의 힘이 이미 원기록에 들어 있었습니다. 패드의 Z 성분은 −309.83&nbsp;N입니다. 큰 숫자를 그대로 압축력으로 읽으면 방향과 크기를 모두 잘못 해석하게 됩니다.</p>
- <figure class="graph">
-  <div class="chartHeader"><b>G4 · 왼쪽 손가락 전체</b><span>합력 크기(N) · 10 ms 간격</span></div>
-  <div class="bars" aria-label="11.71초부터 11.75초까지의 왼쪽 손가락 힘">
-   <div><strong>96.21</strong><i style="--height:9.32px"></i><span>11.71</span></div>
-   <div><strong>3.41</strong><i style="--height:.33px"></i><span>11.72</span></div>
-   <div class="kept"><strong>28.21</strong><i style="--height:2.73px"></i><span>11.73</span></div>
-   <div class="peak"><strong>1,445.91</strong><i style="--height:140px"></i><span>11.74</span></div>
-   <div><strong>2.30</strong><i style="--height:.22px"></i><span>11.75</span></div>
-  </div>
-  <div class="chartLabels"><b>대표값 · 11.73초</b><span>전달 시각 · 11.75초</span></div>
-  <figcaption>손가락 전체에는 패드 3곳과 몸체 2곳이 함께 기여합니다. 각 힘의 벡터를 더한 뒤 길이를 구했습니다. 그래프는 손가락 전체를, 위 문단은 그중 패드만을 다룹니다.</figcaption>
- </figure>
- <p>제어 주기 50 ms마다 직전 다섯 시점에서 <strong>나머지와의 거리 합이 가장 작은 한 시점</strong>을 고릅니다. 두 손가락과 손바닥의 아홉 성분을 한 묶음으로 비교합니다. 이렇게 하면 서로 다른 시각의 성분을 섞지 않습니다. 동점이면 가장 최근 값을 고릅니다. 대표 시각은 영상보다 최대 40 ms 앞설 수 있습니다.</p>
- <div class="box">
-  <p><strong>무엇을 잃나</strong>　저장된 LIBERO 시연 265개의 41,359개 구간 중, 다섯 번에 한 번만 1 N을 넘은 구간은 644개였습니다. 대표값이 1 N을 넘은 구간은 그중 0개였습니다. 실제로 짧게 닿은 사건도 사라질 수 있습니다.</p>
-  <p><strong>무엇을 남기나</strong>　책을 넣는 K2의 한 구간에서는 손바닥에 다섯 번 모두 500 N 이상이 걸려 516.95 N이 그대로 선택됐습니다. 힘의 상한을 두지 않았습니다. 정상 종료 시 100 Hz 원시 합력을 별도로 저장합니다.</p>
- </div>
- <details>
-  <summary>큰 값이 어디서 생겼는지 다시 계산하기</summary>
-  <p>G4의 패드 접촉 세 곳은 가장자리 부근이었습니다. 저장된 표면과 접촉 중점 및 간격에서 접촉 법선을 복원했습니다. 각 접촉에서 접선력 크기를 법선력으로 나눈 값은 2.00으로, 모델의 마찰계수와 일치합니다. 원래의 강체 충돌 계산이 이 값을 만들었고 77점 분배나 화면 색상은 그 뒤에 적용됩니다. 어떤 물리 매개변수가 얼마나 기여했는지는 분리해 검증하지 않았습니다.</p>
-  <p>세 부위 중 최대 합력 크기로 구간을 셌습니다. 100 N을 단 한 번 넘긴 391개 구간에서 마지막 표본만 읽으면 92개, 대표값을 읽으면 0개가 100 N을 넘습니다. 전체 구간 중 대표값이 100 N을 넘는 경우는 986개입니다. 1 N과 100 N은 집계를 위한 기준입니다. 서로 인접한 시점들을 독립된 실험으로 세지 않습니다.</p>
-  <p><a href="https://doi.org/10.1109/5.54807">벡터 중앙값 필터</a>의 원리를 사용했습니다. 50 ms 구간, 세 부위를 함께 비교하는 규칙과 동점 처리는 이 키트에서 정했습니다. 패드만 요청하면 여섯 성분으로 다시 고릅니다. 격자·광학 영상과 M3L에는 이 필터를 적용하지 않습니다.</p>
- </details>
- <div class="refs"><a href="readings/v3/contact-cases.json">접촉점 세 사례</a><a href="readings/force-audit.json">크기별 집계</a><a download href="readings/force-audit.npz">265개 원시 합력 ↓</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/blob/main/benchmark/tests/audit_forces.py">검산 코드</a></div>
+ <div class="refs"><a href="index.html?scene=Heat&amp;geometry=stock&amp;tick=670#streams">6.70초 열기</a><a href="readings/v3/Heat_visibility.csv">235개 시점의 가림</a><a href="readings/rig.json">카메라 좌표와 시야각</a></div>
 </section>
 
 <section id="heat">
@@ -149,7 +176,7 @@
  <details>
   <summary>열화상 한 대와 마이크 한 대를 어디에 뒀나</summary>
   <p>열화상은 작업대 위에서 아래를 봅니다. Panda 작업대의 가상 중심은 (−0.08, 0.17, 1.75) m입니다. <a href="https://www.melexis.com/en/product/mlx90640/far-infrared-thermal-sensor-array">MLX90640</a>의 32 × 24 해상도와 55° × 35° 시야각을 참고했습니다. 두 부분을 번갈아 갱신해 초당 4개의 온도 화면을 만듭니다. 표면의 겉보기 온도를 합성하므로 용기 내부 온도를 직접 잴 수 없습니다.</p>
-  <p>마이크는 버튼과 가깝고 팔이 움직이는 공간을 피한 작업대 옆 (0.14, −0.43, 1.13) m에 뒀습니다. 한 채널에 접촉력 변화와 가상 버튼의 스냅음을 합성합니다. 직전 0.25초의 48 kHz 신호를 줍니다. 방의 반향이나 소리의 방향은 재현하지 않았습니다. M3L은 집게 크기와 원점이 달라 별도 좌표를 씁니다.</p>
+  <p>마이크는 버튼과 가깝고 팔이 움직이는 공간을 피한 작업대 옆 (0.14, −0.43, 1.13) m에 뒀습니다. 한 채널에 접촉력 변화와 가상 버튼의 스냅음을 합성합니다. 직전 0.25초의 48&nbsp;kHz 신호를 줍니다. 방의 반향이나 소리의 방향은 재현하지 않았습니다. M3L은 집게 크기와 원점이 달라 별도 좌표를 씁니다.</p>
   <p>소리와 촉각이 같은 접촉에서 생기므로 두 입력에 중복 정보가 있습니다. 소리만으로 버튼을 눌렀는지 알 수 있는지, 다른 감각으로도 대체할 수 있는지는 아직 확인하지 않았습니다.</p>
  </details>
  <details>
@@ -169,16 +196,17 @@
   <dt>온도 과제</dt>
   <dd><a href="https://arxiv.org/html/2609.23418v1">HEARTH</a>는 측정한 표면 온도를 물체에 연결하고 LIBERO 기반 온도 과제를 구성했습니다. 우리 그릇의 온도는 공개 배치 위에 합성한 값입니다.</dd>
   <dt>시점과 접촉</dt>
-  <dd><a href="https://arxiv.org/html/2611.09892v1">AMP1</a>의 외부 두 시점과 손목 시점, <a href="https://arxiv.org/html/2609.14156v1#S4.SS1">Visible Touch</a>의 손가락 접촉 추출을 참고했습니다. 카메라 좌표와 세 부위의 힘을 계산하는 방법은 직접 정했습니다.</dd>
-  <dt>손바닥과 광학 촉각</dt>
-  <dd><a href="https://arxiv.org/abs/2409.15239">TacPalm</a>은 손바닥 접촉을 광학적으로 감지합니다. 여기서 손바닥은 힘의 차이로 추정합니다. 손끝 광학 모사는 <a href="https://arxiv.org/abs/2101.07169">Gomes 등</a>의 접근을 참고한 간단한 조명 모델입니다. 실제 GelSight로 보정하지 않았습니다.</dd>
+  <dd><a href="https://arxiv.org/html/2611.09892v1">AMP1</a>의 실물 장치에 쓰인 양쪽 외부 시점과 손목 시점, <a href="https://arxiv.org/html/2609.14156v1#S4.SS1">Visible Touch §4.1</a>의 LIBERO 손가락 접촉 추출을 참고했습니다. Visible Touch는 접촉을 영상에 표시합니다. 이 키트의 정책은 별도 촉각 배열을 요청합니다. 영상 위 원은 독자용입니다.</dd>
+  <dt>시간과 점 배치</dt>
+  <dd><a href="https://arxiv.org/abs/2312.01236">Evetac</a>은 빠른 접촉 변화에 주목한 광학 센서 연구입니다. 여기서 2&nbsp;ms는 물리 엔진 간격입니다. 점 위치는 <a href="https://github.com/Jingyi-Z/paxini-sdk/blob/79c82145f88e158dd7706736e8c07f14f11cbd7a/paxini_sdk/data/pxsr_stdcp03b_points.json">공개 좌표</a>, 배분식은 <a href="https://github.com/jhyeong687/so101-sensing-cost/blob/886d501dd85953917dff911a8caff4893dd3cbd2/environment/sensors.py#L29-L49">기존 스킬북 구현</a>을 따릅니다. 실제 센서의 광학이나 전달 특성을 재현하지 않습니다.</dd>
+  <dt>물리 엔진</dt>
+  <dd>MuJoCo의 <a href="https://mujoco.readthedocs.io/en/3.3.0/APIreference/APIfunctions.html#mj-contactforce">접촉력 좌표계</a>, <a href="https://mujoco.readthedocs.io/en/3.3.0/computation/index.html#convex-decomposition">볼록 분해</a>, <a href="https://mujoco.readthedocs.io/en/3.3.0/programming/simulation.html">계산 순서</a>에 맞췄습니다. 배분 방식, 형상 검사 기준과 센서 위치는 이 키트의 설계 선택입니다.</dd>
   <dt>소리</dt>
   <dd><a href="https://proceedings.mlr.press/v205/li23c.html">See, Hear, and Feel</a>은 소리와 촉각의 결합을 다룹니다. <a href="https://arxiv.org/html/2610.16313v1">ListenVLA</a>의 LIBERO-Audio에는 소리 단서 과제가 있습니다. 여기서는 접촉음과 버튼 작동음만 합성합니다.</dd>
  </dl>
- <p>MuJoCo의 <a href="https://mujoco.readthedocs.io/en/3.3.0/APIreference/APIfunctions.html#mj-contactforce">접촉력 좌표계</a>와 <a href="https://mujoco.readthedocs.io/en/3.3.0/modeling.html#contact-parameters">마찰 규칙</a>을 따릅니다. 독립적으로 확인할 수 있도록 좌표와 수치, 반례와 한계를 아래에 모았습니다.</p>
  <div class="refs"><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/blob/main/benchmark/DESIGN.ko.md">전체 근거와 자료 출처</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/blob/main/benchmark/TACTILE.ko.md">힘 계산식</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/tree/main/benchmark/tests">검산 절차</a></div>
  <a href="index.html#streams" class="outro">← 일곱 입력을 나란히 보기</a>
 </section>
 </main>
-<footer class="wrap"><span>Sensor Skillbook · 벤치마크 v3.0</span><nav aria-label="자료"><a href="index.html">프로젝트</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v3.0.0">다운로드</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks">GitHub ↗</a></nav></footer>
+<footer class="wrap"><span>Sensor Skillbook · 벤치마크 v4.0</span><nav aria-label="자료"><a href="index.html">프로젝트</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v4.0.0">다운로드</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks">GitHub ↗</a></nav></footer>
 </body></html>

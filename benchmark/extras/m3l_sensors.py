@@ -49,7 +49,8 @@ class GroupSound(Sound):
         self.prev=current
 
 class Extra:
-    def __init__(self,b,noise_seed=977):
+    def __init__(self,b,noise_seed=977,*,tap=None):
+        self.tap=tap
         self.b=b;self.m=b.sim;self.d=copy.copy(b.mj_data)
         if abs(self.m.opt.timestep-.002)>1e-10 or b.skip_frame!=10:raise ValueError('Unexpected M3L clock')
         self.audio=GroupSound(self.m,b.mj_data)
@@ -64,7 +65,9 @@ class Extra:
         self.d.ctrl[:]=self.b.mj_data.ctrl
         for _ in range(11):
             mj.mj_step(self.m,self.d)
-            self.tick+=1;self.audio.push()
+            self.tick+=1
+            if self.tap is not None:self.tap(self.tick,self.d)
+            self.audio.push()
             if self.tick*8>=self.next*500:
                 parity=(self.next-1)%2
                 image=self.ir.capture(parity)
@@ -92,4 +95,3 @@ class Extra:
         else:raise KeyError(k)
         return dict(value=a,t_s=t,units=UNITS[NAMES.index(k)],**meta)
     def close(self):self.vision.close()
-

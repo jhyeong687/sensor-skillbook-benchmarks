@@ -132,7 +132,7 @@ function show(i,repaint=false){
  if(!ready||!data)return;
  i=fit(i,0,data.nt-1);if(i===pos&&!repaint)return;
  pos=i;
- $('taskSync').href='index.html?scene='+task.code+(ep.demo===0?'&tick='+i:'&contact=1')+'#streams';
+ $('taskSync').href='index.html?geometry=stock&scene='+task.code+(ep.demo===0?'&tick='+i:'&contact=1')+'#streams';
  $('taskSync').textContent=ep.demo===0?'이 시점의 일곱 입력 ↗':'대표 시연의 일곱 입력 ↗';
  const is77=mode==='skill'||mode==='skillT',actual=is77||mode==='pad'||mode==='shear',width=actual?32:16,dir=is77?(mode==='skill'?'n':'shear'):mode==='pad'?'n':mode;
  const h=Math.floor(i/5),pair=i*2,region=i*2048,raw=is77?data.pad.read77(i):actual?data.pad.cells.read(i):data.grid.subarray(1536*i,1536*(i+1)),dp=mode==='depth',finger=moment(i),forces=[0,1].map(s=>force(data.force,i,s,2));

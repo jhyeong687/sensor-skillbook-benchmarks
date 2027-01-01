@@ -92,13 +92,16 @@ class TouchChecks(unittest.TestCase):
         for code in [t["id"] for t in tasks] + ["lab", "Heat", "M3L"]:
             spec = describe(code)
             self.assertEqual(len(spec["channels"]), 7)
-            self.assertEqual(spec["channels"]["feel_contact"]["shape"], [2,32,32,3] if code=="M3L" else [3,3])
+            self.assertEqual(spec["channels"]["feel_contact"]["shape"], [11 if code=="M3L" else 25,2,77,3])
         for code in ("O1", "G2", "lab", "Heat", "M3L"):
-            for fmt, shape in (("skillbook77", [2, 77, 3]), ("pad_grid", [2, 32, 32, 3])):
-                env = Benchmark(code, tactile=fmt)
-                self.assertIsNone(env._p)
-                self.assertEqual(env.spec["channels"]["feel_contact"]["shape"], shape)
-                self.assertEqual(env.args[env.args.index("--tactile") + 1], fmt)
+            env = Benchmark(code)
+            self.assertIsNone(env._p)
+            self.assertEqual(env.spec["geometry"], "stock" if code=="M3L" else "fitted")
+            self.assertEqual(env.args[env.args.index("--tactile")+1],"skillbook77")
+            for fmt in ("optical", "link_force", "pad_force", "pad_grid"):
+                with self.assertRaises(ValueError):Benchmark(code,tactile=fmt)
+        self.assertEqual(describe("O1",geometry="stock")["geometry"],"stock")
+        with self.assertRaises(ValueError):describe("M3L",geometry="fitted")
 
 
 if __name__ == "__main__":

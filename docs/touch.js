@@ -112,7 +112,7 @@ function scene(id){
   },()=>{if(tag===videoToken)$('watermark').textContent=T('비디오 없음 · 센서 기록만 표시','Video unavailable · trace only')});
   staticWords();render();
   const ref=$('physicalLink');
-  ref.href='index.html?scene='+key+'&tick='+f+'&touch=grid#streams';
+  ref.href='index.html?scene='+key+'&tick='+f+'&geometry=stock#streams';
   ref.textContent=T('패드 격자에서 힘 읽기 ↗','Read forces on the pad grid ↗');
 }
 function staticWords(){
@@ -259,7 +259,7 @@ function plot(){
   }
 }
 function status(){
-  $('physicalLink').href='index.html?scene='+key+'&tick='+f+'&touch=grid#streams';
+  $('physicalLink').href='index.html?scene='+key+'&tick='+f+'&geometry=stock#streams';
   $('timer').textContent=timefmt(seconds(f))+' / '+timefmt(seconds(d.n-1))+' s  ·  #'+f;
   $('watermark').textContent=lab()?'Lab  /  MuJoCo · '+(Math.floor(f/5)*.05).toFixed(2)+' s':'M3L  /  '+key+' · '+timefmt(seconds(f))+' s';
   let use=d.req.includes(f);

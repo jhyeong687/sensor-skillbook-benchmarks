@@ -1,4 +1,4 @@
-"""v3 readout, clock and camera contract checks. No simulator is started."""
+"""Archived v3 comparison and current camera contract checks. No simulator is started."""
 import json
 from pathlib import Path
 import sys
@@ -121,7 +121,7 @@ class ForceChecks(unittest.TestCase):
             self.assertIsNone(b._p)
             self.assertEqual(len(b.spec['channels']),7)
             self.assertEqual(b.spec['fixed'][0],'look_right' if task=='Heat' else 'look_left')
-            self.assertEqual(b.spec['channels']['feel_contact']['format'],'pad_grid' if task=='M3L' else 'link_force')
+            self.assertEqual(b.spec['channels']['feel_contact']['format'],'skillbook77')
         self.assertEqual(describe('Heat',mode='B',fixed=['look_left'])['fixed'],['look_left'])
         for kw in [dict(fixed=['look_left']), dict(mode='B',fixed=[]),
                    dict(mode='B',fixed=['look_left']*2), dict(tactile='optical',geometry='fitted')]:

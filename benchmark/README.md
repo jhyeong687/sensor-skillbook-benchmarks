@@ -1,5 +1,5 @@
 # When a Robot Needs to Sense
-## 센서 스킬북 · 시뮬레이션 벤치마크 3.0
+## 센서 스킬북 · 시뮬레이션 벤치마크 4.0
 
 공개 과제에서 같은 시작 상태와 성공 조건을 유지하며 어떤 센서 정보를 받을지 선택한다. 7개 관측은 외부 영상 두 개, 손목 영상, 손목 깊이, 촉각, 열화상, 소리다. 언어 지시와 로봇의 고유 상태는 별도다.
 
@@ -12,7 +12,7 @@
 ```bash
 bash benchmark.sh list --selected
 bash benchmark.sh info G2
-bash benchmark.sh info G2 --tactile optical
+bash benchmark.sh info G2 --geometry stock
 bash benchmark.sh info S2 --demo 5
 bash benchmark.sh info Heat --mode B --layout 3 --goal 1
 bash benchmark.sh info Heat --mode B --fixed look_left,sense_heat,feel_contact,listen
@@ -20,21 +20,25 @@ bash benchmark.sh info lab
 bash benchmark.sh info M3L
 ```
 
-### 바뀐 입력
+### 손끝 입력과 시간
 
-- 원본 LIBERO는 사선 `agentview`, 왼쪽 위 보조 영상, 원래 손목 영상을 쓴다. 손목 깊이 범위는 70–2,000 mm다. Heat는 위쪽과 앞 사선을 모두 유지하며, 고정 조합 B에서는 앞 사선을 기본으로 쓴다.
-- Panda는 두 손가락과 손바닥의 접촉 합력을 각각 국소 3축으로 전달한다. 직전 50 ms에서 실제 한 시점을 선택해 대표값과 시각을 함께 보낸다. 짧은 접촉이 사라질 수 있다. 정상 종료 후 호스트의 `contact-raw.npz`에서 선택 전 합력을 확인할 수 있다.
-- M3L은 원래 집게의 충돌 칸과 22 ms 주기를 유지한다. 양쪽 모두 시작할 때 촉각 형식을 하나만 고른다. [촉각의 기하와 계산](TACTILE.ko.md)을 참고한다.
+`feel_contact`는 센서 스킬북의 양쪽 77점 패드 하나로 통일했다. `--tactile auto`와 `skillbook77`은 같은 설정이다. 각 점에 부호 있는 국소 X, Y, Z 힘을 뉴턴 단위로 담는다. [장착 방향과 계산](TACTILE.ko.md)과 [모든 채널](INTERFACE.ko.md)을 참조한다.
 
-| `--tactile` | 한 번의 배열 | 자료형 | 배열 바이트 | 적용 |
-|---|---|---|---:|---|
-| `link_force` | 3 × 3 | float32 N | 36 | Panda 기본 |
-| `pad_force` | 2 × 3 | float32 N | 24 | Panda의 패드만 |
-| `optical` | 2 × 32 × 32 × 3 | uint8 RGB | 6,144 | Panda 기본 형상, 별도 유효 비트 필수 |
-| `pad_grid` | 2 × 32 × 32 × 3 | float32 N | 24,576 | Panda 투영 또는 M3L 기본 충돌 칸 |
-| `skillbook77` | 2 × 77 × 3 | float32 N | 1,848 | 두 로봇의 이전 스킬북 배열 |
+| 시점 | float32 배열 | 배열 바이트 | 시각 |
+|---|---|---:|---|
+| 처음 | 1 × 2 × 77 × 3 | 1,848 | 0초의 초기 하중 |
+| LIBERO, Heat, lab | 25 × 2 × 77 × 3 | 46,200 | 직전 동작 후 2, 4, …, 50 ms |
+| M3L | 11 × 2 × 77 × 3 | 20,328 | 직전 동작 후 2, 4, …, 22 ms |
 
-요청 시에는 형식이 바뀌지 않는다. 바이트 수는 배열만 센 값이다. `--tactile auto`는 해당 환경의 기본 설정이다. 2.0과 동일한 조건 전체가 필요하면 [기존 키트](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v2.0.0)를 사용한다.
+한 시점만 고르면 접촉이 사라질 수 있어 물리 해석 간격인 2 ms마다 한 값을 남긴다. 관측 요청 시 직전 동작의 모든 표본을 돌려준다. 정책의 다음 동작 선택은 50 ms 또는 22 ms마다 가능하다. 표본은 미래의 접촉을 알려 주지 않으며, 요청하지 않은 구간의 기록은 호스트에서만 보관한다.
+
+웹의 [4.21초 사례](https://jhyeong687.github.io/sensor-skillbook-benchmarks/?scene=Heat&tick=421#streams)는 예전에 저장한 Panda 10 ms 간격의 자료다. M3L 웹 자료는 22 ms 간격이다. 두 기록 모두 2 ms 자료로 보간하지 않았다.
+
+### 충돌 형상과 시점
+
+- Panda는 `--geometry auto`에서 `fitted`를 쓴다. 물체의 시각 표면에 맞춘 손 전용 충돌체를 사용하고 같은 크기의 패드 표면을 보이게 한다. 원래 물체 파일을 수정하지 않는다. 다른 접촉과 과제 판정식은 유지하지만 궤적이 달라질 수 있다.
+- 공개 LIBERO 조건에는 `--geometry stock`을 명시한다. 원본·보정형을 같은 평가에 섞지 않는다. [저장 시연 265쌍](reference/setup/geometry-pairs.csv) 중 42쌍의 마지막 목표 충족 여부가 다르다. M3L은 `stock`만 사용한다.
+- LIBERO는 사선 `agentview`, 왼쪽 위 보조 영상, 원래 손목 영상을 쓴다. 손목 깊이 범위는 70–2,000 mm다. Heat는 위쪽과 앞 사선을 모두 유지하며, 고정 조합 B에서는 앞 사선을 기본으로 쓴다.
 
 ### 설치
 
@@ -57,7 +61,7 @@ bash benchmark.sh setup
 
 LIBERO에서 공간·물체·목표·장기 조작을 포함하는 기본 과제 12개와 원래 위치를 따르는 그릇 대조군 3개를 대표 과제로 정했다. 나머지 과제도 번호 또는 공식 과제명으로 선택할 수 있다. [선정 이유](TASKS.ko.md)에 과제별로 볼 수 있는 차이와 한계를 적었다.
 
-원본 물리인 `stock`이 기본이다. 센서와 별도로 물체의 충돌 모양을 바꾸는 `fitted`는 선택 사항이다. 같은 명령도 궤적이 달라질 수 있으므로 두 설정의 기록을 구분한다. M3L은 원래 집게를 유지한다. 열화상과 소리는 합성 신호이고 촉각은 시뮬레이터 접촉력이다. 실제 로봇이나 화학 반응을 검증한 자료로 해석할 수 없다.
+열화상과 소리는 합성 신호이고 촉각은 시뮬레이터 접촉력이다. 실제 로봇이나 화학 반응을 검증한 자료로 해석할 수 없다.
 
 ### 프로그램에서 목록 읽기
 
@@ -70,26 +74,26 @@ print(info["profile"]["control_dt_s"], list(info["channels"]))
 
 ### 저장된 자료와 장착 설정 검산하기
 
-아래 검사는 정책 실행, 궤적 재생, 환경 초기화 없이 수행한다. 설치한 폴더에서 실행한다. 저장소를 복제한 경우 마지막 두 명령의 `../docs`가 프로젝트 페이지다. 실행 키트만 받았다면 마지막 두 명령을 생략한다.
+아래 명령은 모델 정적 컴파일, 저장 기록 계산, 가짜 센서 패킷 검사를 수행한다. 정책이나 환경을 열지 않는다. 의존성 설치 후 키트 폴더에서 실행한다.
 
 ```bash
+.venv/bin/python -B tests/check_window.py
 .venv/bin/python -B tests/check_touch.py
-.venv/bin/python -B tests/check_readout.py
 .venv/bin/python -B tests/check_mounts.py
-.venv/bin/python -B tests/check_evidence.py
 .venv/bin/python -B tests/check_models.py
-.venv/bin/python -B tests/check_definitions.py --fitted
+.venv/bin/python -B tests/check_definitions.py
 .venv/bin/python -B tests/check_delivery.py panda
 env-m3l/bin/python -B tests/check_delivery.py insertion
 .venv/bin/python -B tests/check_registration.py
-.venv/bin/python -B tests/check_registration.py ../docs
-.venv/bin/python -B tests/check_readouts.py ../docs
+.venv/bin/python -B tests/check_evidence.py
+.venv/bin/python -B tests/check_readout.py
 ```
 
-- `check_evidence.py`는 저장된 원시 합력과 대상 접촉 시점, 후보 시점의 가시 픽셀 집계를 대조한다. NumPy만 필요하다. `tests/audit_forces.py`는 0.1–200 N 기준별 전체 표를 출력한다.
-- `check_models.py`는 기존 모델과 설치된 모델을 정적으로 컴파일한다. XML 265개의 구조는 `check_mounts.py`가 확인한다. `check_delivery.py`는 모의 입력을 실제 전달 코드에 넣는다. 각 검사의 범위는 [설계 근거](DESIGN.ko.md)에 있다.
-- `check_registration.py`는 패드 쪽 접촉점을 칸에 다시 넣고 보관된 합력과 대조한다. 페이지 폴더를 함께 주면 칸별 힘까지 대조한다. [데이터 설명](reference/setup/README.ko.md)을 참고한다.
-- `check_readouts.py`는 현재 웹 시연 20개를 검사한다. 오프라인 페이지를 압축 해제한 경우 `../Project-Page`를 지정한다. `verify_gallery.py`와 `check_packets.py`는 이전 자료용이다.
+- `check_window.py`는 한 표본짜리 힘을 25곳과 11곳 각각에 두어 누락, 시각, 부호와 무접촉을 확인한다. `check_delivery.py`는 모의 입력을 실제 전달 코드에 넣는다.
+- `check_mounts.py`는 보관된 XML과 두 패드의 장착을 확인한다. `check_models.py`는 130개 과제를 원형·장착·보정형으로 정적 컴파일한다. `check_definitions.py`는 초기 상태와 추가 과제 정의를 읽는다.
+- `check_registration.py`는 [저장 기록](reference/setup/README.ko.md)에서 두 형상의 접촉점과 세 축 합력, 시각, 표면 거리와 요약 통계를 대조한다. `check_evidence.py`와 `check_readout.py`는 카메라와 이전 힘 기록의 분석용이다. 이전 방식의 시간 필터는 공개 입력 경로에 없다.
+- 저장소에서는 `.venv/bin/python -B tests/check_readouts.py ../docs`를 실행한다. 키트와 페이지 압축을 나란히 풀었다면 `../Project-Page`로 바꾼다. 기존 시연 20편과 원본 형상 추가분 17편에서 시각별 패드 값과 영상 대응을 확인한다.
+- 표면까지의 최단 거리를 삼각망에서 다시 계산하려면 검사 전용으로 `libigl==2.6.3`도 설치하고 `.venv/bin/python -B tests/check_surfaces.py`를 실행한다. 설치된 LIBERO 모델과 보관된 물체 좌표만 쓴다. 실행 키트 자체는 libigl을 요구하지 않는다.
 
 ### 나중에 연결할 때
 
@@ -99,4 +103,5 @@ env-m3l/bin/python -B tests/check_delivery.py insertion
 
 - [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO/tree/8f1084e3132a39270c3a13ebe37270a43ece2a01)와 [공개 시연](https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/tree/f13aa24a3da8c43c7225569f28c562979fa0e35a)을 사용한다. 130개 과제의 HDF5 전체 대신 필요한 시작 상태, 원본 경로를 정리한 XML과 동작 조각을 보관했다. 전체 원본의 식별자와 부분 추출 자료의 해시를 구분한다.
 - [M3L 논문](https://arxiv.org/abs/2311.00924)에서 사용한 [공개 핀 삽입 환경](https://github.com/carlosferrazza/tactile_envs/tree/f131d499c34b782b3f5d3a9c5a293d53402733b9)을 포함한다. M3L은 학습 방법의 이름이며 여기서는 환경만 사용한다.
+- [스킬북 원래 배분식](https://github.com/jhyeong687/so101-sensing-cost/blob/886d501dd85953917dff911a8caff4893dd3cbd2/environment/sensors.py#L29-L49)과 [77점 좌표](https://github.com/Jingyi-Z/paxini-sdk/blob/79c82145f88e158dd7706736e8c07f14f11cbd7a/paxini_sdk/data/pxsr_stdcp03b_points.json)의 [사용 조건](licenses/PAXINI-SDK.txt)을 함께 둔다. 센서 제품의 검교정 데이터는 없다.
 - 각 공급자의 사용 조건은 [고지 문서](licenses/)에서 확인한다. 자체 추가한 온도와 실험대 과제, 보정 형상은 공개 벤치마크의 공식 구성에서 분리한다.

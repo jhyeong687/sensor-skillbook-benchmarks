@@ -1,0 +1,66 @@
+[
+  {
+    "title": "검은 그릇",
+    "id": "bowl",
+    "plane": "Y",
+    "name": "akita_black_bowl_1_main",
+    "nstock": 40,
+    "nfitted": 160,
+    "stock": {
+      "p95": 3.2466065883636475,
+      "rows": 80408
+    },
+    "fitted": {
+      "p95": 0.9660759627819058,
+      "rows": 56175
+    }
+  },
+  {
+    "title": "수프 캔",
+    "id": "can",
+    "plane": "X",
+    "name": "alphabet_soup_1_main",
+    "nstock": 21,
+    "nfitted": 41,
+    "stock": {
+      "p95": 1.9324026823043823,
+      "rows": 35783
+    },
+    "fitted": {
+      "p95": 0.1500835068523884,
+      "rows": 9604
+    }
+  },
+  {
+    "title": "모카포트",
+    "id": "pot",
+    "plane": "X",
+    "name": "moka_pot_1_main",
+    "nstock": 15,
+    "nfitted": 124,
+    "stock": {
+      "p95": 8.600519084930419,
+      "rows": 13282
+    },
+    "fitted": {
+      "p95": 0.07038684189319609,
+      "rows": 7872
+    }
+  },
+  {
+    "title": "크림치즈 상자",
+    "id": "box",
+    "plane": "Y",
+    "name": "cream_cheese_1_main",
+    "nstock": 1,
+    "nfitted": 1,
+    "stock": {
+      "p95": 1.527623677253723,
+      "rows": 29589
+    },
+    "fitted": {
+      "p95": 0.691134124994278,
+      "rows": 9031
+    }
+  }
+]

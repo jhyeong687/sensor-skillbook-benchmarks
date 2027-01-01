@@ -1,15 +1,17 @@
 {
   "name": "Sensor Skillbook",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "platform": "simulated",
   "default_mode": "A",
-  "default_geometry": "stock",
-  "default_touch": "link_force",
+  "default_geometry": "auto",
+  "default_touch": "skillbook77",
   "auto_start": false,
   "sources": {
     "libero": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
     "demonstrations": "f13aa24a3da8c43c7225569f28c562979fa0e35a",
-    "insertion": "f131d499c34b782b3f5d3a9c5a293d53402733b9"
+    "insertion": "f131d499c34b782b3f5d3a9c5a293d53402733b9",
+    "layout": "Jingyi-Z/paxini-sdk@79c82145f88e158dd7706736e8c07f14f11cbd7a",
+    "skillbook": "jhyeong687/so101-sensing-cost@886d501dd85953917dff911a8caff4893dd3cbd2"
   },
   "channels": [
     "look_left",
@@ -44,11 +46,19 @@
       "source": "range-masked geometric depth, co-located with wrist RGB"
     },
     "feel_contact": {
+      "format": "skillbook77",
+      "shape": "profile.touch_shape",
       "dtype": "float32",
       "unit": "N",
       "axes": [
-        "link",
+        "time",
+        "side",
+        "point",
         "component"
+      ],
+      "side_order": [
+        "L",
+        "R"
       ],
       "components": [
         "Fx",
@@ -56,35 +66,24 @@
         "Fz"
       ],
       "pressure": false,
-      "includes_mutual_contact": true,
-      "finger_frame": [
-        "U",
-        "V",
-        "N"
-      ],
-      "acquisition_hz": 100,
-      "selector": "trailing_joint_medoid",
-      "window_ms": 50,
-      "rule": "A single measured matrix minimizing summed pairwise Frobenius distances over (t-50ms,t]. Latest tie. Initial sample at reset. Return its own timestamp.",
-      "max_age_ms_at_control_boundary": 40,
-      "world_frame": false,
-      "format": "link_force",
-      "shape": [
-        3,
+      "coordinates": "kit/layout.csv",
+      "frame": "pad U,V,N. Positive Fz compresses the pad. This is not a world frame.",
+      "neighbours": 3,
+      "smoothing_m": 0.00065,
+      "selector": "all_substeps",
+      "payload_bytes": "profile.touch_bytes",
+      "reset_shape": [
+        1,
+        2,
+        77,
         3
       ],
-      "links": [
-        "left_finger",
-        "right_finger",
-        "hand"
-      ],
-      "hand_frame": [
-        "X",
-        "Y",
-        "Z"
-      ],
-      "payload_bytes": 36,
-      "scope": "Local contact resultants. Finger includes pad and housing. Hand body axes. No target, mass, moments or labels."
+      "acquisition_hz": 500,
+      "reset_bytes": 1848,
+      "includes_mutual_contact": true,
+      "location": "Pad-side point reconstructed from contact midpoint and signed separation. Nearest three points in the pad plane. No temporal pooling.",
+      "scope": "All contacts on either pad geometry, including edges. No shell, palm, object labels or validity oracle. Not calibrated pressure.",
+      "timing": "(previous boundary, current boundary]. All steps in order. No history across boundaries."
     },
     "sense_heat": {
       "dtype": "float32",
@@ -113,7 +112,8 @@
     "t_s": "sampling timestamp",
     "age_s": "simulation_s minus t_s",
     "pages_s": "thermal subpage timestamps",
-    "valid_samples": "available past PCM samples"
+    "valid_samples": "available past PCM samples",
+    "sample_times_s": "End of each 2 ms solver step relative to reset. Constraint solve uses the integration state at the beginning of that step. Reset has one sample at time zero."
   },
   "protocols": {
     "A": [
@@ -132,7 +132,7 @@
   "profiles": {
     "LIBERO": {
       "domain": "stock",
-      "title_ko": "LIBERO 원본",
+      "title_ko": "LIBERO · 손과 물체 사이의 충돌 형상 보정",
       "origin": "LIBERO",
       "reset": {
         "layout": [
@@ -187,28 +187,20 @@
         "B": "high_left",
         "wrist": "robot0_eye_in_hand"
       },
-      "touch_hz": 100,
+      "touch_hz": 500,
       "thermal_role": "neutral_control",
       "terminal_success_ko": "종료 요청 시 원본 과제의 성공 조건을 확인한다.",
       "geometry": [
         "stock",
         "fitted"
       ],
-      "pad_grid_cell_mm": [
-        0.5,
-        0.5
-      ],
       "tactile_span_mm": [
         16,
         16
       ],
-      "skillbook77_source": "local contact midpoints, U and V in pad frame",
-      "default_touch": "link_force",
+      "skillbook77_source": "Signed local forces at pad-side contact positions.",
+      "default_touch": "skillbook77",
       "touch_formats": [
-        "link_force",
-        "pad_force",
-        "optical",
-        "pad_grid",
         "skillbook77"
       ],
       "fixed_default": [
@@ -229,8 +221,16 @@
         "feel_contact",
         "listen"
       ],
-      "readout": "100 Hz samples, 20 Hz control. Use tactile schema for the temporal selector.",
-      "contact_archive": "contact-raw.npz, host only after clean close"
+      "readout": "25 consecutive 2 ms samples per native action. Only one sample at reset.",
+      "contact_archive": "Host only, saved on close. tick, time_s, force_N, rate_hz, kind, width.",
+      "touch_shape": [
+        25,
+        2,
+        77,
+        3
+      ],
+      "touch_bytes": 46200,
+      "default_geometry": "fitted"
     },
     "Heat": {
       "domain": "bowls",
@@ -296,28 +296,20 @@
         "B": "front",
         "wrist": "robot0_eye_in_hand"
       },
-      "touch_hz": 100,
+      "touch_hz": 500,
       "thermal_role": "matched_temperature",
       "terminal_success_ko": "시작 배치가 같은 세 그릇 중 가장 따뜻한 그릇을 접시에 놓는다. 배정된 위치의 원본 성공 조건을 쓴다.",
       "geometry": [
         "stock",
         "fitted"
       ],
-      "pad_grid_cell_mm": [
-        0.5,
-        0.5
-      ],
       "tactile_span_mm": [
         16,
         16
       ],
-      "skillbook77_source": "local contact midpoints, U and V in pad frame",
-      "default_touch": "link_force",
+      "skillbook77_source": "Signed local forces at pad-side contact positions.",
+      "default_touch": "skillbook77",
       "touch_formats": [
-        "link_force",
-        "pad_force",
-        "optical",
-        "pad_grid",
         "skillbook77"
       ],
       "fixed_default": [
@@ -338,8 +330,16 @@
         "feel_contact",
         "listen"
       ],
-      "readout": "100 Hz samples, 20 Hz control. Use tactile schema for the temporal selector.",
-      "contact_archive": "contact-raw.npz, host only after clean close"
+      "readout": "25 consecutive 2 ms samples per native action. Only one sample at reset.",
+      "contact_archive": "Host only, saved on close. tick, time_s, force_N, rate_hz, kind, width.",
+      "touch_shape": [
+        25,
+        2,
+        77,
+        3
+      ],
+      "touch_bytes": 46200,
+      "default_geometry": "fitted"
     },
     "lab": {
       "domain": "lab",
@@ -405,28 +405,20 @@
         "B": "right",
         "wrist": "robot0_eye_in_hand"
       },
-      "touch_hz": 100,
+      "touch_hz": 500,
       "thermal_role": "synthetic_surface_dynamics",
       "terminal_success_ko": "22°C에 가까운 시료가 안착·고정되고 버튼을 놓은 상태여야 한다. 잘못 누른 횟수는 0, 200ms 평균력의 최댓값은 12N 이하여야 한다. 가열이 멈춘 뒤 한 번의 확인 누름을 포함해 총 K+1회 누르고 마지막 가열 번호 K를 보고한다.",
       "geometry": [
         "stock",
         "fitted"
       ],
-      "pad_grid_cell_mm": [
-        0.5,
-        0.5
-      ],
       "tactile_span_mm": [
         16,
         16
       ],
-      "skillbook77_source": "local contact midpoints, U and V in pad frame",
-      "default_touch": "link_force",
+      "skillbook77_source": "Signed local forces at pad-side contact positions.",
+      "default_touch": "skillbook77",
       "touch_formats": [
-        "link_force",
-        "pad_force",
-        "optical",
-        "pad_grid",
         "skillbook77"
       ],
       "fixed_default": [
@@ -447,8 +439,16 @@
         "feel_contact",
         "listen"
       ],
-      "readout": "100 Hz samples, 20 Hz control. Use tactile schema for the temporal selector.",
-      "contact_archive": "contact-raw.npz, host only after clean close"
+      "readout": "25 consecutive 2 ms samples per native action. Only one sample at reset.",
+      "contact_archive": "Host only, saved on close. tick, time_s, force_N, rate_hz, kind, width.",
+      "touch_shape": [
+        25,
+        2,
+        77,
+        3
+      ],
+      "touch_bytes": 46200,
+      "default_geometry": "fitted"
     },
     "M3L": {
       "domain": "insertion",
@@ -504,24 +504,19 @@
         "B": "opposite",
         "wrist": "base_mount.front"
       },
-      "touch_hz": 45.45454545454546,
+      "touch_hz": 500,
       "thermal_role": "neutral_control",
       "terminal_success_ko": "원래 삽입 환경이 판정하는 세 축 오차의 유클리드 거리가 4mm 미만이면 종료한다.",
       "geometry": [
         "stock"
       ],
-      "pad_grid_cell_mm": [
-        0.6875,
-        1.171875
-      ],
       "tactile_span_mm": [
         22,
         37.5
       ],
-      "skillbook77_source": "local collision box centers, +X and -Z in pad body",
-      "default_touch": "pad_grid",
+      "skillbook77_source": "Signed local forces at pad-side contact positions.",
+      "default_touch": "skillbook77",
       "touch_formats": [
-        "pad_grid",
         "skillbook77"
       ],
       "fixed_default": [
@@ -542,8 +537,16 @@
         "feel_contact",
         "listen"
       ],
-      "readout": "One native read per 22 ms control. No Panda filtering.",
-      "contact_archive": "Native frame payload, no 100 Hz Panda log"
+      "readout": "11 consecutive 2 ms samples per native action. Only one sample at reset.",
+      "contact_archive": "Host only, saved on close. tick, time_s, force_N, rate_hz, kind, width.",
+      "touch_shape": [
+        11,
+        2,
+        77,
+        3
+      ],
+      "touch_bytes": 20328,
+      "default_geometry": "stock"
     }
   },
   "catalog": "catalog.json",
@@ -565,156 +568,13 @@
   ],
   "finish": "Explicit finish. Give-up forces success=0. For lab also send an integer estimate. The command budget is in low-level action rows. Reject commands exceeding it. Keep profiles separate.",
   "touch_formats": {
-    "link_force": {
-      "dtype": "float32",
-      "unit": "N",
-      "axes": [
-        "link",
-        "component"
-      ],
-      "components": [
-        "Fx",
-        "Fy",
-        "Fz"
-      ],
-      "pressure": false,
-      "includes_mutual_contact": true,
-      "finger_frame": [
-        "U",
-        "V",
-        "N"
-      ],
-      "acquisition_hz": 100,
-      "selector": "trailing_joint_medoid",
-      "window_ms": 50,
-      "rule": "A single measured matrix minimizing summed pairwise Frobenius distances over (t-50ms,t]. Latest tie. Initial sample at reset. Return its own timestamp.",
-      "max_age_ms_at_control_boundary": 40,
-      "world_frame": false,
-      "format": "link_force",
-      "shape": [
-        3,
-        3
-      ],
-      "links": [
-        "left_finger",
-        "right_finger",
-        "hand"
-      ],
-      "hand_frame": [
-        "X",
-        "Y",
-        "Z"
-      ],
-      "payload_bytes": 36,
-      "scope": "Local contact resultants. Finger includes pad and housing. Hand body axes. No target, mass, moments or labels."
-    },
-    "pad_force": {
-      "dtype": "float32",
-      "unit": "N",
-      "axes": [
-        "link",
-        "component"
-      ],
-      "components": [
-        "Fx",
-        "Fy",
-        "Fz"
-      ],
-      "pressure": false,
-      "includes_mutual_contact": true,
-      "finger_frame": [
-        "U",
-        "V",
-        "N"
-      ],
-      "acquisition_hz": 100,
-      "selector": "trailing_joint_medoid",
-      "window_ms": 50,
-      "rule": "A single measured matrix minimizing summed pairwise Frobenius distances over (t-50ms,t]. Latest tie. Initial sample at reset. Return its own timestamp.",
-      "max_age_ms_at_control_boundary": 40,
-      "world_frame": false,
-      "format": "pad_force",
-      "shape": [
-        2,
-        3
-      ],
-      "links": [
-        "left_pad",
-        "right_pad"
-      ],
-      "payload_bytes": 24,
-      "scope": "All faces of each pad collision box. No finger housing or hand base."
-    },
-    "optical": {
-      "format": "optical",
-      "dtype": "uint8",
-      "unit": "RGB8",
-      "shape": [
-        2,
-        32,
-        32,
-        3
-      ],
-      "axes": [
-        "side",
-        "row +V",
-        "column +U",
-        "RGB"
-      ],
-      "side_order": [
-        "L",
-        "R"
-      ],
-      "payload_bytes": 6144,
-      "required_metadata": {
-        "valid": "bool[2], one per pad. Mask invalid pads. Unsupported geometry is not a no-contact value."
-      },
-      "scope": "Uncalibrated simulated relief from geometric overlap. No force units. Only stock Panda, supported primitive contacts.",
-      "selector": "latest"
-    },
-    "pad_grid": {
-      "dtype": "float32",
-      "shape": [
-        2,
-        32,
-        32,
-        3
-      ],
-      "axes": [
-        "side",
-        "row",
-        "column",
-        "component"
-      ],
-      "side_order": [
-        "L",
-        "R"
-      ],
-      "components": [
-        "U",
-        "V",
-        "N"
-      ],
-      "unit": "N",
-      "pressure": false,
-      "format": "pad_grid",
-      "selector": "latest",
-      "payload_bytes": 24576,
-      "source_by_robot": {
-        "Panda": "Contacts on pad box projected to a square grid, including edges. +V rows and +U columns. Edge flags are metadata.",
-        "M3L": "Original collision tiles. Rows ascend in pad z, columns in pad x. Force components use touch site axes."
-      }
-    },
     "skillbook77": {
       "format": "skillbook77",
-      "shape": [
-        2,
-        77,
-        3
-      ],
+      "shape": "profile.touch_shape",
       "dtype": "float32",
       "unit": "N",
       "axes": [
+        "time",
         "side",
         "point",
         "component"
@@ -733,19 +593,32 @@
       "frame": "pad U,V,N. Positive Fz compresses the pad. This is not a world frame.",
       "neighbours": 3,
       "smoothing_m": 0.00065,
-      "selector": "latest",
-      "payload_bytes": 1848
+      "selector": "all_substeps",
+      "payload_bytes": "profile.touch_bytes",
+      "reset_shape": [
+        1,
+        2,
+        77,
+        3
+      ],
+      "acquisition_hz": 500,
+      "reset_bytes": 1848,
+      "includes_mutual_contact": true,
+      "location": "Pad-side point reconstructed from contact midpoint and signed separation. Nearest three points in the pad plane. No temporal pooling.",
+      "scope": "All contacts on either pad geometry, including edges. No shell, palm, object labels or validity oracle. Not calibrated pressure.",
+      "timing": "(previous boundary, current boundary]. All steps in order. No history across boundaries."
     }
   },
-  "touch_default_rule": "Use profiles[name].default_touch. Top-level default and schema describe Panda.",
+  "touch_default_rule": "Only two signed 77-point pads. Geometry auto resolves to fitted for Panda and stock for M3L.",
   "access": {
     "current_only": true,
     "single_action_per_request": true,
     "touch_locked": true,
     "geometry_locked": true,
     "history_lookups": false,
-    "diagnostics": "Panda only. Host-only contact-raw.npz on normal close. Keep configuration, IDs and diagnostics separate from policy observations.",
-    "cost": "The host counts raw array bytes per response. No automatic cumulative budget or delay penalty. Observing alone does not advance physics."
+    "diagnostics": "Only the recording host receives contact-raw.npz on close, even for unrequested time spans. Do not share the recording folder with a policy.",
+    "cost": "The host counts raw array bytes per response. No automatic cumulative budget or delay penalty. Observing alone does not advance physics.",
+    "interval": "Only the most recently completed native action, or the single reading at reset. Repeated requests are counted again. No out-of-band contact alerts."
   },
   "panel": {
     "main": [
@@ -772,6 +645,6 @@
       "lab",
       "M3L"
     ],
-    "default_geometry": "stock"
+    "default_geometry": "fitted"
   }
 }

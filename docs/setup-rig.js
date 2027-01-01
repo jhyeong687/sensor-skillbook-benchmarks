@@ -9,15 +9,15 @@ const choices=[...document.querySelectorAll('#parts button')];
 const query=new URLSearchParams(location.search);
 const controls=stage.querySelector('.viewControls');
 const spec={
- PandaGrip:['손끝 밖에 닿는 힘까지',[
- ['손가락 뿌리 두 곳','안쪽 패드와 손가락 옆면에 걸리는 힘을 함께 읽습니다. 접시를 밀 때도 접촉이 잡힙니다.'],
- ['손목 한 곳','손 전체에 걸린 힘에서 두 손가락의 힘을 뺍니다. 세 힘은 모두 손목 좌표로 맞춘 뒤 계산합니다.'],
- ['안쪽 패드 두 면 · 선택 사항','16 × 16 mm 면에 밀착시킨 가상 광학 센서로 눌린 모양을 봅니다. 집게 간격은 유지합니다.']
- ],'시뮬레이션에서 접촉력만 계산합니다. 색 띠와 격자는 위치를 설명하는 표시입니다.'],
- MicroGrip:['핀을 쥐는 두 면',[
- ['안쪽 패드 두 곳','핀 삽입 환경의 집게에는 22 × 37.5 mm 패드가 달려 있습니다. 각 패드의 충돌 칸 32 × 32개를 그대로 씁니다.'],
- ['세 방향의 힘','각 칸에 걸린 힘을 22 ms마다 뉴턴 단위로 읽습니다. 처음부터 핀을 쥐고 있어 힘이 0에서 시작하지 않습니다.']
- ],'삽입 환경 자체의 패드와 시간을 유지합니다. Panda용 센서로 바꾸지 않습니다.']
+ PandaGrip:['손끝 안쪽, 두 면에 77점씩',[
+ ['장착 위치','Panda의 두 손가락 끝에 있는 16 × 16 mm 패드가 물체를 마주 봅니다. 원래 벌어지는 폭과 손가락 질량을 유지했습니다.'],
+ ['세 방향의 힘','패드를 누르는 힘은 Z, 표면을 따라 미는 힘은 X와 Y입니다. 한 점에 걸린 세 값은 모두 뉴턴(N)으로 읽습니다.'],
+ ['닿지 않으면 0 N','손가락 옆면이나 손바닥에만 닿은 힘은 패드에 더하지 않습니다.']
+ ],'파란 면 위의 점은 힘을 나눠 기록하는 위치입니다. 실제 센서의 변형이나 전기 신호는 모사하지 않습니다.'],
+ MicroGrip:['핀을 쥐고 있는 두 패드',[
+ ['장착 위치','핀 삽입 집게의 안쪽 두 면은 각각 22 × 37.5 mm입니다. Panda와 같은 77점 배열을 이 크기에 맞췄습니다.'],
+ ['핀을 쥔 채로 시작','패드마다 충돌을 계산하는 작은 칸이 1,024개 있습니다. 각 접촉 위치에서 가까운 세 점에 힘을 나누며, 처음 집고 있던 힘도 남깁니다.']
+ ],'한 동작은 22 ms입니다. 새 키트는 11개 시점을 전달하며, 이 페이지에는 당시 저장한 한 시점만 있습니다.']
 };
 function setupText(id){
  if(spec[id])return spec[id];
@@ -63,13 +63,9 @@ function labels(){
   const tip=Math.min(21,Math.max(0,Math.abs(end-x)*.18));
   marks.push('<path d="M'+x+' '+y+' L'+(end+sgn*tip)+' '+(b+6)+' H'+a+'" fill="none" stroke="#f8fbff" stroke-width="3.8"/><path d="M'+x+' '+y+' L'+(end+sgn*tip)+' '+(b+6)+' H'+a+'" fill="none" stroke="#2666d4" stroke-width="1.3"/><circle fill="#125be7" stroke="white" stroke-width="2.4" r="4.7" cx="'+x+'" cy="'+y+'"/><text x="'+a+'" y="'+b+'" style="paint-order:stroke" stroke="#f6faff" stroke-width="4.5" text-anchor="'+start+'" fill="#124ebc" font-size="'+size+'" font-weight="700">'+name+'</text>');
  }
- if(id==='PandaGrip'){
-  const left=anchor.rootLeft[0]<anchor.rootRight[0]?'Left':'Right';
-  const right=left==='Left'?'Right':'Left';
-  mark('wrist','손목',false,.16);mark('root'+left,'손가락 뿌리',true,.44);mark('face'+right,'안쪽 패드',false,.74);
- }else if(id==='MicroGrip'){
-  mark('left','왼쪽 패드',anchor.left[0]<anchor.right[0],.58);
-  mark('right','오른쪽 패드',anchor.right[0]<=anchor.left[0],.58);
+ if(id==='PandaGrip'||id==='MicroGrip'){
+  mark('left','왼쪽 패드',anchor.left[0]<anchor.right[0],.72);
+  mark('right','오른쪽 패드',anchor.right[0]<=anchor.left[0],.61);
  }else{
   mark('A','외부 A',true,.25);mark('B','외부 B',false,.34);
   mark('ir','열화상',false,.14);mark('mic','마이크',true,.76);
@@ -116,7 +112,7 @@ function setView(state){
 function loadEngine(){
  if(!loading)loading=new Promise((resolve,reject)=>{
   const s=document.createElement('script');
-  s.src='rig-engine.js?v=3';s.onload=resolve;s.onerror=reject;document.head.append(s);
+  s.src='rig-engine.js?v=4';s.onload=resolve;s.onerror=reject;document.head.append(s);
  });
  return loading;
 }
@@ -128,7 +124,7 @@ function defaults(){
 function fallback(){
  if(!id)return;
  if(['G2','Heat','lab','20101'].includes(id)){
-  movie.src='media/turntables/'+id+'.mp4?v=3';setView('video');
+  movie.src='media/turntables/'+id+'.mp4?v=4';setView('video');
  }else setView('still');
 }
 async function showPart(next){
@@ -140,7 +136,7 @@ async function showPart(next){
  for(const b of choices)b.setAttribute('aria-pressed',String(b.dataset.part===part));
  stage.dataset.drawing=id;
  still.onload=fallbackAnchors;still.alt=$('drawing').textContent;
- still.src=(id==='lab'?'figures/rig-main.webp':'figures/models/'+id+'.webp')+'?v=3';
+ still.src=(id==='lab'?'figures/rig-main.webp':'figures/models/'+id+'.webp')+'?v=4';
  anchor=null;overlay.replaceChildren();setView('still');
  pending=!seen;if(pending)return;
  try{

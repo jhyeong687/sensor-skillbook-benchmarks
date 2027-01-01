@@ -1,7 +1,7 @@
 """Explicit entry point for the benchmark. Listing never imports MuJoCo."""
 import json,os,sys,argparse
 from pathlib import Path
-from kit.contracts import resolve as resolve_contract
+from kit.contracts import resolve as resolve_contract, geometry_for, touch_schema
 root=Path(__file__).resolve().parent
 def load(name):return json.loads((root/name).read_text(encoding='utf-8'))
 def resolve(key):
@@ -19,7 +19,7 @@ def main():
         arg=sub.add_parser(op);arg.add_argument('task')
         arg.add_argument('--demo',type=int);arg.add_argument('--layout',type=int,default=None)
         arg.add_argument('--mode',choices=list('ABCE'),default='A')
-        arg.add_argument('--geometry',choices=['stock','fitted'],default='stock')
+        arg.add_argument('--geometry',choices=['auto','stock','fitted'],default='auto')
         arg.add_argument('--seed',type=int);arg.add_argument('--goal',type=int);arg.add_argument('--endpoint',type=int)
         arg.add_argument('--tactile',choices=['auto',*load('benchmark.json')['touch_formats']],default='auto')
         arg.add_argument('--fixed',help='B 모드의 고정 센서 목록. 쉼표로 구분')
@@ -35,13 +35,14 @@ def main():
     config=load('benchmark.json')
     profile=config['profiles'][group]
     try:
+        a.geometry=geometry_for(config,group,a.geometry)
         a.tactile,fixed=resolve_contract(config,group,a.mode,a.geometry,a.tactile,a.fixed)
     except ValueError as e:parser.error(str(e))
     k='m3l-api' if group=='M3L' else 'api'
     args=['bash','run.sh',k,'--contract','--mode',a.mode,'--format',a.tactile]
     if a.mode=='B':args+=['--fixed',','.join(fixed)]
     cfg={'version':config['version'],'profile':group,'mode':a.mode,'sensors':config['channels'],'detail':profile,
-         'tactile':config['touch_formats'][a.tactile],'geometry':a.geometry,'access':config['access']}
+         'tactile':touch_schema(config,group),'geometry':a.geometry,'access':config['access']}
     if a.mode=='B':cfg['fixed']=list(fixed)
     if group=='M3L':
         if a.geometry!='stock' or any(v is not None for v in (a.layout,a.demo,a.goal,a.endpoint)):

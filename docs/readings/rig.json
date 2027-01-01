@@ -1,5 +1,5 @@
 {
-  "schema": "skillbook-mujoco/3.0",
+  "schema": "skillbook-mujoco/4.0",
   "units": "m, second, degree, newton. MuJoCo +z up. +x from robot base toward bench, +y robot left. All optical centres are virtual. No mounts in physics.",
   "table_reference_xyz": [
     0,
@@ -15,7 +15,14 @@
     "physics_hz": 500,
     "control_hz": 20,
     "render_hz_max": 20,
-    "display_order": "HWC top-left RGB, optical +z forward in CV, pixel centre offsets 0.5"
+    "display_order": "HWC top-left RGB, optical +z forward in CV, pixel centre offsets 0.5",
+    "scope": "Panda. M3L shares the 2 ms solver clock and uses an independent 22 ms action period.",
+    "action_period_ms": {
+      "LIBERO": 50,
+      "Heat": 50,
+      "lab": 50,
+      "M3L": 22
+    }
   },
   "profiles": {
     "archive": {
@@ -47,7 +54,7 @@
         2000
       ],
       "design": "stock_mount_plan.json",
-      "scope": "Public stock LIBERO. Archive front/195 remains independent."
+      "scope": "LIBERO, both stock and fitted hand geometry. Archive front/195 remains independent."
     },
     "paired_bowls": {
       "size_wh": [
@@ -288,245 +295,25 @@
     ],
     "taxels_per_pad": 77,
     "components": [
-      "U",
-      "V",
-      "N"
+      "Fx",
+      "Fy",
+      "Fz"
     ],
-    "sample_hz": 100,
+    "sample_hz": 500,
     "layout": "layout.csv",
     "neighbours": 3,
     "smoothing_m": 0.00065,
-    "source": "MuJoCo contact force projection, synthetic interpolation, no material sensor calibration"
+    "source": "Signed pad forces in N, all contact points including edges. Projection from the pad-side point. The bandwidth of real hardware is unspecified.",
+    "scope": "Panda pad dimensions. See mounts.M3L for the insertion gripper."
   },
   "tactile_backends": {
-    "compatibility": "Link and pad resultants use a causal medoid in v3. Low-level grid backends and archived sensor representations have separate time rules.",
-    "grid16": {
-      "plugin": "skillbook.sensor.touch_grid",
-      "field_of_view_half_deg": [
-        12.5,
-        12.5
-      ],
-      "gamma": 0,
-      "side_order": [
-        "L",
-        "R"
-      ],
-      "side_count": 2,
-      "frame": "gripper0_finger_joint{1,2}_tip",
-      "origin_from_pad_center_m": [
-        [
-          0,
-          0.036,
-          0
-        ],
-        [
-          0,
-          -0.036,
-          0
-        ]
-      ],
-      "u_axis": [
-        [
-          -1,
-          0,
-          0
-        ],
-        [
-          -1,
-          0,
-          0
-        ]
-      ],
-      "v_axis": [
-        [
-          0,
-          0,
-          1
-        ],
-        [
-          0,
-          0,
-          -1
-        ]
-      ],
-      "n_axis": [
-        [
-          0,
-          1,
-          0
-        ],
-        [
-          0,
-          -1,
-          0
-        ]
-      ],
-      "face_offset_m": 0.04,
-      "shape": [
-        2,
-        16,
-        16,
-        3
-      ],
-      "resolutions": [
-        8,
-        16,
-        32
-      ],
-      "order": "side,row +V,column +U,U V N in newtons",
-      "sample_hz": 100,
-      "map_dtype": "float32",
-      "raw_dtype": "float64",
-      "raw_order": "side,component N U V,row,column",
-      "scope": "Angular field of view on a welded finger. May include housing and omit peripheral pad contacts. Use pad_force to isolate the whole pad collision box.",
-      "sign": "weld of geom1 determines force flip. No densification."
-    },
-    "surface32": {
-      "profile": "Panda fingertip, Lab and stock LIBERO. Only the flat inner face is sampled. Incomplete support is flagged when the active geometry does not cover this face. Supported primitives are box, cylinder, sphere, capsule and plane. No inferred load on unsupported contact pairs.",
-      "sensors": 2,
-      "sample_hz": 100,
-      "size_mm": [
-        16,
-        16
-      ],
-      "pitch_mm": 0.5,
-      "shape": [
-        2,
-        32,
-        32
-      ],
-      "order": "L,R and increasing row +V and column +U",
-      "public_mesh": "MuJoCo 3.9.0 mjSENS_TACTILE, builtin plate, penetration only on active pairs",
-      "online": "Geometric primitive signed distances in MuJoCo 3.3.0, compared with an isolated 3.9.0 mirror. Shortest distance to the box boundary differs from 3.9 radial penetration for deep or oblique contacts. See stock_plate.json. No pressure or velocity calibration.",
-      "imprint": "float32 metres, nonnegative overlap",
-      "load32": "float32 estimated N, allocate on positive overlap in proportion to depth, unsupported surfaces stay empty. Does not preserve torque."
-    },
-    "wrench": {
-      "links": [
-        "L",
-        "R",
-        "hand"
-      ],
-      "sample_hz": 100,
-      "shape": [
-        3,
-        6
-      ],
-      "dtype": "float32",
-      "bytes": 72,
-      "order": "Fx Fy Fz Tx Ty Tz",
-      "units": "N, N m",
-      "origin": "Pad centres in UVN frames and palm body origin in its local frame",
-      "scope": "Contact-only resultant of welded links, including housing and mutual contact. No inertia, gravity, target labels or partner identity. Event and peak use finger norms."
-    },
-    "pad_force": {
-      "dtype": "float32",
-      "unit": "N",
-      "axes": [
-        "link",
-        "component"
-      ],
-      "components": [
-        "Fx",
-        "Fy",
-        "Fz"
-      ],
-      "pressure": false,
-      "includes_mutual_contact": true,
-      "finger_frame": [
-        "U",
-        "V",
-        "N"
-      ],
-      "acquisition_hz": 100,
-      "selector": "trailing_joint_medoid",
-      "window_ms": 50,
-      "rule": "A single measured matrix minimizing summed pairwise Frobenius distances over (t-50ms,t]. Latest tie. Initial sample at reset. Return its own timestamp.",
-      "max_age_ms_at_control_boundary": 40,
-      "world_frame": false,
-      "format": "pad_force",
-      "shape": [
-        2,
-        3
-      ],
-      "links": [
-        "left_pad",
-        "right_pad"
-      ],
-      "payload_bytes": 24,
-      "scope": "All faces of each pad collision box. No finger housing or hand base."
-    },
-    "M3L": {
-      "plugin": "mujoco.sensor.touch_grid",
-      "mujoco": "3.1.2",
-      "profile": "Insertion-v0 original",
-      "shape": [
-        2,
-        32,
-        32,
-        3
-      ],
-      "native_shape": [
-        6,
-        32,
-        32
-      ],
-      "native_order": "Rxyz Lxyz, no symlog",
-      "dt_s": 0.022,
-      "source": "Original sensors at touch_left and touch_right. Retain preloaded force and native site axes. No gripper rescaling.",
-      "role": "legacy native angular sensor for reference only. Public M3L default is in insertion.touch"
-    },
-    "summary": {
-      "fields": [
-        "U_N",
-        "V_N",
-        "normal_N",
-        "centroid_u",
-        "centroid_v",
-        "centroid_valid"
-      ],
-      "min_positive_total_N": 0.01,
-      "shape": [
-        2,
-        6
-      ],
-      "bytes": 48
-    },
-    "pad_grid": {
-      "shape": [
-        2,
-        32,
-        32,
-        3
-      ],
-      "side_order": [
-        "left",
-        "right"
-      ],
-      "components": [
-        "U",
-        "V",
-        "N"
-      ],
-      "unit": "N",
-      "dtype": "float32",
-      "pitch_mm": [
-        0.5,
-        0.5
-      ],
-      "sample_hz": 100,
-      "scope": "Panda. Local U,V projection of solver force on the two pad bodies. All faces and self contact included. Housing and object IDs excluded. No pressure interpolation. Edge masks accompany each side."
-    },
     "skillbook77": {
       "format": "skillbook77",
-      "shape": [
-        2,
-        77,
-        3
-      ],
+      "shape": "profile.touch_shape",
       "dtype": "float32",
       "unit": "N",
       "axes": [
+        "time",
         "side",
         "point",
         "component"
@@ -545,80 +332,21 @@
       "frame": "pad U,V,N. Positive Fz compresses the pad. This is not a world frame.",
       "neighbours": 3,
       "smoothing_m": 0.00065,
-      "sample_source": "Panda contact midpoint / M3L physical cell centre. PaXini-style layout only. Not hardware data.",
-      "taxels_per_pad": 77
-    },
-    "link_force": {
-      "dtype": "float32",
-      "unit": "N",
-      "axes": [
-        "link",
-        "component"
-      ],
-      "components": [
-        "Fx",
-        "Fy",
-        "Fz"
-      ],
-      "pressure": false,
-      "includes_mutual_contact": true,
-      "finger_frame": [
-        "U",
-        "V",
-        "N"
-      ],
-      "acquisition_hz": 100,
-      "selector": "trailing_joint_medoid",
-      "window_ms": 50,
-      "rule": "A single measured matrix minimizing summed pairwise Frobenius distances over (t-50ms,t]. Latest tie. Initial sample at reset. Return its own timestamp.",
-      "max_age_ms_at_control_boundary": 40,
-      "world_frame": false,
-      "format": "link_force",
-      "shape": [
-        3,
-        3
-      ],
-      "links": [
-        "left_finger",
-        "right_finger",
-        "hand"
-      ],
-      "hand_frame": [
-        "X",
-        "Y",
-        "Z"
-      ],
-      "payload_bytes": 36,
-      "scope": "Local contact resultants. Finger includes pad and housing. Hand body axes. No target, mass, moments or labels."
-    },
-    "optical": {
-      "format": "optical",
-      "dtype": "uint8",
-      "unit": "RGB8",
-      "shape": [
+      "selector": "all_substeps",
+      "payload_bytes": "profile.touch_bytes",
+      "reset_shape": [
+        1,
         2,
-        32,
-        32,
+        77,
         3
       ],
-      "axes": [
-        "side",
-        "row +V",
-        "column +U",
-        "RGB"
-      ],
-      "side_order": [
-        "L",
-        "R"
-      ],
-      "payload_bytes": 6144,
-      "required_metadata": {
-        "valid": "bool[2], one per pad. Mask invalid pads. Unsupported geometry is not a no-contact value."
-      },
-      "scope": "Uncalibrated simulated relief from geometric overlap. No force units. Only stock Panda, supported primitive contacts.",
-      "selector": "latest"
-    },
-    "legacy_grid_default": "grid16"
+      "acquisition_hz": 500,
+      "reset_bytes": 1848,
+      "includes_mutual_contact": true,
+      "location": "Pad-side point reconstructed from contact midpoint and signed separation. Nearest three points in the pad plane. No temporal pooling.",
+      "scope": "All contacts on either pad geometry, including edges. No shell, palm, object labels or validity oracle. Not calibrated pressure.",
+      "timing": "(previous boundary, current boundary]. All steps in order. No history across boundaries."
+    }
   },
   "listen": {
     "count": 1,
@@ -663,11 +391,12 @@
     "external_A": "single frame plane localization with small z error and full task coverage",
     "external_B": "opposing oblique view inside room. Visibility under carry and after release; avoid wall behind left camera.",
     "thermal": "common overhead rail z>=1.75, lateral space >=0.09 m. Maximize worst-case fractional target radiance support at read stages.",
-    "mic": "short button path, positive source-vs-base contrast and over 0.20 m clearance to sampled arm collision boxes. No localization."
+    "mic": "short button path, positive source-vs-base contrast and over 0.20 m clearance to sampled arm collision boxes. No localization.",
+    "scope": "Recorded lab mount design. For LIBERO see stock_mount_plan.json. See benchmark_profiles for the default camera of each preset."
   },
   "benchmark_entrypoint": "benchmark.sh",
-  "default_benchmark_format": "link_force",
-  "legacy_note": "The feel_contact block defines the legacy 77-point projection used by the private lab judge. Public stream defaults are in benchmark_profiles. Input formats are locked at launch.",
+  "default_benchmark_format": "skillbook77",
+  "legacy_note": "Only archived demonstrations use lower rates. Older reconstruction tools are outside benchmark.sh and skillbook.Benchmark.",
   "insertion": {
     "A": {
       "native_camera": 0,
@@ -733,18 +462,15 @@
     },
     "touch": {
       "shape": [
+        11,
         2,
-        32,
-        32,
+        77,
         3
       ],
-      "period_s": 0.022,
+      "period_s": 0.002,
       "unit": "N",
-      "pitch_mm": [
-        0.6875,
-        1.171875
-      ],
-      "source": "physical collision tiles, separate from tactile_backends.M3L angular array"
+      "control_period_s": 0.022,
+      "source": "Pad side of the existing physical collision tiles, mapped to the same 77 points on each side."
     }
   },
   "benchmark_profiles": {
@@ -764,14 +490,18 @@
         70,
         2000
       ],
-      "default_touch": "link_force",
+      "default_touch": "skillbook77",
       "touch_formats": [
-        "link_force",
-        "pad_force",
-        "optical",
-        "pad_grid",
         "skillbook77"
-      ]
+      ],
+      "touch_shape": [
+        25,
+        2,
+        77,
+        3
+      ],
+      "touch_hz": 500,
+      "default_geometry": "fitted"
     },
     "Heat": {
       "camera_channels": {
@@ -789,14 +519,18 @@
         195,
         2000
       ],
-      "default_touch": "link_force",
+      "default_touch": "skillbook77",
       "touch_formats": [
-        "link_force",
-        "pad_force",
-        "optical",
-        "pad_grid",
         "skillbook77"
-      ]
+      ],
+      "touch_shape": [
+        25,
+        2,
+        77,
+        3
+      ],
+      "touch_hz": 500,
+      "default_geometry": "fitted"
     },
     "lab": {
       "camera_channels": {
@@ -814,14 +548,18 @@
         195,
         2000
       ],
-      "default_touch": "link_force",
+      "default_touch": "skillbook77",
       "touch_formats": [
-        "link_force",
-        "pad_force",
-        "optical",
-        "pad_grid",
         "skillbook77"
-      ]
+      ],
+      "touch_shape": [
+        25,
+        2,
+        77,
+        3
+      ],
+      "touch_hz": 500,
+      "default_geometry": "fitted"
     },
     "M3L": {
       "camera_channels": {
@@ -839,40 +577,24 @@
         70,
         500
       ],
-      "default_touch": "pad_grid",
+      "default_touch": "skillbook77",
       "touch_formats": [
-        "pad_grid",
         "skillbook77"
-      ]
+      ],
+      "touch_shape": [
+        11,
+        2,
+        77,
+        3
+      ],
+      "touch_hz": 500,
+      "default_geometry": "stock"
     }
   },
   "mounts": {
-    "units": "SI. Ideal simulated contact sections only. Sites are invisible and have no mass or collision geometry.",
+    "units": "SI unless stated otherwise. Markers are invisible and add no moving geometry or mass.",
     "Panda": {
-      "install": "kit.contact_mount.instrument. Preserve the original pad and aperture. Attach wrist and two translating finger sections. Mark two flush inner faces for comparison only.",
-      "wrist": {
-        "site": "gripper0_ft_frame",
-        "parent": "gripper0_right_gripper",
-        "axes": "hand body X,Y,Z",
-        "signal": "Net contact force crossing the gripper boundary, excluding all internal contacts. No gravity, drive or acceleration terms."
-      },
-      "fingers": {
-        "sites": [
-          "ss_root_left",
-          "ss_root_right"
-        ],
-        "parents": [
-          "gripper0_leftfinger",
-          "gripper0_rightfinger"
-        ],
-        "origins": "slide joint positions on their moving bodies",
-        "scope": "pad and housing, signed contact force in each local UVN frame, includes opposing self contacts"
-      },
-      "palm": {
-        "basis": "wrist",
-        "formula": "F_palm = F_wrist - R_wrist.T @ (R_L @ F_L + R_R @ F_R), where R maps local to world. Compute per raw sample.",
-        "cross_check": "Direct hand-only contact sum before temporal selection."
-      },
+      "install": "Two flush coordinate frames at the centres of the inner faces. Preserve original pad and aperture.",
       "inner_faces": {
         "sites": [
           "ss_face_left",
@@ -891,8 +613,7 @@
           0,
           -4
         ],
-        "pitch_mm": 0.5,
-        "role": "Optional optical face only. The force grid projects all pad faces and keeps edge flags."
+        "role": "Basis and location of the 77-point layout on each existing rigid pad."
       },
       "axes_relative_to_finger": {
         "L": [
@@ -906,7 +627,7 @@
           "-Y"
         ]
       },
-      "output": "link_force rows L, R, palm. Ideal contact-only resultants. Use only one representation in a run."
+      "output": "25 x 2 x 77 x 3, signed Fx Fy Fz in N. All pad geometry contacts projected to the plane."
     },
     "M3L": {
       "install": "Existing moving fingers, 32 by 32 collision tiles per side. No added pads or regrasp.",
@@ -915,9 +636,14 @@
         37.5
       ],
       "native_period_ms": 22,
-      "reader": "extras/m3l_physical",
-      "output": "pad_grid from collision cells. The original angular plugin is a different representation."
+      "reader": "kit.pad_window.PhysicalPads",
+      "output": "11 x 2 x 77 x 3, signed Fx Fy Fz in N.",
+      "axes_relative_to_pad": [
+        "+X",
+        "-Z",
+        "+Y"
+      ]
     }
   },
-  "default_benchmark_format_scope": "Panda only. Use benchmark_profiles for per-environment values."
+  "default_benchmark_format_scope": "All four profiles"
 }

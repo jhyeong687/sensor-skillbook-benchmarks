@@ -1,9 +1,5 @@
-"""Ideal, contact-only Panda instrumentation on existing rigid parts.
-
-No new inertial, collision, visual or actuator geometry. The four invisible
-sites locate the two load sections and the two alternative flush pad faces.
-The native FT site locates the wrist section. These are NOT uncorrected
-parent-child reaction gauges, instrument electronics or calibrated gel.
+"""Flush reference sites for the two existing Panda pads. No new collision,
+visual, inertial or actuator geometry is introduced by instrumentation.
 """
 from types import SimpleNamespace
 import xml.etree.ElementTree as ET
@@ -38,12 +34,10 @@ def instrument(xml):
             raise ValueError('Unexpected pad dimensions')
         face = np.fromstring(pad.get('pos'),sep=' ') - [0,sign*half[1],0]
         # U=-finger X, V=+/-finger Z, positive N=+/-finger Y, into the pad.
-        for parent,name,pos in ((body,ROOTS[i],joint.get('pos','0 0 0')),
-                                (tip,FACES[i],' '.join(f'{n:.12g}' for n in face))):
-            if root.find(".//site[@name='"+name+"']") is not None:
-                raise ValueError('Duplicate instrument site')
-            ET.SubElement(parent,'site',name=name,pos=pos,xyaxes=f'-1 0 0 0 0 {sign}',
-                          type='sphere',size='.0001',group='5',rgba='0 0 0 0')
+        if root.find(".//site[@name='"+FACES[i]+"']") is not None:
+            raise ValueError('Duplicate instrument site')
+        ET.SubElement(tip,'site',name=FACES[i],pos=' '.join(f'{n:.12g}' for n in face),
+                      xyaxes=f'-1 0 0 0 0 {sign}',type='sphere',size='.0001',group='5',rgba='0 0 0 0')
     return ET.tostring(root,encoding='unicode')
 
 
@@ -66,12 +60,13 @@ def attach_mounted(env, resolution=None, lab=False, *, fitted_geometry=False):
 
 
 class MountedObserver:
-    """Sample on the same simulation ticks as the original 100 Hz pad tap."""
+    """Tap every solved step before any other observer can change the state."""
     def __init__(self,env,grid,tap):
         self.sim=env.sim
         self.g=grid
         self.tap=tap
         self.tick=0
+        self.zero=float(grid.d.time)
         self.original=self.sim.step
         self.tap(0,self.g,None)
         self.sim.step=self._step
@@ -79,14 +74,16 @@ class MountedObserver:
     def _step(self,*args,**kwargs):
         result=self.original(*args,**kwargs)
         self.tick+=1
-        if self.tick % 5 == 0:
-            self.tap(self.tick,self.g,None)
+        if abs(float(self.g.d.time)-self.zero-self.tick*.002)>1e-7:
+            raise RuntimeError('The solver advanced by a different number of steps')
+        self.tap(self.tick,self.g,None)
         return result
 
     def close(self):
         self.sim.step=self.original
 
 
+# Below this line only the archived v3 section diagnostics use these helpers.
 def mount_bases(data, pad_centres, reference):
     """Validate pose and pad registration without using object poses or labels."""
     frames=[np.asarray(data.site(name).xmat).reshape(3,3) for name in (*ROOTS,WRIST)]

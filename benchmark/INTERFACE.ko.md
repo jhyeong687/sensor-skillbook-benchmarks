@@ -10,24 +10,26 @@
 | `look_right` | H×W×3, uint8 | 가림을 줄이는 외부 B. 이름은 호출 규약이며 반드시 로봇의 오른쪽을 뜻하지 않는다. |
 | `look_wrist` | H×W×3, uint8 | 손목 또는 삽입 집게를 따라 움직이는 시점 |
 | `measure_depth` | H×W, uint16 | 손목 RGB와 같은 시점의 광축 깊이, mm. 유효 거리 밖은 0 |
-| `feel_contact` | Panda 3×3, M3L 2×32×32×3 | 기본은 국소 3축 합력 또는 삽입 집게 충돌 칸의 힘. float32, 뉴턴(N) |
+| `feel_contact` | T×2×77×3 | 시각, 왼쪽·오른쪽, 점, 국소 Fx·Fy·Fz. float32, 뉴턴(N) |
 | `sense_heat` | 24×32, float32 | 위에서 본 겉보기 표면 온도, °C. 두 부분을 번갈아 초당 8번 읽어 한 장을 초당 4번 완성 |
 | `listen` | 12,000, int16 | 가상 마이크 1개. 48kHz 모노, 현재 시각까지의 250ms, 유효 구간은 valid_samples 참조 |
 
 | 환경 | 외부 A | 외부 B | 손목·깊이 | 깊이 유효 범위 | 촉각 시계 |
 |---|---|---|---|---|---|
-| LIBERO | 128×128 | 128×128, 왼쪽 위 | 128×128 | 70~2,000mm | 100Hz |
-| Heat | 384×288 | 384×288, 사선 | 384×288 | 195~2,000mm | 100Hz |
-| lab | 384×288 | 384×288, 오른쪽 | 384×288 | 195~2,000mm | 100Hz |
-| M3L | 64×64 | 128×128, 반대편 | 128×128 | 70~500mm | 22ms마다 한 번 |
+| LIBERO | 128×128 | 128×128, 왼쪽 위 | 128×128 | 70~2,000mm | 500 Hz · 25시점 |
+| Heat | 384×288 | 384×288, 사선 | 384×288 | 195~2,000mm | 500 Hz · 25시점 |
+| lab | 384×288 | 384×288, 오른쪽 | 384×288 | 195~2,000mm | 500 Hz · 25시점 |
+| M3L | 64×64 | 128×128, 반대편 | 128×128 | 70~500mm | 500 Hz · 11시점 |
 
 표의 해상도는 가로×세로다. 배열은 세로, 가로 순이다. 7개 입력은 카메라나 장치 7대를 뜻하지 않는다. 촉각 전체를 하나의 채널로 묶고 손목 RGB와 깊이는 같은 광학 중심을 쓴다. 원본 LIBERO에서 추가 카메라는 외부 A와 손목에서 가리는 영역이 적도록 왼쪽 위에 둔다. 열화상은 위에 고정해 여러 물체의 가림을 줄이고, 마이크는 손에서 떨어진 위치에서 접촉의 일시적인 변화를 읽는다. 위치, 시야각과 주기는 [rig.json](kit/rig.json)을 참조한다.
 
-**손의 합력**은 시뮬레이터에서 손에 작용한 접촉력이다. Panda의 `link_force`는 왼손가락·오른손가락·손바닥 순이다. 손가락의 X와 Y는 패드에 평행하고 Z는 반대편에서 멀어지는 축이다. 손바닥은 손 본체의 X·Y·Z를 쓴다. 각 행의 세 수는 N 단위다. 압력이나 세계 좌표로 읽지 않는다.
+### 한 채널의 시간축
 
-`link_force`와 `pad_force`는 직전 50 ms의 100 Hz 표본 다섯 개에서 합동 벡터 중앙값 한 개를 고른다. `sample_times_s`에는 고른 한 시각, `window_first_s`와 `window_end_s`에는 후보 표본의 양 끝 시각, `local_window_samples`에는 후보 수를 담는다. 초기에는 시각 0의 표본 하나만 있다. `age_s`는 최대 0.04초다. 손 전체와 패드만의 선택 시각은 다를 수 있다.
+모든 과제에 `skillbook77` 하나만 쓴다. 첫 관측의 `T=1`은 시각 0의 힘이다. 초기 하중은 0일 필요가 없다. 이후 T는 Panda 25, M3L 11이다. `sample_times_s`는 직전 명령 경계 다음 2 ms부터 현재 경계까지 2 ms 간격으로 증가한다. `t_s`는 배열 끝 시각이며 `age_s=0`이다. 예를 들어 0.050초에 받는 배열은 0.002, 0.004, …, 0.050초에 이용 가능해진 힘이다. 이 시각은 각 제약 계산이 끝나고 표본을 쓸 수 있는 시각이다. 실제 표면의 접촉 시작 시각은 아니다.
 
-선택 가능한 `optical`은 원래 형상의 Panda에서만 제공한다. `valid`가 거짓인 패드의 0 영상은 결측으로 처리한다. `pad_grid`와 `skillbook77`은 부호가 있는 세 축의 힘이다. 두 격자 형식과 광학 영상은 가장 최근 표본을 쓴다. M3L은 충돌 칸의 순서와 촉각 기준축이 Panda와 다르다. [형식별 정의](TACTILE.ko.md)를 참고한다.
+각 점의 X·Y는 패드에 평행하고 +Z는 패드 안쪽이다. 세 축은 각각 N 단위다. 한쪽 패드의 합력 벡터는 `force_N.sum(axis=2, dtype="float64")`로 얻는다. 좌우 좌표계가 다르므로 두 패드를 직접 더하지 않는다. [계산과 한계](TACTILE.ko.md)를 참조한다.
+
+한 경계에서 같은 촉각을 여러 번 요청하면 같은 배열이 오며 매번 전송량을 센다. 관측 없이 다음 동작까지 지나면 그 전 구간을 요청할 수 없다. 접촉 시각이나 발생 여부를 요청 전에 따로 주지 않는다. 2 ms 기록이 있어도 정책은 동작 도중에 개입하지 못한다. 패킷이 한 시점을 누락하거나 시간순이 어긋나면 실패로 처리한다.
 
 ## 관측을 요청하는 규칙
 
@@ -48,10 +50,11 @@ LIBERO 계열은 50 ms마다 이동량·회전량·집게의 7차원 제어 행�
 from skillbook import Benchmark, describe, list_tasks
 
 assert len(list_tasks()) == 130 and len(list_tasks(selected=True)) == 15
-assert describe("G1")["channels"]["feel_contact"]["shape"] == [3, 3]
+assert describe("G1")["channels"]["feel_contact"]["shape"] == [25, 2, 77, 3]
 assert describe("Heat", mode="B")["fixed"][0] == "look_right"
-assert describe("M3L")["channels"]["feel_contact"]["shape"] == [2, 32, 32, 3]
-assert describe("O2", tactile="optical")["channels"]["feel_contact"]["unit"] == "RGB8"
+assert describe("M3L")["channels"]["feel_contact"]["shape"] == [11, 2, 77, 3]
+assert describe("O2")["geometry"] == "fitted"
+assert describe("O2", geometry="stock")["channels"]["feel_contact"]["reset_shape"] == [1, 2, 77, 3]
 env = Benchmark("G1", mode="E")
 print(env.spec["profile"]["actions"])
 ```
@@ -78,11 +81,11 @@ bash benchmark.sh info O1 --geometry fitted --demo 0
 bash benchmark.sh info Heat --layout 0 --goal 2
 bash benchmark.sh info lab --seed 321 --goal 0 --endpoint 4
 bash benchmark.sh info M3L --seed 20100
-bash benchmark.sh info G1 --tactile pad_grid
+bash benchmark.sh info G1 --tactile skillbook77
 ```
 
 ### 호스트 기록
 
-기본 출력은 `runs` 아래의 독립된 하위 폴더다. JSON 요청·응답은 `session.jsonl`, 요청한 배열은 `observation_NNNN.npz`에 저장된다. 정상 종료 시 Panda는 최초 시각부터 샘플링한 `time_s`, `link_force_N`, `pad_force_N`, `wrist_force_N`을 `contact-raw.npz`에 따로 쓴다. 관측에서 촉각을 고르지 않은 시점도 들어 있으므로 정책에는 제공하지 않는다. M3L은 요청된 22 ms 단위 촉각 배열을 사용한다.
+기본 출력은 `runs` 아래의 독립된 하위 폴더다. JSON 요청·응답은 `session.jsonl`, 요청한 배열은 `observation_NNNN.npz`에 저장한다. 정상 종료 시 각 환경은 `contact-raw.npz`에 최초 시점부터의 `tick`, `time_s`, `force_N[시각,2,77,3]`, `rate_hz`, `kind`, `width`를 따로 쓴다. 묻지 않았던 구간까지 담으므로 평가 호스트가 이 파일을 정책에서 격리한다. 이 파일의 힘은 77점으로 나눈 직후의 값이다. 물체명이나 정답은 담지 않는다.
 
-내부 호환 도구 `run.sh api`의 각도 격자는 벤치마크 공개 진입점과 기본값이 다르다. 재현할 때는 `benchmark.sh` 또는 `skillbook.Benchmark`를 사용한다.
+공개 진입점은 `benchmark.sh`와 `skillbook.Benchmark`다. 기존 자료 검산에 필요한 내부 보관 도구에는 예전 격자·손 전체 합력·광학 모사 코드가 남아 있다. 공개 규격에서는 이를 선택할 수 없다.

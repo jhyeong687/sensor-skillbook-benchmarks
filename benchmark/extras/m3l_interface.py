@@ -10,6 +10,7 @@ from kit.tactile import Buffer,from_m3l
 from kit.skillbook_touch import from_insertion,describe_packet
 from kit.messages import attach_data,parse_alias,stdio
 from m3l_sensors import Extra,NAMES
+from kit.pad_window import PhysicalPads,PadWindow
 from kit.contracts import spec,resolve,enforce
 from m3l_physical import Taxels
 NATIVE=('look_left','feel_contact')
@@ -36,20 +37,36 @@ class Session:
         self.e=create(ID if group=='id' else OOD);self.b=self.e.unwrapped
         x=reset(self.e,seed)
         self.start=float(self.b.mj_data.time);self.dt=(self.b.skip_frame+1)*float(self.b.sim.opt.timestep)
-        self.window=Buffer('M3L original touch_grid, symlog off',32,1./self.dt,
-                            '6,32,32 = Rxyz,Lxyz. No symlog.')
-        self.taxels=Taxels(self.b.sim) if self.profile=='seven' else None
-        self.tiles=Buffer('M3L pad box resultants',32,1./self.dt,'side,row,column,axis') if self.taxels else None
-        if self.taxels is None and self.fmt in ('pad_grid','skillbook77'):raise ValueError('physical tactile formats require seven profile')
-        self.extra=Extra(self.b) if profile=='seven' else None
+        if self.contract:
+            self.tactile_window=PadWindow('insertion',archive=self.directory is not None)
+            self.pad_reader=PhysicalPads(self.b.sim,'insertion')
+            self._tap(0,self.b.mj_data)
+            self.extra=Extra(self.b,tap=self._tap)
+        else:
+            self.window=Buffer('M3L original touch_grid, symlog off',32,1./self.dt,
+                               '6,32,32 = Rxyz,Lxyz. No symlog.')
+            self.taxels=Taxels(self.b.sim) if self.profile=='seven' else None
+            self.tiles=Buffer('M3L pad box resultants',32,1./self.dt,'side,row,column,axis') if self.taxels else None
+            if self.taxels is None and self.fmt in ('pad_grid','skillbook77'):raise ValueError('physical tactile formats require seven profile')
+            self.extra=Extra(self.b) if profile=='seven' else None
         self.record(x)
+    def _tap(self,tick,data):
+        if abs(float(data.time)-self.start-tick*.002)>1e-7:
+            raise RuntimeError('Unexpected substep clock')
+        self.tactile_window.append(tick,self.pad_reader.read(data))
     def __enter__(self):return self
     def close(self):
         if self.extra is not None:self.extra.close()
         close(self.e)
+        if self.contract:self.tactile_window.save(self.directory)
     def __exit__(self,*a):self.close()
     def record(self,x):
-        raw=x['tactile'];self.t=round(self.step*self.dt,8)
+        self.t=round(self.step*self.dt,8)
+        if self.contract:
+            if abs(self.b.mj_data.time-self.start-self.t)>1e-6:raise RuntimeError('M3L control clock mismatch')
+            self.tactile_window.check(self.t)
+            return
+        raw=x['tactile']
         # Preserve native values as supplied. The independent site-force audit
         # of the accompanying three trajectories tests side and axis conventions.
         assert abs(self.b.mj_data.time-self.start-self.t)<1e-6
@@ -63,18 +80,19 @@ class Session:
         if getattr(self,'contract',False):enforce(r,self.pinned,self.names)
         if self.finished:raise ValueError('Episode ended')
         if self.id==0 and op!='begin':raise ValueError('Begin first')
-        if self.done and op not in ('finish','give_up'):raise ValueError('Simulator terminated. Use finish')
+        if self.done and op not in ('finish','give_up') and not (self.contract and op=='observe'):raise ValueError('Simulator terminated. Use finish')
         if 'kit' in r and not(self.mode=='B' and op=='begin'):raise ValueError('Select an optional kit only at B begin')
         if 'touch' in r and (self.mode not in ('C','E') or not isinstance(r['touch'],dict) or
                not (op=='observe' and r.get('name')=='feel_contact' or op=='move' and 'feel_contact' in r.get('observe_after',()))):
             raise ValueError('Specify touch settings only with a C or E tactile request')
-        opts=dict(format=self.fmt);opts.update(r.get('touch',{}))
-        points=opts['format']=='skillbook77'
-        tile_mode=points or opts['format']=='pad_grid'
-        if tile_mode:
-            if self.tiles is None:raise ValueError('physical tactile formats require seven profile')
-            opts['format']='raw' if points else 'map'
-        self.window.options(opts)
+        if not self.contract:
+            opts=dict(format=self.fmt);opts.update(r.get('touch',{}))
+            points=opts['format']=='skillbook77'
+            tile_mode=points or opts['format']=='pad_grid'
+            if tile_mode:
+                if self.tiles is None:raise ValueError('physical tactile formats require seven profile')
+                opts['format']='raw' if points else 'map'
+            self.window.options(opts)
         channels=();past=None;old=None;mode=self.mode
         if op=='begin':
             if self.id:raise ValueError('Already started')
@@ -114,12 +132,15 @@ class Session:
             public.update(mode=mode,channels=list(self.names),instruction='Insert the held peg into its socket.',
             actions='The native M3L absolute normalized xyz action, [-1,1]. 22 ms per command. 300 steps.',
             sample_period_s=self.dt,touch_format=self.fmt,synthetic=True,profile=self.profile,thermal_informative=False)
-            if self.contract:public.update(camera_channels=self.view_sources,contract='3.0.0')
+            if self.contract:public.update(camera_channels=self.view_sources,contract='4.0.0',geometry='stock')
             if mode=='B':public['kit']=list(self.fixed)
         packet={}
         for name in channels:
             if name=='look_left':packet[name]=dict(value=rgb(self.e),t_s=self.t,units='rgb8',source='native camera 0')
             elif name=='feel_contact':
+                if self.contract:
+                    packet[name]=self.tactile_window.packet(self.t)
+                    continue
                 target=self.tiles if tile_mode else self.window
                 packet[name]=target.packet(self.t if past is None else past,self.t,**opts)
                 if points:describe_packet(packet[name],'insertion')

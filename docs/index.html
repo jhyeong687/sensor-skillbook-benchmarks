@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="LIBERO의 로봇 조작 과제를 그대로 두고 카메라와 촉각, 열화상, 소리를 더했습니다. 저장된 시연과 3D 배치도로 일곱 입력을 확인하세요.">
+<meta name="description" content="공개 로봇 조작 과제에 카메라와 손끝 패드, 열화상, 소리를 연결했습니다. 저장된 시연과 3D 배치도로 일곱 입력을 확인하세요.">
 <link rel="icon" href="data:,">
 <title>When a Robot Needs to Sense · 벤치마크 세팅</title>
-<link rel="stylesheet" href="setup.css?v=3">
-<script src="data/rig-models.js?v=3" defer></script>
-<script src="setup.js?v=3" defer></script>
-<script src="setup-rig.js?v=3" defer></script>
+<link rel="stylesheet" href="setup.css?v=4">
+<link rel="stylesheet" href="pads.css?v=4">
+<script src="data/rig-models.js?v=4" defer></script>
+<script src="setup.js?v=4" defer></script>
+<script src="setup-rig.js?v=4" defer></script>
 </head>
 <body>
 <a href="#streams" class="skip">일곱 입력으로 바로 가기</a>
@@ -28,8 +29,8 @@
  <section class="wrap intro" aria-labelledby="main-title">
   <h1 id="main-title"><span lang="en">When a Robot <em>Needs to Sense</em></span><small>벤치마크 세팅</small></h1>
   <p>로봇은 언제 어떤 감각을 써야 할까요?</p>
-  <p>같은 과제에서 센서 선택을 비교할 수 있게 공개 벤치마크 LIBERO에 일곱 입력을 연결했습니다.</p>
-  <div class="primary"><a class="solid" href="#streams">시연 보기 <span aria-hidden="true">↓</span></a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v3.0.0/Bench-Kit.zip">실행 키트 받기 <span aria-hidden="true">↓</span></a></div>
+  <p>감각을 고르는 시점을 비교하려고 공개 로봇 조작 벤치마크 LIBERO에 일곱 입력을 연결했습니다.</p>
+  <div class="primary"><a class="solid" href="#streams">시연 보기 <span aria-hidden="true">↓</span></a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v4.0.0/Bench-Kit.zip">실행 키트 받기 <span aria-hidden="true">↓</span></a></div>
  </section>
  <section class="wrap gallery" aria-label="대표 장면">
   <div class="reels">
@@ -38,7 +39,7 @@
     <span class="kicker">LIBERO</span><h2>접시 밀기 <span>↘</span></h2><p>손가락 옆면으로 미는 동작</p>
    </a>
    <a href="?scene=Heat&amp;contact=1#streams" data-scene="Heat">
-    <div class="turn"><video muted autoplay loop playsinline preload="none" aria-hidden="true" poster="media/turntables/Heat.jpg?v=3" data-film="Heat"></video></div>
+    <div class="turn"><video muted autoplay loop playsinline preload="none" aria-hidden="true" poster="media/turntables/Heat.jpg?v=4" data-film="Heat"></video></div>
     <span class="kicker">온도 대조</span><h2>따뜻한 그릇 찾기 <span>↘</span></h2><p>같은 배치에서 온도만 바꾼 장면</p>
    </a>
    <a href="?scene=20101&amp;contact=1#streams" data-scene="20101">
@@ -58,9 +59,15 @@
     <h2 id="streamTitle">한 동작, <em>일곱 가지 입력</em></h2>
     <label class="picker"><span class="sr">시연 선택</span><select id="clip"></select></label>
    </div>
-   <p class="subtitle" id="reason">손끝 패드에 힘이 없어도 손가락 옆면은 접시를 밀 수 있습니다.</p>
+   <p class="subtitle" id="reason">그릇을 집을 때 손목 영상과 양쪽 패드에 힘이 걸리는 순간을 비교해 보세요.</p>
    <div class="viewer" id="viewer" aria-busy="true">
     <div class="media">
+     <div class="condition">
+      <div class="switch" role="group" id="geometries" aria-label="같은 명령의 충돌 형상 선택">
+       <button data-geo="fitted" type="button" aria-pressed="true">보정 형상</button><button data-geo="stock" type="button" aria-pressed="false">원본 형상</button>
+      </div>
+      <span id="geoNote">같은 명령 · 다른 접촉</span>
+     </div>
      <div class="quad" id="quad">
       <video id="video" playsinline muted preload="metadata" loop aria-label="같은 시점의 외부 영상 두 개, 손목 영상, 깊이"></video>
       <canvas id="dots" width="1000" height="1000" aria-hidden="true"></canvas>
@@ -69,19 +76,39 @@
       <div class="loading" id="loading" role="status">장면을 불러오는 중</div>
      </div>
      <div class="camline">
-      <label><input type="checkbox" id="markers" checked>접촉 위치</label>
-      <span id="depth">깊이 70–2,000 mm</span>
+      <label><input type="checkbox" id="markers" checked>영상 속 접촉</label>
+      <span id="videoTime"></span><span id="depth">깊이 70–2,000 mm</span>
+     </div>
+     <div class="strip">
+      <div class="stripHead"><span>패드 합력 <small>N</small></span><span class="channelsKey"><i></i>왼쪽<i></i>오른쪽</span><button type="button" id="pulse" hidden>짧은 접촉 보기</button></div>
+      <div class="graph" id="history"><canvas width="1450" height="170" id="trace" aria-hidden="true"></canvas><i id="cursor"></i></div>
      </div>
     </div>
     <div class="channels">
      <article class="touch" aria-labelledby="touchName">
       <div class="channelHead">
-       <h3 id="touchName"><b>5</b>촉각</h3>
-       <div class="switch" role="group" aria-label="촉각 표시 방식" id="touchPick"></div>
+       <h3 id="touchName"><b>5</b>손끝 촉각</h3>
+       <div class="padTools">
+        <div class="switch" role="group" aria-label="패드 시점" id="touchPick">
+         <button type="button" data-view="front" aria-pressed="true">정면</button>
+         <button type="button" data-view="tilt" aria-pressed="false">3D</button>
+        </div>
+        <label><input type="checkbox" id="vectors" checked>힘 벡터</label>
+       </div>
       </div>
-      <div id="pads" class="pads" aria-label="측정 위치별 접촉력"></div>
-      <div class="scale" id="scale"><span id="scaleName">Z축 힘</span><i></i><span id="scaleEnd"></span></div>
-      <div class="explain"><span id="touchHelp"></span><span id="sensorTime"></span></div>
+      <div id="pads" class="pads" aria-label="좌우 77점의 힘"></div>
+      <div class="scale" id="scale"><span>점당 Z축 힘</span><span class="ruler"><i></i><span>−10</span><span>−1</span><span>0</span><span>1</span><span>10</span></span><span>N</span></div>
+      <div id="pointInfo">
+       <button id="follow" type="button" title="힘이 가장 큰 점 따라가기" aria-pressed="true">최대점</button>
+       <output id="siteID">점 선택</output>
+       <span id="xyz"><span>X <b>–</b></span><span>Y <b>–</b></span><span>Z <b>–</b></span> N</span>
+      </div>
+      <div class="explain"><span id="touchHelp"></span></div>
+      <div class="sampleNav">
+       <button id="previous" type="button" disabled aria-label="이전 촉각 표본">−10 ms</button>
+       <span id="sensorTime"></span>
+       <button id="next" type="button" disabled aria-label="다음 촉각 표본">+10 ms</button>
+      </div>
      </article>
      <div class="signals">
       <article class="thermal">
@@ -98,12 +125,13 @@
     </div>
     <div class="transport">
      <button type="button" id="play" class="play" aria-label="재생" disabled>재생</button>
+     <select id="speed" aria-label="재생 속도" disabled><option value="0.2">0.2×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select>
      <input id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="시연 시점" disabled>
      <output id="clock">0.00초</output>
      <button type="button" id="jump" disabled>접촉 순간</button>
     </div>
    </div>
-   <div class="under"><span id="note">원은 영상 시점의 접촉 위치입니다. 합성 열화상과 소리를 사용합니다.</span><a href="tactile-method.html#force">힘을 읽는 방법 <span>↗</span></a></div>
+   <div class="under"><span id="note">저장된 시연입니다. 열화상과 소리는 합성 신호입니다.</span><a href="tactile-method.html#force">힘을 읽는 방법 <span>↗</span></a></div>
   </div>
  </section>
  <section class="wrap mount" id="tour" aria-labelledby="mountTitle">
@@ -117,7 +145,7 @@
   </div>
   <div class="mountbox">
    <div class="stage" id="stage">
-    <img id="poster" src="figures/models/PandaGrip.webp" alt="Panda 집게와 안쪽 패드의 장착 위치" loading="lazy">
+    <img id="poster" src="figures/models/PandaGrip.webp?v=4" alt="Panda 집게와 안쪽 패드의 장착 위치" loading="lazy">
     <video id="fallback" muted loop playsinline hidden></video>
     <canvas id="model" aria-label="센서 배치도. 방향키로 회전하고 Home 키로 처음 자세로 돌아갑니다." tabindex="0" hidden></canvas>
     <svg id="leaders" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
@@ -127,16 +155,23 @@
    <div class="placement">
     <label class="picker compact" id="mountChooser" hidden><span class="sr">배치도 장면</span><select id="rigScene"></select></label>
     <div id="mountWords"></div>
-    <a class="download" href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v3.0.0/Sensor-Scenes.zip">Blender · GLB 원본 받기 <span>↓</span></a>
+    <a class="download" href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v4.0.0/Sensor-Scenes.zip">Blender · GLB 원본 받기 <span>↓</span></a>
    </div>
   </div>
  </section>
  <section class="wrap rationale" id="selection">
   <details>
+    <summary>짧은 접촉은 어떻게 남기나요?</summary>
+    <p>로봇이 한 번 움직이는 사이에도 힘이 생겼다가 사라집니다. 새 키트에서는 촉각을 요청하면 직전 동작의 힘을 2 ms 간격으로 모두 보냅니다. Panda는 25개, 핀 삽입 집게는 11개 시점입니다. 정책이 다음 동작을 정할 수 있는 시점은 각각 50 ms와 22 ms마다 돌아옵니다.</p>
+    <p>이 페이지는 예전에 저장한 Panda 10 ms, 핀 삽입 22 ms 간격의 기록을 보여 줍니다. 중간 시각에 영상이 없으면 직전 영상을 유지하고 원은 숨깁니다.</p>
+    <a href="?scene=Heat&amp;tick=421#streams">4.21초에만 두드러지는 접촉 보기 ↗</a>
+  </details>
+  <details>
     <summary>왜 LIBERO에서 이 과제들을 골랐나요?</summary>
-    <p>기존 SO-ARM 실험은 한 로봇의 구조에 맞춰 설계했습니다. 이번엔 다른 연구자도 같은 동작에서 센서 조합을 바꿔 볼 수 있도록 공개 과제와 시연이 있는 LIBERO를 택했습니다. 원본 물체와 성공 조건을 유지합니다.</p>
+    <p>기존 센서 스킬북은 실제 로봇으로 옮기기 위해 SO-ARM에 맞췄습니다. 이번에는 다른 연구자도 같은 물체와 목표에서 센서를 선택할 수 있도록 로봇 조작 과제와 시연을 공개한 LIBERO를 택했습니다.</p>
     <p>대표 12개 과제에는 집기, 밀기, 당기기, 누르기와 연속 동작이 들어 있습니다. 가까운 물체와 가려진 물체, 손끝과 손바닥처럼 필요한 시점과 접촉 부위가 달라집니다. 같은 그릇을 앞·가운데·뒤에서 옮기는 3개는 위치만으로 구분하는 대조 과제입니다.</p>
-    <a href="tasks.html">과제별 시연 모음 · 보관본 ↗</a>
+    <p>기본 설정에서는 손이 물체에 닿는 충돌 형상을 겉모양에 맞췄습니다. 목표와 판정식은 같아도 접촉이 달라져 동작 결과가 달라질 수 있습니다. 공개 시연의 원래 조건이 필요하면 원본 형상을 선택하세요.</p>
+    <a href="tactile-method.html#geometry">네 물체의 충돌 단면 비교 ↗</a>　<a href="tasks.html">원본 시연 보관함 ↗</a>
   </details>
   <details>
     <summary>온도 대조, M3L, 실험대는 무엇이 다른가요?</summary>
@@ -154,8 +189,8 @@ bash benchmark.sh info Heat --mode B</code></pre>
  </section>
 </main>
 <footer class="wrap">
- <span>Sensor Skillbook · 벤치마크 v3.0</span>
- <nav aria-label="자료"><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v3.0.0">다운로드</a><a href="readings/rig.json">장착 좌표</a><a href="tactile-method.html">설계 근거와 논문</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks">GitHub ↗</a></nav>
+ <span>Sensor Skillbook · 벤치마크 v4.0</span>
+ <nav aria-label="자료"><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v4.0.0">다운로드</a><a href="readings/rig.json">장착 좌표</a><a href="tactile-method.html">설계 근거와 논문</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks">GitHub ↗</a></nav>
 </footer>
 </body>
 </html>

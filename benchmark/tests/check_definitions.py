@@ -1,4 +1,4 @@
-"""Static check of original definitions and the optional secondary collision model."""
+"""Static check of original definitions and the registered hand collision model."""
 import sys,json,gc,re
 from pathlib import Path
 import numpy as np
@@ -11,7 +11,7 @@ from kit.lab.plant import scenario
 from kit.alignment import local_model
 from kit.contact_mount import instrument
 from kit.fitted_geometry import fitted,assert_unchanged
-from kit.wrench import GripperResultants
+from kit.pad_window import PhysicalPads
 
 
 def conditions_match():
@@ -49,6 +49,35 @@ def conditions_match():
     print('Lab: target permutation does not change the initial reaction parameters')
 
 
+def check_lab_parts():
+    """Attach copies of the actual vial assets to an XML fixture. No MjData."""
+    from copy import deepcopy
+    from xml.etree import ElementTree as ET
+    with np.load(HERE/'reference/stock_contact/traces/task_000_demo_00.npz',allow_pickle=False) as z:
+        root=ET.fromstring(local_model(str(z['xml'])))
+    src=HERE/'kit/lab/sample_cell.xml'
+    vial=ET.parse(src)
+    for node in vial.find('asset'):
+        if node.get('file'):
+            node.set('file',str((src.parent/node.get('file')).resolve()))
+        root.find('asset').append(node)
+    owners=['sample_cell_1_main','sample_cell_2_main']
+    for n,name in enumerate(owners):
+        body=deepcopy(vial.find(".//body[@name='object']"))
+        body.set('name',name)
+        for geom in body.findall('geom'):
+            geom.set('name',name+'_'+geom.get('name'))
+        root.find('worldbody').append(body)
+    original=ET.tostring(root,encoding='unicode')
+    cooked,stats=fitted(original)
+    assert set(owners)<=stats['bodies'].keys()
+    a=mj.MjModel.from_xml_string(original)
+    b=mj.MjModel.from_xml_string(instrument(cooked))
+    assert_unchanged(a,b)
+    PhysicalPads(b)
+    print('Lab: both vial surfaces registered in a static fixture')
+
+
 def check_fitted():
     done=[]
     for p in sorted((HERE/'reference/stock_contact/traces').glob('task_*_demo_00.npz')):
@@ -57,21 +86,22 @@ def check_fitted():
         raw=mj.MjModel.from_xml_string(xml)
         candidate,stats=fitted(xml)
         model=mj.MjModel.from_xml_string(instrument(candidate))
-        assert model.nsite==raw.nsite+4
+        assert model.nsite==raw.nsite+2
         assert_unchanged(raw,model)
-        GripperResultants(model,mounted=True)
+        PhysicalPads(model)
         done.append((p.stem,stats['colliders']))
         del model,raw
         if len(done)%15==0:
             gc.collect()
             print(len(done),'fitted variants checked',flush=True)
     assert len(done)==130
-    print('130 optional variants statically compiled. No environment, data or actions.')
+    print('130 registered variants statically compiled. No environment, data or actions.')
 
 
 if __name__=='__main__':
     if not __debug__:
         sys.exit('Run without -O')
     conditions_match()
+    check_lab_parts()
     if sys.argv[1:]==['--fitted']:
         check_fitted()
