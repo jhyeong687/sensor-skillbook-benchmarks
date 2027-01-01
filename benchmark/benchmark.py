@@ -1,6 +1,7 @@
 """Explicit entry point for the benchmark. Listing never imports MuJoCo."""
 import json,os,sys,argparse
 from pathlib import Path
+from kit.contracts import resolve as resolve_contract
 root=Path(__file__).resolve().parent
 def load(name):return json.loads((root/name).read_text(encoding='utf-8'))
 def resolve(key):
@@ -20,7 +21,8 @@ def main():
         arg.add_argument('--mode',choices=list('ABCE'),default='A')
         arg.add_argument('--geometry',choices=['stock','fitted'],default='stock')
         arg.add_argument('--seed',type=int);arg.add_argument('--goal',type=int);arg.add_argument('--endpoint',type=int)
-        arg.add_argument('--tactile',choices=['skillbook77','pad_grid'],default='skillbook77')
+        arg.add_argument('--tactile',choices=['auto',*load('benchmark.json')['touch_formats']],default='auto')
+        arg.add_argument('--fixed',help='B 모드의 고정 센서 목록. 쉼표로 구분')
         arg.add_argument('--out',type=Path)
     a=parser.parse_args()
     ko=load('kit/task_korean.json')
@@ -30,11 +32,17 @@ def main():
                 print('%3d  %-3s  %s'%(obj['idx'],obj['code'] or '—',obj['ko']))
         return
     group,row=resolve(a.task)
-    profile=load('benchmark.json')['profiles'][group]
+    config=load('benchmark.json')
+    profile=config['profiles'][group]
+    try:
+        a.tactile,fixed=resolve_contract(config,group,a.mode,a.geometry,a.tactile,a.fixed)
+    except ValueError as e:parser.error(str(e))
     k='m3l-api' if group=='M3L' else 'api'
-    args=['bash','run.sh',k,'--mode',a.mode,'--format',a.tactile]
-    cfg={'profile':group,'mode':a.mode,'sensors':load('benchmark.json')['channels'],'detail':profile}
-    cfg['tactile']=load('benchmark.json')['touch_formats'][a.tactile]
+    args=['bash','run.sh',k,'--contract','--mode',a.mode,'--format',a.tactile]
+    if a.mode=='B':args+=['--fixed',','.join(fixed)]
+    cfg={'version':config['version'],'profile':group,'mode':a.mode,'sensors':config['channels'],'detail':profile,
+         'tactile':config['touch_formats'][a.tactile],'geometry':a.geometry,'access':config['access']}
+    if a.mode=='B':cfg['fixed']=list(fixed)
     if group=='M3L':
         if a.geometry!='stock' or any(v is not None for v in (a.layout,a.demo,a.goal,a.endpoint)):
             parser.error('M3L에는 원본 집게와 --seed만 사용합니다.')

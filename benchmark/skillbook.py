@@ -4,20 +4,22 @@ Use reset explicitly to create the selected environment. No policy, training,
 automatic episode sweep or reward loop is launched by this module.
 """
 from pathlib import Path
+from kit.contracts import resolve as resolve_contract
 import json, math, os, subprocess
 root=Path(__file__).resolve().parent
 def _read(f):return json.loads((root/f).read_text(encoding='utf-8'))
 def list_tasks(selected=False):
     """Return the ordered LIBERO manifest. The stable key is (suite,task)."""
     return [r for r in _read('catalog.json') if not selected or r['code']]
-def describe(task='O1',*,tactile='skillbook77'):
+def describe(task='O1',*,tactile='auto',mode='A',geometry='stock',fixed=None):
     """Return a copy of the specification. Task metadata is not an observation."""
     label=str(task)
     alias={'heat':'Heat','lab':'lab','m3l':'M3L'}
     group=alias.get(label.lower(),'LIBERO')
     spec=_read('benchmark.json')
     out={'version':spec['version'],'name':group,'profile':spec['profiles'][group],'channels':spec['sensor_schema']}
-    if tactile not in spec['touch_formats']:raise ValueError('tactile')
+    tactile,selected=resolve_contract(spec,group,mode,geometry,tactile,fixed)
+    out.update(mode=mode,geometry=geometry,fixed=list(selected),access=spec['access'])
     out['channels']['feel_contact']=spec['touch_formats'][tactile]
     if group=='LIBERO':
         choices=[r for r in list_tasks() if str(r['id'])==label or r['code']==label.upper() or r['task']==label]
@@ -28,13 +30,15 @@ class Benchmark:
     """One selected environment, no simulation until reset. The policy consumes
     the returned observations. Keep this object and its constructor arguments host-side.
     """
-    def __init__(self,task='O1',*,mode='A',geometry='stock',layout=None,demo=None,seed=None,goal=None,endpoint=None,output=None,tactile='skillbook77'):
-        self.spec=describe(task,tactile=tactile)
+    def __init__(self,task='O1',*,mode='A',geometry='stock',layout=None,demo=None,seed=None,goal=None,endpoint=None,output=None,tactile='auto',fixed=None):
+        self.spec=describe(task,tactile=tactile,mode=mode,geometry=geometry,fixed=fixed)
+        tactile=self.spec['channels']['feel_contact']['format']
         self.task=str(task)
         self.mode=mode
         if mode not in ('A','B','C','E'):raise ValueError('mode')
         if geometry not in self.spec['profile']['geometry']:raise ValueError('geometry')
         self.args=['bash',str(root/'benchmark.sh'),'open',self.task,'--mode',mode,'--geometry',geometry,'--tactile',tactile]
+        if mode=='B':self.args+=['--fixed',','.join(self.spec['fixed'])]
         for k,v in dict(layout=layout,demo=demo,seed=seed,goal=goal,endpoint=endpoint).items():
             if v is not None:
                 if type(v)!=int:raise ValueError(k)
@@ -69,9 +73,22 @@ class Benchmark:
         if set(reply['sensors'])!=set(packet):raise ValueError('Incomplete packet')
         for name,x in packet.items():
             data=reply['sensors'][name];contract=self.spec['channels'][name]
-            if name=='feel_contact' and (data.get('format')!=contract['format'] or data.get('units')!='N'):
+            if name=='feel_contact' and (data.get('format')!=contract['format'] or data.get('units')!=contract['unit']):
                 raise ValueError('Tactile unit or representation mismatch')
-            if data['t_s']>t+1e-7 or data['age_s']<0:raise ValueError('Observation clock')
+            if data['t_s']>t+1e-7 or data['age_s']<0 or abs(data['age_s']+data['t_s']-t)>1e-6:
+                raise ValueError('Observation clock')
+            if name=='feel_contact':
+                if data.get('select')!=contract['selector'] or data.get('sample_times_s')!=[data['t_s']]:
+                    raise ValueError('Tactile sample identity')
+                if contract['format']=='optical':
+                    mask=data.get('valid')
+                    if not isinstance(mask,list) or len(mask)!=2 or not all(type(v) is bool for v in mask):
+                        raise ValueError('Missing optical validity')
+                    if np.any(x[~np.asarray(mask)]):raise ValueError('Invalid optical payload')
+                if contract['selector']=='trailing_joint_medoid':
+                    if abs(data['window_end_s']-t)>1.e-6 or data['age_s']>.040001 or data['local_window_samples']!=(1 if t==0 else 5):
+                        raise ValueError('Invalid force window')
+                elif data['age_s']>1.e-6:raise ValueError('Stale tactile sample')
             expected=contract['shape']
             if isinstance(expected,str):
                 expected=self.spec['profile']['rgb_shapes'][name] if name.startswith('look_') else self.spec['profile']['depth_shape']
@@ -80,6 +97,11 @@ class Benchmark:
             if not np.isfinite(x).all():raise ValueError('Non-finite sensor value')
         if self.mode=='A' and q['op'] in ('begin','move') and set(packet)!=set(self.spec['channels']):
             raise ValueError('Missing sensor in all-channel mode')
+        if self.mode=='B' and q['op'] in ('begin','move') and set(packet)!=set(self.spec['fixed']):
+            raise ValueError('Unexpected channels in fixed mode')
+        if self.mode in ('C','E'):
+            expected={q['name']} if q['op']=='observe' else set(q.get('observe_after',()))
+            if set(packet)!=expected:raise ValueError('Unexpected requested channels')
         data={'proprio':reply['proprio'],**packet}
         if 'instruction' in reply:data['instruction']=reply['instruction']
         meta={k:v for k,v in reply.items() if k in ('id','simulation_s','sensors','raw_bytes','terminated','success','steps','command')}
@@ -100,7 +122,7 @@ class Benchmark:
     def observe(self,name,*,move_id=None):
         if self.mode not in ('C','E') or name not in self.spec['channels']:raise ValueError('Select C or E and a declared channel')
         q={'op':'observe','name':name}
-        if move_id is not None:q['move_id']=int(move_id)
+        if move_id is not None:raise ValueError('v3 only exposes the current interval')
         return self._request(q)
     def finish(self,estimate=None,*,give_up=False):
         q={'op':'give_up' if give_up else 'finish'}

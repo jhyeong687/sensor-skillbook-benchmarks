@@ -1,15 +1,17 @@
-"""Optional simulator-only tactile observation from three rigid gripper links.
+"""Contact-only simulated tactile observation from three rigid gripper links.
 
 Fingers include both housing and inner pad. Hand includes base collisions.
-The packet contains sums of contact forces and torques, including mutual contacts.
+The internal accumulator includes force, moment and mutual contacts. The v3 link packet exposes only force.
 No object ids, geometry names, target state, reward, event truth or split IDs.
 This is not an uncompensated force-torque transducer or a pressure image.
 """
 import mujoco as mj,numpy as np
 from .tactile import Buffer
 from .config import TAC
+from .contact_mount import mount_bases,palm_residual
 class GripperResultants(Buffer):
-    def __init__(self,m):
+    def __init__(self,m,mounted=False):
+        self.mounted=mounted;self.last_wrist=None
         super().__init__('Panda contact-only link resultants',1,100,'link[L,R,hand],Fx,Fy,Fz,Tx,Ty,Tz')
         self.pads=[m.geom(z).id for z in TAC['anchors']]
         self.base=m.geom('gripper0_hand_collision').id
@@ -35,6 +37,9 @@ class GripperResultants(Buffer):
             n=n/np.linalg.norm(n);v=u-(u@n)*n;v=v/np.linalg.norm(v)
             rot.append(np.column_stack([v,np.cross(n,v),n]))
         rot.append(d.xmat[self.hand].reshape(3,3))
+        if self.mounted:
+            rot=mount_bases(d,origins[:2],rot)
+            wrist=np.zeros(3)
         field=np.zeros((3,6));tmp=np.empty(6)
         # Wrenches include pad-to-pad contacts. The diagnostic partner split
         # below is never used as an observation or to weight the packet.
@@ -46,6 +51,10 @@ class GripperResultants(Buffer):
             if a<0 and b<0:continue
             mj.mj_contactForce(m,d,i,tmp)
             axes=c.frame.reshape(3,3).T;f=axes@tmp[:3];torque=axes@tmp[3:]
+            # A wrist section sees only forces crossing the gripper boundary.
+            # Opposed finger-finger contacts are internal and cancel at the wrist.
+            if self.mounted and (a<0)!=(b<0):
+                wrist+=f if a<0 else -f
             for hand,other,sign in [(a,c.geom2,-1.),(b,c.geom1,1.)]:
                 if hand<0:continue
                 R=rot[hand].T
@@ -53,6 +62,13 @@ class GripperResultants(Buffer):
                 field[hand]+=reading
                 if diagnostic and not m.body(m.geom_bodyid[other]).name.startswith(('robot','gripper')):
                     outside[hand]+=reading
+        if self.mounted:
+            self.last_wrist=rot[2].T@wrist
+            palm=palm_residual(self.last_wrist,field[:2,:3],rot)
+            # This direct sum is an internal consistency check only.
+            if not np.allclose(palm,field[2,:3],atol=1.e-7,rtol=1.e-9):
+                raise ValueError('Inconsistent force balance across the three sections')
+            field[2,:3]=np.where(abs(palm)<1.e-10,0.,palm)
         if not diagnostic:return field
         # Cross-check using the engine's post-constraint external wrench.
         # These LIBERO scenes have no user-applied body forces or equalities

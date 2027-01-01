@@ -17,10 +17,17 @@ class PadForces(Buffer):
         return x
 def record(episode,tick,grid):
     pairs=extract(grid.m,grid.d,episode.surface.ids)
-    episode.surface.record(tick,pairs)
+    if not getattr(episode,'contract',False) or episode.touch_format=='optical':
+        episode.surface.record(tick,pairs)
     episode.pad_force.record(tick,pairs)
     episode.wrench.push(tick,grid)
+    archive=getattr(episode,'contact_archive',None)
+    if archive is not None:archive.add(episode.wrench,episode.pad_force)
 def choose(observer,r,options):
-    if options.get('format')=='pad_force':
+    from .contact_readout import ContactReadout
+    kind=options.get('format')
+    if kind in ('link_force','optical') or (kind=='pad_force' and getattr(r,'contract',False)):
+        return ContactReadout(r,kind),options
+    if kind=='pad_force':
         return r.pad_force,{**options,'format':'raw'}
     return grid_select(observer,r,options)

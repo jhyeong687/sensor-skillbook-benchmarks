@@ -1,0 +1,40 @@
+{
+ "code": "Heat",
+ "frames": 235,
+ "min_box_mm": {
+  "robot": 166.50858891518442,
+  "scene": 0.0
+ },
+ "closest": {
+  "A ": [
+   217.8895395248089,
+   3,
+   "robot0_g24_vis",
+   "A face"
+  ],
+  "ir ": [
+   166.50858891518442,
+   2,
+   "robot0_g24_vis",
+   "ir face"
+  ],
+  "REVIEW": [
+   270.59363203453495,
+   3,
+   "robot0_g24_vis",
+   "REVIEW upper clamp"
+  ],
+  "Omnidirectional microphone": [
+   339.47765842240176,
+   216,
+   "gripper0_hand_visual",
+   "Omnidirectional microphone"
+  ]
+ },
+ "n_fixed": 91,
+ "broad": {
+  "scene": 235
+ },
+ "intersections": {},
+ "details": []
+}

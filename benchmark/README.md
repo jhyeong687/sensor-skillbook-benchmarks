@@ -1,44 +1,50 @@
 # When a Robot Needs to Sense
-## 센서 스킬북 · 시뮬레이션 벤치마크 2.0
+## 센서 스킬북 · 시뮬레이션 벤치마크 3.0
 
-공개 조작 과제의 로봇과 성공 조건을 유지하면서 일곱 가지 관측을 같은 형식으로 요청할 수 있는 환경이다. 언어 지시와 로봇 고유 상태는 일곱 입력과 별도로 제공한다. 로봇이 받은 관측과 판정에만 쓰는 정보는 분리한다.
+공개 과제에서 같은 시작 상태와 성공 조건을 유지하며 어떤 센서 정보를 받을지 선택한다. 7개 관측은 외부 영상 두 개, 손목 영상, 손목 깊이, 촉각, 열화상, 소리다. 언어 지시와 로봇의 고유 상태는 별도다.
 
-[한국어 과제 목록](tasks.ko.csv) · [과제별 파일과 초기 조건](catalog.json) · [환경 규격](benchmark.json) · [센서 배치](kit/rig.json) · [입출력 설명](INTERFACE.ko.md) · [저장된 시연과 3D 배치도](https://jhyeong687.github.io/sensor-skillbook-benchmarks/)
+[프로젝트 페이지](https://jhyeong687.github.io/sensor-skillbook-benchmarks/) · [선행 연구와 설계 근거](DESIGN.ko.md) · [한국어 과제 목록](tasks.ko.csv) · [과제별 시작 조건](catalog.json) · [환경 규격](benchmark.json) · [센서 배치](kit/rig.json) · [입출력 설명](INTERFACE.ko.md)
 
-### 이번 버전에서 달라진 점
+### 우선 설정만 확인하기
 
-기본 `feel_contact`는 왼쪽·오른쪽 패드의 77점마다 Fx, Fy, Fz를 뉴턴으로 담는다. [기존 스킬북](https://jhyeong687.github.io/so101-sensing-cost/bench.html)의 점 배치와 세 이웃 분배식을 유지하고 각 집게 크기에 맞췄다. Panda는 접촉 중점, M3L은 충돌 칸 중심을 쓴다. 여러 점이 같은 접촉에서 유래할 수 있다. 각 점이 독립된 실물 센서라는 뜻은 아니다.
-
-[촉각 설정 근거와 계산 예시](TACTILE.ko.md) · [수프 캔을 쥔 순간](https://jhyeong687.github.io/sensor-skillbook-benchmarks/?scene=O1&contact=1#streams) · [접촉면 추정과의 차이](https://jhyeong687.github.io/sensor-skillbook-benchmarks/#patches)
-
-| 형식 | 한 시점의 배열 | 바이트 수 | 선택 방법 |
-|---|---|---:|---|
-| `skillbook77` | 2 × 77 × 3 | 1,848 | 기본값 |
-| `pad_grid` | 2 × 32 × 32 × 3 | 24,576 | 1.0과 호환하려면 `--tactile pad_grid` 또는 `Benchmark("O1", tactile="pad_grid")` |
-
-두 형식 모두 float32이며 일곱 입력 중 한 채널이다. 바이트 예산에 영향을 주므로 향후 비교할 때 모든 조건에서 같은 형식을 써야 한다. 기존에 저장한 응답 기록은 당시 형식 그대로다.
-
-### 설정부터 확인하기
-
-Bench-Kit 폴더에서 다음 명령을 사용한다. 목록과 설정 확인은 표준 Python만 사용한다. 시뮬레이터를 시작하거나 학습을 실행하지 않는다.
+아래 명령은 시뮬레이터를 만들지 않는다. 설치 전에도 Python 3으로 사용할 수 있다.
 
 ```bash
 bash benchmark.sh list --selected
-bash benchmark.sh info O1
-bash benchmark.sh info O1 --tactile pad_grid
+bash benchmark.sh info G2
+bash benchmark.sh info G2 --tactile optical
 bash benchmark.sh info S2 --demo 5
-bash benchmark.sh info Heat --layout 3 --goal 1
+bash benchmark.sh info Heat --mode B --layout 3 --goal 1
+bash benchmark.sh info Heat --mode B --fixed look_left,sense_heat,feel_contact,listen
 bash benchmark.sh info lab
 bash benchmark.sh info M3L
 ```
 
-맥에 준비된 폴더에서는 두 Python 환경과 플러그인이 설치되어 있다. 새로 압축을 풀었거나 다른 컴퓨터로 복사한 경우 아래 설치 명령을 사용한다. Python 3.11 또는 uv, C++ 컴파일러와 기본 빌드 도구가 필요하다. 설치 시 고정한 버전의 공개 소스와 의존성을 받는다.
+### 바뀐 입력
+
+- 원본 LIBERO는 사선 `agentview`, 왼쪽 위 보조 영상, 원래 손목 영상을 쓴다. 손목 깊이 범위는 70–2,000 mm다. Heat는 위쪽과 앞 사선을 모두 유지하며, 고정 조합 B에서는 앞 사선을 기본으로 쓴다.
+- Panda는 두 손가락과 손바닥의 접촉 합력을 각각 국소 3축으로 전달한다. 직전 50 ms에서 실제 한 시점을 선택해 대표값과 시각을 함께 보낸다. 짧은 접촉이 사라질 수 있다. 정상 종료 후 호스트의 `contact-raw.npz`에서 선택 전 합력을 확인할 수 있다.
+- M3L은 원래 집게의 충돌 칸과 22 ms 주기를 유지한다. 양쪽 모두 시작할 때 촉각 형식을 하나만 고른다. [촉각의 기하와 계산](TACTILE.ko.md)을 참고한다.
+
+| `--tactile` | 한 번의 배열 | 자료형 | 배열 바이트 | 적용 |
+|---|---|---|---:|---|
+| `link_force` | 3 × 3 | float32 N | 36 | Panda 기본 |
+| `pad_force` | 2 × 3 | float32 N | 24 | Panda의 패드만 |
+| `optical` | 2 × 32 × 32 × 3 | uint8 RGB | 6,144 | Panda 기본 형상, 별도 유효 비트 필수 |
+| `pad_grid` | 2 × 32 × 32 × 3 | float32 N | 24,576 | Panda 투영 또는 M3L 기본 충돌 칸 |
+| `skillbook77` | 2 × 77 × 3 | float32 N | 1,848 | 두 로봇의 이전 스킬북 배열 |
+
+요청 시에는 형식이 바뀌지 않는다. 바이트 수는 배열만 센 값이다. `--tactile auto`는 해당 환경의 기본 설정이다. 2.0과 동일한 조건 전체가 필요하면 [기존 키트](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v2.0.0)를 사용한다.
+
+### 설치
+
+맥 또는 Linux에서 Python 3.11이나 uv로 두 가상환경을 준비한다. 새 설치 시 고정된 버전의 LIBERO 소스와 의존성을 받는다. 공개 진입점은 예전 각도 격자용 C++ 플러그인을 빌드하지 않는다. 플러그인은 일부 보관용 도구에서만 쓰인다.
 
 ```bash
 bash benchmark.sh setup
 ```
 
-기본 환경은 MuJoCo 3.3.0과 robosuite 1.4.0을 사용한다. 핀 삽입은 MuJoCo 3.1.2를 별도 환경에 설치한다. 맥에서는 로컬 렌더러를 사용한다. Linux의 기본 설정은 EGL이며 RunPod에서는 EGL을 지원하는 이미지가 필요하다. 원격 GPU에서의 실행 여부는 확인하지 않았다. 설치 과정에서 서버를 빌리거나 정책을 내려받지 않는다.
+기본 환경은 MuJoCo 3.3.0과 robosuite 1.4.0을 사용한다. 핀 삽입은 MuJoCo 3.1.2를 별도 환경에 설치한다. 맥에서는 로컬 렌더러를 사용한다. Linux의 기본 설정은 EGL이며 RunPod에서는 EGL 지원 이미지가 필요하다. 원격 GPU에서의 실행 여부는 확인하지 않았다. 설치 과정에서 서버를 빌리거나 정책을 받지 않는다.
 
 ### 어떤 환경이 들어 있나
 
@@ -62,9 +68,28 @@ info = describe("O1")
 print(info["profile"]["control_dt_s"], list(info["channels"]))
 ```
 
-### 저장된 값만 검산하기
+### 저장된 자료와 장착 설정 검산하기
 
-NumPy가 있는 Python으로 `python tests/check_touch.py`를 실행하면 시뮬레이션 시료 용기의 저장된 접촉 예시와 좌우·축·단위·호환 규격을 확인한다. 소스 저장소를 받은 경우 `python tests/verify_gallery.py ../docs`로 시연 배열도 대조할 수 있다. 설치본만 있다면 같은 버전의 페이지 폴더를 지정한다. 두 검사는 물리 엔진이나 정책을 시작하지 않는다.
+아래 검사는 정책 실행, 궤적 재생, 환경 초기화 없이 수행한다. 설치한 폴더에서 실행한다. 저장소를 복제한 경우 마지막 두 명령의 `../docs`가 프로젝트 페이지다. 실행 키트만 받았다면 마지막 두 명령을 생략한다.
+
+```bash
+.venv/bin/python -B tests/check_touch.py
+.venv/bin/python -B tests/check_readout.py
+.venv/bin/python -B tests/check_mounts.py
+.venv/bin/python -B tests/check_evidence.py
+.venv/bin/python -B tests/check_models.py
+.venv/bin/python -B tests/check_definitions.py --fitted
+.venv/bin/python -B tests/check_delivery.py panda
+env-m3l/bin/python -B tests/check_delivery.py insertion
+.venv/bin/python -B tests/check_registration.py
+.venv/bin/python -B tests/check_registration.py ../docs
+.venv/bin/python -B tests/check_readouts.py ../docs
+```
+
+- `check_evidence.py`는 저장된 원시 합력과 대상 접촉 시점, 후보 시점의 가시 픽셀 집계를 대조한다. NumPy만 필요하다. `tests/audit_forces.py`는 0.1–200 N 기준별 전체 표를 출력한다.
+- `check_models.py`는 기존 모델과 설치된 모델을 정적으로 컴파일한다. XML 265개의 구조는 `check_mounts.py`가 확인한다. `check_delivery.py`는 모의 입력을 실제 전달 코드에 넣는다. 각 검사의 범위는 [설계 근거](DESIGN.ko.md)에 있다.
+- `check_registration.py`는 패드 쪽 접촉점을 칸에 다시 넣고 보관된 합력과 대조한다. 페이지 폴더를 함께 주면 칸별 힘까지 대조한다. [데이터 설명](reference/setup/README.ko.md)을 참고한다.
+- `check_readouts.py`는 현재 웹 시연 20개를 검사한다. 오프라인 페이지를 압축 해제한 경우 `../Project-Page`를 지정한다. `verify_gallery.py`와 `check_packets.py`는 이전 자료용이다.
 
 ### 나중에 연결할 때
 

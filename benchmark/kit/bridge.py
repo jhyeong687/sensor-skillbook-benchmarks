@@ -11,6 +11,9 @@ from .surface_stream import SurfaceBuffer
 from .local_contact import PadForces,record
 from .pad_plane import PadPlane,choose
 from .wrench import GripperResultants
+from .contact_readout import ContactArchive
+from .contact_mount import attach_mounted, MountedObserver, instrument
+from .contracts import resolve,spec,enforce
 from .lab import build,start
 from .lab.camera import LabViews
 from .lab.plant import LabRig
@@ -24,7 +27,7 @@ from collections import deque
 import numpy as np,json,sys,contextlib,argparse
 
 class Episode:
-    def __init__(self,domain='lab',protocol='E',seed=321,goal=0,endpoint=4,layout=0,suite='libero_90',task=None,directory=None,touch_backend='grid16',touch_format='map',code=None,demo=None,view_b='front',near_mm=195,geometry='stock'):
+    def __init__(self,domain='lab',protocol='E',seed=321,goal=0,endpoint=4,layout=0,suite='libero_90',task=None,directory=None,touch_backend='grid16',touch_format='map',code=None,demo=None,view_b='front',near_mm=195,geometry='stock',contract=False,fixed=None):
         if domain not in ('lab','stock','bowls') or protocol not in 'ABCE' or len(protocol)!=1:raise ValueError('invalid profile')
         if geometry not in ('stock','fitted'):raise ValueError('geometry')
         self.geometry=geometry
@@ -35,6 +38,24 @@ class Episode:
             from .fitted_geometry import attach_fitted as install,fitted
         self.domain=domain;self.protocol=protocol;self.logs=[];self.actions=[];self.finished=False
         self.fixed=('look_left','sense_heat','feel_contact','listen')
+        self.contract=contract
+        observer_type=Observer
+        if contract:
+            from functools import partial
+            install=partial(attach_mounted,fitted_geometry=geometry=='fitted')
+            observer_type=MountedObserver
+        self.pinned=fixed is not None
+        self.contact_archive=ContactArchive() if contract and directory is not None else None
+        if contract:
+            group={'stock':'LIBERO','bowls':'Heat','lab':'lab'}[domain]
+            config=spec()
+            touch_format,chosen=resolve(config,group,protocol,geometry,touch_format,fixed)
+            if protocol=='B':self.fixed=chosen
+            self.view_sources=config['profiles'][group]['camera_channels']
+            if domain=='stock' and (view_b,near_mm)!=('high_left',70):
+                raise ValueError('The benchmark locks the stock side view and depth mask')
+            if touch_backend!='grid16':raise ValueError('Unexpected acquisition backend')
+        elif fixed is not None:raise ValueError('Use --fixed with --contract')
         self.keep=deque(maxlen=8)
         self.pad_plane=None;self.surface=None;self.wrench=None;self.pad_force=None;self._stock_context=None
         if (view_b!='front' or near_mm!=195) and domain!='stock':raise ValueError('view_b and near_mm are for stock LIBERO')
@@ -45,7 +66,7 @@ class Episode:
         if touch_backend not in ('pads77','grid8','grid16','grid32','surface32'):raise ValueError('Unknown tactile sensor')
         if touch_backend=='pads77' and touch_format!='map':raise ValueError('pads77 uses only map. Use a grid backend for summary or raw.')
         self.backend=touch_backend;self.touch_format=touch_format;self.observer=None;self.touch_opts={}
-        if touch_format not in ('map','summary','raw','wrench','imprint','load32','pad_force','pad_grid','skillbook77'):raise ValueError('Unknown tactile format')
+        if touch_format not in ('link_force','optical','map','summary','raw','wrench','imprint','load32','pad_force','pad_grid','skillbook77'):raise ValueError('Unknown tactile format')
         self.directory=None if directory is None else Path(directory)
         if self.directory:
             self.directory.mkdir(exist_ok=True,parents=True)
@@ -57,8 +78,8 @@ class Episode:
             self.p=proprio(start(self.e,seed))
             if g:
                 self.pad_plane=PadPlane(g.m);self.surface=SurfaceBuffer(g.m);self.pad_force=PadForces()
-                self.wrench=GripperResultants(g.m)
-                self.observer=Observer(self.e,g,self._tap)
+                self.wrench=GripperResultants(g.m,mounted=contract)
+                self.observer=observer_type(self.e,g,self._tap)
             self.v=LabViews(self.e.sim.model._model,self.e.sim.data._data)
             self.r=LabRig(self.e,seed,goal,endpoint,self.v)
             self.prompt='Dock the sample closest to 22 C. Find the last heating dose. Confirm with one more press. Report the last heating dose number.'
@@ -82,7 +103,8 @@ class Episode:
             else:
                 if demo not in series(row):raise ValueError('Choose an available demonstration')
                 trace=Path(__file__).resolve().parents[1]/'reference/stock_contact/traces'/(entry(row,demo)+'.npz')
-                check(trace,row,demo);load()
+                check(trace,row,demo)
+                if not contract:load()
                 self._stock_context=environment(row,trace)
                 self.e=self._stock_context.__enter__()
                 with np.load(trace) as z:
@@ -90,15 +112,18 @@ class Episode:
                 if geometry=='fitted':xml,_=fitted(xml)
                 if touch_backend!='pads77':
                     width=16 if touch_backend=='surface32' else int(touch_backend[4:])
-                    xml=specification(self.e,width,source_xml=xml)
+                    xml=instrument(xml) if contract else specification(self.e,width,source_xml=xml)
                 m,d=setup(self.e,xml,archive_initial,grip)
-                g=None if touch_backend=='pads77' else NativeGrid(m,d,width)
+                if contract:
+                    from types import SimpleNamespace
+                    g=SimpleNamespace(m=m,d=d)
+                else:g=None if touch_backend=='pads77' else NativeGrid(m,d,width)
                 self.p=proprio(self.e.env._get_observations())
                 rig_seed=701+row['index']
             if g:
                 self.pad_plane=PadPlane(g.m);self.surface=SurfaceBuffer(g.m);self.pad_force=PadForces()
-                self.wrench=GripperResultants(g.m)
-                self.observer=Observer(self.e,g,self._tap)
+                self.wrench=GripperResultants(g.m,mounted=contract)
+                self.observer=observer_type(self.e,g,self._tap)
             m,d=self.e.sim.model._model,self.e.sim.data._data
             if domain=='stock':
                 from .mounted import MountedViews
@@ -111,10 +136,11 @@ class Episode:
             else:
                 self.v=Views(m,d);values=surfaces(np.roll(conditions(layout),goal))
                 self.prompt='Put the warmest black bowl on the plate.'
-            self.r=Rig(self.e,values=values,seed=rig_seed,views=self.v)
+            self.r=Rig(self.e,values=values,seed=rig_seed,views=self.v,legacy_pads=not contract)
     def _tap(self,tick,g,value):
         record(self,tick,g)
-        self.pad_plane.push(tick,g)
+        if not self.contract or self.touch_format in ('pad_grid','skillbook77'):
+            self.pad_plane.push(tick,g)
     def __enter__(self):return self
     def close(self):
         self.r.close()
@@ -122,9 +148,14 @@ class Episode:
         self.v.close()
         if self._stock_context:self._stock_context.__exit__(None,None,None)
         else:self.e.close()
+        if self.contact_archive is not None:self.contact_archive.save(self.directory)
     def __exit__(self,*args):self.close()
     def reply(self,cmd,names=(),frame=None,materialize=True):
-        packet=frame if frame is not None else self.r.packet(names)
+        if frame is None and getattr(self,'contract',False) and 'feel_contact' in names:
+            packet=self.r.packet(tuple(n for n in names if n!='feel_contact'))
+            packet['feel_contact']={'t_s':self.r.t}
+        else:
+            packet=frame if frame is not None else self.r.packet(names)
         index=len(self.logs)
         public=dict(id=index,command=cmd,simulation_s=self.r.t,
                     proprio={k:v.tolist() for k,v in self.p.items()},sensors={})
@@ -137,7 +168,10 @@ class Episode:
                           frame='World metres, +x forward, +y robot left, +z up. Quaternions xyzw. Positive grip closes.')
             if self.domain=='stock':public.update(view_B=self.view_b,depth_range_mm=[self.near_mm,2000])
             if self.protocol=='B':public['kit']=list(self.fixed)
-            if self.surface is not None:
+            if self.contract:
+                public.update(camera_channels=self.view_sources,contract='3.0.0')
+                public.pop('touch_backend',None)
+            elif self.surface is not None:
                 public['surface_formats']=[] if self.geometry=='fitted' else ['imprint','load32']
                 public['optional_link_resultants']='wrench'
                 public['optional_pad_force']='pad_force'
@@ -158,6 +192,7 @@ class Episode:
     def handle(self,req):
         req=parse_alias(req)
         if self.finished:raise ValueError('Episode ended')
+        if self.contract:enforce(req,self.pinned,NAMES)
         if not self.logs and req.get('op')!='begin':raise ValueError('Use begin first')
         op=req['op'];mode=self.protocol
         self.touch_opts={'format':self.touch_format}
@@ -211,7 +246,7 @@ class Episode:
                 obs,_,_,_=self.e.step(row)
                 self.actions.append(row);self.p=proprio(obs)
                 # Ignore the intermediate LIBERO reward. In the lab it denotes only placement.
-            if mode in ('C','E'):
+            if not self.contract and mode in ('C','E'):
                 record=self.r.packet(('sense_heat','listen','feel_contact'))
                 self.keep.append((len(self.logs),self.r.t,record))
             return self.reply(op,NAMES if mode=='A' else self.fixed if mode=='B' else request)
@@ -289,13 +324,14 @@ def main():
     p.add_argument('--view-b',choices=['front','high_left'],default='front')
     p.add_argument('--near-mm',type=int,choices=[70,195],default=195)
     p.add_argument('--verify')
+    p.add_argument('--contract',action='store_true');p.add_argument('--fixed')
     p.add_argument('--geometry',choices=['stock','fitted'],default='stock')
     p.add_argument('--touch',default='grid16',choices=['pads77','grid8','grid16','grid32','surface32'])
-    p.add_argument('--format',default=None,choices=['map','summary','raw','wrench','pad_force','imprint','load32','pad_grid','skillbook77'])
+    p.add_argument('--format',default=None,choices=['link_force','optical','map','summary','raw','wrench','pad_force','imprint','load32','pad_grid','skillbook77'])
     a=p.parse_args()
     if a.format is None:a.format='pad_grid' if a.geometry=='fitted' else 'map'
     if a.verify:
         if a.geometry!='stock':p.error('Reference packets use stock geometry. Use fit_replay to check fitted.')
         print(json.dumps(replay(a.verify,a.mode,a.touch,a.format)));return
-    stdio(lambda: Episode(a.domain,a.mode,a.seed,a.goal,a.endpoint,a.layout,a.suite,a.task,a.out,a.touch,a.format,a.code,a.demo,a.view_b,a.near_mm,a.geometry),a.out)
+    stdio(lambda: Episode(a.domain,a.mode,a.seed,a.goal,a.endpoint,a.layout,a.suite,a.task,a.out,a.touch,a.format,a.code,a.demo,a.view_b,a.near_mm,a.geometry,a.contract,a.fixed),a.out)
 if __name__=='__main__':main()

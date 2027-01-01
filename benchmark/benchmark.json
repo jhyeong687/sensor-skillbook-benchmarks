@@ -1,10 +1,10 @@
 {
   "name": "Sensor Skillbook",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "platform": "simulated",
   "default_mode": "A",
   "default_geometry": "stock",
-  "default_touch": "skillbook77",
+  "default_touch": "link_force",
   "auto_start": false,
   "sources": {
     "libero": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
@@ -44,22 +44,11 @@
       "source": "range-masked geometric depth, co-located with wrist RGB"
     },
     "feel_contact": {
-      "format": "skillbook77",
-      "shape": [
-        2,
-        77,
-        3
-      ],
       "dtype": "float32",
       "unit": "N",
       "axes": [
-        "side",
-        "point",
+        "link",
         "component"
-      ],
-      "side_order": [
-        "L",
-        "R"
       ],
       "components": [
         "Fx",
@@ -67,10 +56,35 @@
         "Fz"
       ],
       "pressure": false,
-      "coordinates": "kit/layout.csv",
-      "frame": "pad U,V,N. Positive Fz compresses the pad. This is not a world frame.",
-      "neighbours": 3,
-      "smoothing_m": 0.00065
+      "includes_mutual_contact": true,
+      "finger_frame": [
+        "U",
+        "V",
+        "N"
+      ],
+      "acquisition_hz": 100,
+      "selector": "trailing_joint_medoid",
+      "window_ms": 50,
+      "rule": "A single measured matrix minimizing summed pairwise Frobenius distances over (t-50ms,t]. Latest tie. Initial sample at reset. Return its own timestamp.",
+      "max_age_ms_at_control_boundary": 40,
+      "world_frame": false,
+      "format": "link_force",
+      "shape": [
+        3,
+        3
+      ],
+      "links": [
+        "left_finger",
+        "right_finger",
+        "hand"
+      ],
+      "hand_frame": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "payload_bytes": 36,
+      "scope": "Local contact resultants. Finger includes pad and housing. Hand body axes. No target, mass, moments or labels."
     },
     "sense_heat": {
       "dtype": "float32",
@@ -111,14 +125,9 @@
       "sense_heat",
       "listen"
     ],
-    "B": [
-      "look_left",
-      "sense_heat",
-      "feel_contact",
-      "listen"
-    ],
-    "C": "request a single channel separately",
-    "E": "separate requests or a subset immediately after a move"
+    "B": "One subset fixed before images or movement. See profiles[name].fixed_default.",
+    "C": "Request one current channel separately, or make one native movement.",
+    "E": "Separate requests or one native movement with a chosen subsequent subset."
   },
   "profiles": {
     "LIBERO": {
@@ -193,7 +202,35 @@
         16,
         16
       ],
-      "skillbook77_source": "local contact midpoints, U and V in pad frame"
+      "skillbook77_source": "local contact midpoints, U and V in pad frame",
+      "default_touch": "link_force",
+      "touch_formats": [
+        "link_force",
+        "pad_force",
+        "optical",
+        "pad_grid",
+        "skillbook77"
+      ],
+      "fixed_default": [
+        "look_left",
+        "sense_heat",
+        "feel_contact",
+        "listen"
+      ],
+      "camera_channels": {
+        "look_left": "agentview",
+        "look_right": "high_left",
+        "look_wrist": "robot0_eye_in_hand"
+      },
+      "camera_basis": "Preserve agentview and wrist. High-left oblique second view. Wrist depth 70 to 2000 mm.",
+      "fixed_other_view": [
+        "look_right",
+        "sense_heat",
+        "feel_contact",
+        "listen"
+      ],
+      "readout": "100 Hz samples, 20 Hz control. Use tactile schema for the temporal selector.",
+      "contact_archive": "contact-raw.npz, host only after clean close"
     },
     "Heat": {
       "domain": "bowls",
@@ -274,7 +311,35 @@
         16,
         16
       ],
-      "skillbook77_source": "local contact midpoints, U and V in pad frame"
+      "skillbook77_source": "local contact midpoints, U and V in pad frame",
+      "default_touch": "link_force",
+      "touch_formats": [
+        "link_force",
+        "pad_force",
+        "optical",
+        "pad_grid",
+        "skillbook77"
+      ],
+      "fixed_default": [
+        "look_right",
+        "sense_heat",
+        "feel_contact",
+        "listen"
+      ],
+      "camera_channels": {
+        "look_left": "overhead",
+        "look_right": "front",
+        "look_wrist": "robot0_eye_in_hand"
+      },
+      "camera_basis": "Keep overhead A for layout. In the fixed subset use oblique front B by default to see the plate during occlusion.",
+      "fixed_other_view": [
+        "look_left",
+        "sense_heat",
+        "feel_contact",
+        "listen"
+      ],
+      "readout": "100 Hz samples, 20 Hz control. Use tactile schema for the temporal selector.",
+      "contact_archive": "contact-raw.npz, host only after clean close"
     },
     "lab": {
       "domain": "lab",
@@ -355,7 +420,35 @@
         16,
         16
       ],
-      "skillbook77_source": "local contact midpoints, U and V in pad frame"
+      "skillbook77_source": "local contact midpoints, U and V in pad frame",
+      "default_touch": "link_force",
+      "touch_formats": [
+        "link_force",
+        "pad_force",
+        "optical",
+        "pad_grid",
+        "skillbook77"
+      ],
+      "fixed_default": [
+        "look_left",
+        "sense_heat",
+        "feel_contact",
+        "listen"
+      ],
+      "camera_channels": {
+        "look_left": "overhead",
+        "look_right": "right",
+        "look_wrist": "robot0_eye_in_hand"
+      },
+      "camera_basis": "Keep overhead A for locating sample cells and dock. Oblique right B is available for height and button contact.",
+      "fixed_other_view": [
+        "look_right",
+        "sense_heat",
+        "feel_contact",
+        "listen"
+      ],
+      "readout": "100 Hz samples, 20 Hz control. Use tactile schema for the temporal selector.",
+      "contact_archive": "contact-raw.npz, host only after clean close"
     },
     "M3L": {
       "domain": "insertion",
@@ -425,7 +518,32 @@
         22,
         37.5
       ],
-      "skillbook77_source": "local collision box centers, +X and -Z in pad body"
+      "skillbook77_source": "local collision box centers, +X and -Z in pad body",
+      "default_touch": "pad_grid",
+      "touch_formats": [
+        "pad_grid",
+        "skillbook77"
+      ],
+      "fixed_default": [
+        "look_left",
+        "sense_heat",
+        "feel_contact",
+        "listen"
+      ],
+      "camera_channels": {
+        "look_left": "native_camera_0",
+        "look_right": "opposite",
+        "look_wrist": "base_mount.front"
+      },
+      "camera_basis": "Keep native external A. Opposing B and gripper view are supplemental.",
+      "fixed_other_view": [
+        "look_right",
+        "sense_heat",
+        "feel_contact",
+        "listen"
+      ],
+      "readout": "One native read per 22 ms control. No Panda filtering.",
+      "contact_archive": "Native frame payload, no 100 Hz Panda log"
     }
   },
   "catalog": "catalog.json",
@@ -447,6 +565,146 @@
   ],
   "finish": "Explicit finish. Give-up forces success=0. For lab also send an integer estimate. The command budget is in low-level action rows. Reject commands exceeding it. Keep profiles separate.",
   "touch_formats": {
+    "link_force": {
+      "dtype": "float32",
+      "unit": "N",
+      "axes": [
+        "link",
+        "component"
+      ],
+      "components": [
+        "Fx",
+        "Fy",
+        "Fz"
+      ],
+      "pressure": false,
+      "includes_mutual_contact": true,
+      "finger_frame": [
+        "U",
+        "V",
+        "N"
+      ],
+      "acquisition_hz": 100,
+      "selector": "trailing_joint_medoid",
+      "window_ms": 50,
+      "rule": "A single measured matrix minimizing summed pairwise Frobenius distances over (t-50ms,t]. Latest tie. Initial sample at reset. Return its own timestamp.",
+      "max_age_ms_at_control_boundary": 40,
+      "world_frame": false,
+      "format": "link_force",
+      "shape": [
+        3,
+        3
+      ],
+      "links": [
+        "left_finger",
+        "right_finger",
+        "hand"
+      ],
+      "hand_frame": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "payload_bytes": 36,
+      "scope": "Local contact resultants. Finger includes pad and housing. Hand body axes. No target, mass, moments or labels."
+    },
+    "pad_force": {
+      "dtype": "float32",
+      "unit": "N",
+      "axes": [
+        "link",
+        "component"
+      ],
+      "components": [
+        "Fx",
+        "Fy",
+        "Fz"
+      ],
+      "pressure": false,
+      "includes_mutual_contact": true,
+      "finger_frame": [
+        "U",
+        "V",
+        "N"
+      ],
+      "acquisition_hz": 100,
+      "selector": "trailing_joint_medoid",
+      "window_ms": 50,
+      "rule": "A single measured matrix minimizing summed pairwise Frobenius distances over (t-50ms,t]. Latest tie. Initial sample at reset. Return its own timestamp.",
+      "max_age_ms_at_control_boundary": 40,
+      "world_frame": false,
+      "format": "pad_force",
+      "shape": [
+        2,
+        3
+      ],
+      "links": [
+        "left_pad",
+        "right_pad"
+      ],
+      "payload_bytes": 24,
+      "scope": "All faces of each pad collision box. No finger housing or hand base."
+    },
+    "optical": {
+      "format": "optical",
+      "dtype": "uint8",
+      "unit": "RGB8",
+      "shape": [
+        2,
+        32,
+        32,
+        3
+      ],
+      "axes": [
+        "side",
+        "row +V",
+        "column +U",
+        "RGB"
+      ],
+      "side_order": [
+        "L",
+        "R"
+      ],
+      "payload_bytes": 6144,
+      "required_metadata": {
+        "valid": "bool[2], one per pad. Mask invalid pads. Unsupported geometry is not a no-contact value."
+      },
+      "scope": "Uncalibrated simulated relief from geometric overlap. No force units. Only stock Panda, supported primitive contacts.",
+      "selector": "latest"
+    },
+    "pad_grid": {
+      "dtype": "float32",
+      "shape": [
+        2,
+        32,
+        32,
+        3
+      ],
+      "axes": [
+        "side",
+        "row",
+        "column",
+        "component"
+      ],
+      "side_order": [
+        "L",
+        "R"
+      ],
+      "components": [
+        "U",
+        "V",
+        "N"
+      ],
+      "unit": "N",
+      "pressure": false,
+      "format": "pad_grid",
+      "selector": "latest",
+      "payload_bytes": 24576,
+      "source_by_robot": {
+        "Panda": "Contacts on pad box projected to a square grid, including edges. +V rows and +U columns. Edge flags are metadata.",
+        "M3L": "Original collision tiles. Rows ascend in pad z, columns in pad x. Force components use touch site axes."
+      }
+    },
     "skillbook77": {
       "format": "skillbook77",
       "shape": [
@@ -474,34 +732,46 @@
       "coordinates": "kit/layout.csv",
       "frame": "pad U,V,N. Positive Fz compresses the pad. This is not a world frame.",
       "neighbours": 3,
-      "smoothing_m": 0.00065
-    },
-    "pad_grid": {
-      "dtype": "float32",
-      "shape": [
-        2,
-        32,
-        32,
-        3
-      ],
-      "axes": [
-        "side",
-        "row",
-        "column",
-        "component"
-      ],
-      "side_order": [
-        "L",
-        "R"
-      ],
-      "components": [
-        "U",
-        "V",
-        "N"
-      ],
-      "unit": "N",
-      "pressure": false,
-      "format": "pad_grid"
+      "smoothing_m": 0.00065,
+      "selector": "latest",
+      "payload_bytes": 1848
     }
+  },
+  "touch_default_rule": "Use profiles[name].default_touch. Top-level default and schema describe Panda.",
+  "access": {
+    "current_only": true,
+    "single_action_per_request": true,
+    "touch_locked": true,
+    "geometry_locked": true,
+    "history_lookups": false,
+    "diagnostics": "Panda only. Host-only contact-raw.npz on normal close. Keep configuration, IDs and diagnostics separate from policy observations.",
+    "cost": "The host counts raw array bytes per response. No automatic cumulative budget or delay penalty. Observing alone does not advance physics."
+  },
+  "panel": {
+    "main": [
+      "O1",
+      "O2",
+      "S1",
+      "S2",
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "K1",
+      "K2",
+      "L1",
+      "L2"
+    ],
+    "position_controls": [
+      "T1",
+      "T2",
+      "T3"
+    ],
+    "extensions": [
+      "Heat",
+      "lab",
+      "M3L"
+    ],
+    "default_geometry": "stock"
   }
 }

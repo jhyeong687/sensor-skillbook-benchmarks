@@ -7,11 +7,14 @@ case "${1:-help}" in
   help|-h|--help)
     cat <<'HELP'
 센서 스킬북 · 시뮬레이션 벤치마크
-  bash benchmark.sh setup                의존성 설치와 플러그인 빌드
+  bash benchmark.sh setup                의존성 설치와 LIBERO 소스 준비
   bash benchmark.sh list                 LIBERO 과제 이름과 번호 130개
   bash benchmark.sh list --selected      대표 과제 15개
-  bash benchmark.sh info O1              양쪽 77점 3축 설정 확인
-  bash benchmark.sh info O1 --tactile pad_grid   기존 32×32 설정 확인
+  bash benchmark.sh info O1              양쪽 손가락과 손바닥의 3축 접촉력 확인
+  bash benchmark.sh info O1 --tactile optical   광학 촉각 모사와 유효 표시
+  bash benchmark.sh info Heat --mode B    사선 RGB를 쓰는 고정 구성 확인
+  bash benchmark.sh info Heat --mode B --fixed look_left,sense_heat,feel_contact,listen
+  bash benchmark.sh info M3L --tactile pad_grid  삽입 환경의 양쪽 32×32 접촉 격자
   bash benchmark.sh info lab             실험대 설정 확인
   bash benchmark.sh info Heat            열화상 대조 조건 확인
   bash benchmark.sh info M3L             핀 삽입 설정 확인
@@ -23,6 +26,6 @@ HELP
   list|info|open)
     py=python3
     if [ -x .venv/bin/python ];then py=.venv/bin/python;fi
-    exec "$py" benchmark.py "$@";;
+    exec "$py" -B benchmark.py "$@";;
   *) printf '알 수 없는 명령입니다. bash benchmark.sh help 로 확인하세요.\n' >&2;exit 2;;
 esac

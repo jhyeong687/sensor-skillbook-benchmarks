@@ -109,7 +109,7 @@ class Sound:
 
 class Rig:
     """Call after reset. Substep observer is detached before the next reset."""
-    def __init__(self,env,values=None,seed=1,views=None):
+    def __init__(self,env,values=None,seed=1,views=None,legacy_pads=True):
         self.env=env
         self.sim=env.sim
         self.m,self.d=env.sim.model._model,env.sim.data._data
@@ -118,7 +118,7 @@ class Rig:
         self.own_views=views is None
         self.heat=Thermal(self.m,self.d,seed=seed)
         self.heat.set_surfaces(values or {})
-        self.pads=Pads(self.m,self.d)
+        self.pads=Pads(self.m,self.d) if legacy_pads else None
         self.sound=Sound(self.m,self.d)
         self.contact=deque(maxlen=25)
         self.zero=float(self.d.time)
@@ -126,7 +126,7 @@ class Rig:
         self.next_subpage=1
         self.thermal=self.heat.capture()
         self.heat_times=[0.,0.]
-        self.contact.append((0.,self.pads.read()))
+        if self.pads is not None:self.contact.append((0.,self.pads.read()))
         self.original=self.sim.step
         self.sim.step=self._step
         self.active=True
@@ -136,7 +136,7 @@ class Rig:
         result=self.original(*args,**kwargs)
         self.tick+=1
         self.sound.push()
-        if self.tick%5==0:
+        if self.tick%5==0 and self.pads is not None:
             self.contact.append((self.t,self.pads.read()))
         # At 500 Hz odd subpages arrive at the first 2 ms tick >= deadline.
         page_due=self.tick*IR['chess_subpage_hz']>=500*self.next_subpage
@@ -159,6 +159,7 @@ class Rig:
             when=self.t
             meta={}
             if name=='feel_contact':
+                if self.pads is None:raise ValueError('The public tactile readout is provided by the contact adapter')
                 when=self.contact[-1][0]
                 val=self.contact[-1][1].copy()
                 if window:

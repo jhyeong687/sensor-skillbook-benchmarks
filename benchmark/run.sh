@@ -39,16 +39,13 @@ setup_suite() {
 setup_insert() {
   install_env env-m3l requirements-m3l.txt
 }
-ensure_grid() {
-  .venv/bin/python -c 'from kit.grid_build import load;print("Touch plugin",load())'
-}
 auto_out() {
   local folder=runs/"$1"-"$(date +%Y%m%d-%H%M%S)"-$$
   printf '%s\n' "$folder"
 }
 case "$action" in
   setup)
-    setup_suite;ensure_grid;setup_insert;;
+    setup_suite;setup_insert;;
   api|m3l-api)
     options=()
     case " $* " in *" --out "*|*" --out="*) ;; *)

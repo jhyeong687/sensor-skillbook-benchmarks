@@ -33,7 +33,7 @@ function selection(){
  $('demo').replaceChildren(...task.episodes.map(x=>new Option('demo_'+x.demo+(x.terminal?' ✓':' ↯'),x.demo)));$('demo').value=String(ep.demo);
  fieldText('suiteTitle',task.code+'    /    '+task.suite.toUpperCase().replace('_',' · ')+(task.group==='main'?T('    /    본 과제','    /    CORE'):T('    /    온도 대조군','    /    POSITION CONTROL')));
  fieldText('taskTitle',who);['why','test','reject'].forEach((k,i)=>fieldText(k,T(...task.logic[i])));
- $('sensors').innerHTML=task.focus.map(k=>'<span title="'+k+'">'+T(...chips[k])+'</span>').join('')+(task.group==='main'?'':'<a data-local="index.html#heat" href="index.html'+(en?'?lang=en':'')+'#heat">+ '+T('열 개입','Thermal intervention')+' ↗</a>');
+ $('sensors').innerHTML=task.focus.map(k=>'<span title="'+k+'">'+T(...chips[k])+'</span>').join('')+(task.group==='main'?'':'<a data-local="index.html?scene=Heat&amp;contact=1#streams" href="index.html?scene=Heat&amp;contact=1'+(en?'&amp;lang=en':'')+'#streams">+ '+T('열 개입','Thermal intervention')+' ↗</a>');
  fieldText('measured',T(task.code+'에서 얻은 신호','Signals in '+task.code));
  $('srcTask').href=PANEL.suite_src+task.suite+'/'+task.task+'.bddl';$('srcDemo').href=PANEL.repo+r.dataset;
  fieldText('bddl',task.task);

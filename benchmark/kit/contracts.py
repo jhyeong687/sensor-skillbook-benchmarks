@@ -1,0 +1,55 @@
+"""Shared v3 entry-point rules. This module is safe to import without MuJoCo."""
+import json
+from pathlib import Path
+
+
+def spec():
+    return json.loads((Path(__file__).resolve().parents[1] / 'benchmark.json').read_text(encoding='utf-8'))
+
+
+def fixed_channels(value, allowed):
+    if isinstance(value, str):
+        value = [s.strip() for s in value.split(',')]
+    if not isinstance(value, (tuple, list)) or not value or not all(isinstance(s, str) and s in allowed for s in value):
+        raise ValueError('Choose a nonempty list of known sensor names')
+    if len(set(value)) != len(value):
+        raise ValueError('Duplicate sensor name')
+    return tuple(value)
+
+
+def resolve(config, name, mode, geometry, tactile=None, fixed=None):
+    if mode not in ('A', 'B', 'C', 'E'):
+        raise ValueError('Unknown mode')
+    profile = config['profiles'][name]
+    if geometry not in profile['geometry']:
+        raise ValueError('Unknown geometry for ' + name)
+    if tactile in (None, 'auto'):
+        tactile = profile['default_touch']
+    if tactile not in profile['touch_formats'] or (geometry == 'fitted' and tactile == 'optical'):
+        raise ValueError('Tactile format unavailable for this profile or geometry')
+    if fixed is not None and mode != 'B':
+        raise ValueError('Use --fixed only in mode B')
+    picked = ()
+    if mode == 'B':
+        picked = fixed_channels(profile['fixed_default'] if fixed is None else fixed, config['channels'])
+    return tactile, picked
+
+
+def enforce(request, pinned, allowed):
+    """Validate before calling any action handler. Host selects formats at launch."""
+    if 'touch' in request or 'move_id' in request:
+        raise ValueError('The benchmark reads the current interval in one preselected representation')
+    if 'kit' in request:
+        if pinned:
+            raise ValueError('The host has already selected the fixed sensors')
+        if not isinstance(request['kit'], list):
+            raise ValueError('Expected a list of channel names')
+        fixed_channels(request['kit'], allowed)
+    if request.get('op') in ('move_to', 'set_grip'):
+        raise ValueError('This interface accepts native action rows only')
+    if request.get('op') == 'move' and (not isinstance(request.get('actions'), list) or len(request['actions']) != 1):
+        raise ValueError('Use one native action per benchmark request')
+    if 'observe_after' in request and (request.get('op') != 'move' or not isinstance(request['observe_after'], list)):
+        raise ValueError('Use observe_after on a move with a list of sensors')
+    if request.get('observe_after'):
+        fixed_channels(request['observe_after'], allowed)

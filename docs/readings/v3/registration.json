@@ -1,0 +1,77 @@
+{
+  "panda_pad_points": 308854,
+  "stock_external": {
+    "n": 287309,
+    "median_mm": 0.8616645336151123,
+    "p95_mm": 2.994130563735959,
+    "max_mm": 8.758758544921875,
+    "over_2mm": 39821,
+    "over_5mm": 3340
+  },
+  "max_abs_pad_error_N": 2.7285485430184053e-05,
+  "archived_engine_force_check_N": 2.2737367544323206e-13,
+  "panda_grid_frames": 3207,
+  "max_abs_cell_error_N": 3.759525881719128e-06,
+  "insertion": [
+    {
+      "code": "20100",
+      "frames": 108,
+      "points": 25791,
+      "initial_N": [
+        105.55832674255991,
+        105.55824551848856
+      ],
+      "max_step_change_N": 0.5181537833814076,
+      "max_abs_cell_error_N": 5.959902238394932e-08,
+      "max_cell_excess_mm": 0.01751585896259903,
+      "other_visible_gap": {
+        "n": 25791,
+        "median_mm": 0.009434213861823082,
+        "p95_mm": 0.015340744517743587,
+        "max_mm": 0.01750960387289524,
+        "over_2mm": 0,
+        "over_5mm": 0
+      }
+    },
+    {
+      "code": "20101",
+      "frames": 84,
+      "points": 21441,
+      "initial_N": [
+        186.4580429958737,
+        186.4580582928569
+      ],
+      "max_step_change_N": 0.11190011519454401,
+      "max_abs_cell_error_N": 1.192006671146828e-07,
+      "max_cell_excess_mm": 0.025310802936011692,
+      "other_visible_gap": {
+        "n": 21441,
+        "median_mm": 0.012533556669950485,
+        "p95_mm": 0.021919019520282745,
+        "max_mm": 0.025233063846826553,
+        "over_2mm": 0,
+        "over_5mm": 0
+      }
+    },
+    {
+      "code": "20102",
+      "frames": 108,
+      "points": 25055,
+      "initial_N": [
+        105.38568034063779,
+        105.37818333312494
+      ],
+      "max_step_change_N": 1.1189379272597648,
+      "max_abs_cell_error_N": 5.96013705056464e-08,
+      "max_cell_excess_mm": 0.023500229646700177,
+      "other_visible_gap": {
+        "n": 25055,
+        "median_mm": 0.01056127529591322,
+        "p95_mm": 0.02040964476764202,
+        "max_mm": 0.023396166041493416,
+        "over_2mm": 0,
+        "over_5mm": 0
+      }
+    }
+  ]
+}

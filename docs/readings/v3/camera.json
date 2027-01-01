@@ -1,0 +1,264 @@
+{
+  "dev": {
+    "demos": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45
+    ],
+    "n": 110,
+    "values": {
+      "A": {
+        "under64": 0,
+        "zero": 0,
+        "min_px": 77,
+        "fractional": 1.0
+      },
+      "W": {
+        "under64": 1,
+        "zero": 1,
+        "min_px": 0,
+        "fractional": 0.990909090909091
+      },
+      "front": {
+        "under64": 0,
+        "zero": 0,
+        "min_px": 99,
+        "fractional": 1.0
+      },
+      "front_mirror": {
+        "under64": 0,
+        "zero": 0,
+        "min_px": 87,
+        "fractional": 1.0
+      },
+      "overhead": {
+        "under64": 27,
+        "zero": 1,
+        "min_px": 0,
+        "fractional": 0.8546875
+      },
+      "overhead_wide": {
+        "under64": 43,
+        "zero": 2,
+        "min_px": 0,
+        "fractional": 0.78125
+      },
+      "high_right": {
+        "under64": 0,
+        "zero": 0,
+        "min_px": 95,
+        "fractional": 1.0
+      },
+      "high_left": {
+        "under64": 2,
+        "zero": 0,
+        "min_px": 54,
+        "fractional": 0.9974431818181818
+      },
+      "shoulder_right": {
+        "under64": 73,
+        "zero": 6,
+        "min_px": 0,
+        "fractional": 0.6032670454545455
+      },
+      "shoulder_left": {
+        "under64": 0,
+        "zero": 0,
+        "min_px": 81,
+        "fractional": 1.0
+      },
+      "side_right": {
+        "under64": 73,
+        "zero": 62,
+        "min_px": 0,
+        "fractional": 0.3840909090909091
+      },
+      "side_left": {
+        "under64": 0,
+        "zero": 0,
+        "min_px": 88,
+        "fractional": 1.0
+      }
+    },
+    "candidates": [
+      {
+        "view": "front",
+        "mean": 0.7880208333333333,
+        "worst": 0.12258522727272728
+      },
+      {
+        "view": "front_mirror",
+        "mean": 0.8725662878787879,
+        "worst": 0.02556818181818182
+      },
+      {
+        "view": "overhead",
+        "mean": 0.6863257575757575,
+        "worst": 0.0
+      },
+      {
+        "view": "overhead_wide",
+        "mean": 0.717405303030303,
+        "worst": 0.054261363636363635
+      },
+      {
+        "view": "high_right",
+        "mean": 0.826126893939394,
+        "worst": 0.23238636363636364
+      },
+      {
+        "view": "high_left",
+        "mean": 0.8765056818181818,
+        "worst": 0.28210227272727273
+      },
+      {
+        "view": "shoulder_right",
+        "mean": 0.7017708333333333,
+        "worst": 0.0
+      },
+      {
+        "view": "shoulder_left",
+        "mean": 0.7835227272727273,
+        "worst": 0.0
+      },
+      {
+        "view": "side_right",
+        "mean": 0.6754261363636364,
+        "worst": 0.06889204545454546
+      },
+      {
+        "view": "side_left",
+        "mean": 0.7782765151515152,
+        "worst": 0.0
+      }
+    ]
+  },
+  "verification": {
+    "demos": [
+      2,
+      12,
+      27,
+      42
+    ],
+    "n": 44,
+    "values": {
+      "A": {
+        "under64": 0,
+        "zero": 0,
+        "min_px": 143,
+        "fractional": 1.0
+      },
+      "W": {
+        "under64": 0,
+        "zero": 0,
+        "min_px": 528,
+        "fractional": 1.0
+      },
+      "front": {
+        "under64": 0,
+        "zero": 0,
+        "min_px": 102,
+        "fractional": 1.0
+      },
+      "high_left": {
+        "under64": 0,
+        "zero": 0,
+        "min_px": 110,
+        "fractional": 1.0
+      }
+    },
+    "candidates": [
+      {
+        "view": "front",
+        "mean": 0.7801846590909091,
+        "worst": 0.11931818181818182
+      },
+      {
+        "view": "high_left",
+        "mean": 0.8678503787878787,
+        "worst": 0.25248579545454547
+      }
+    ]
+  },
+  "G2_depth": [
+    {
+      "code": "G2",
+      "demo": "2",
+      "contact_100Hz": "227",
+      "image_20Hz": "46",
+      "target_rgb": "5319",
+      "normal195": "0",
+      "near70": "5319"
+    },
+    {
+      "code": "G2",
+      "demo": "12",
+      "contact_100Hz": "242",
+      "image_20Hz": "49",
+      "target_rgb": "3931",
+      "normal195": "0",
+      "near70": "3931"
+    },
+    {
+      "code": "G2",
+      "demo": "27",
+      "contact_100Hz": "233",
+      "image_20Hz": "47",
+      "target_rgb": "6515",
+      "normal195": "0",
+      "near70": "6515"
+    },
+    {
+      "code": "G2",
+      "demo": "42",
+      "contact_100Hz": "177",
+      "image_20Hz": "36",
+      "target_rgb": "4458",
+      "normal195": "0",
+      "near70": "4458"
+    }
+  ],
+  "Heat_initial_frame": {
+    "triplets": 50,
+    "shared_RGB_A": 50,
+    "scope": "The stored static check reads external A in one state before and after heat rendering. Does not certify other modalities, hidden goals, or later frames."
+  },
+  "Heat_illustrative": {
+    "A_plate": {
+      "n": 235,
+      "min": 0.12063344201210992,
+      "time_of_min_s": 6.7,
+      "under_quarter": 7,
+      "median": 0.8877323420074349
+    },
+    "B_plate": {
+      "n": 235,
+      "min": 1.0,
+      "time_of_min_s": 0.0,
+      "under_quarter": 0,
+      "median": 1.0
+    },
+    "A_bowl1": {
+      "n": 235,
+      "min": 0.030832476875642344,
+      "time_of_min_s": 2.05,
+      "under_quarter": 24,
+      "median": 0.4585241730279898
+    },
+    "B_bowl1": {
+      "n": 235,
+      "min": 0.7590361445783133,
+      "time_of_min_s": 3.9,
+      "under_quarter": 0,
+      "median": 0.9075194468452895
+    }
+  },
+  "G2_mesh_max_abs_discrepancy_px": 14
+}

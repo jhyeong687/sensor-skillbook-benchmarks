@@ -10,10 +10,11 @@ from kit.tactile import Buffer,from_m3l
 from kit.skillbook_touch import from_insertion,describe_packet
 from kit.messages import attach_data,parse_alias,stdio
 from m3l_sensors import Extra,NAMES
+from kit.contracts import spec,resolve,enforce
 from m3l_physical import Taxels
 NATIVE=('look_left','feel_contact')
 class Session:
-    def __init__(self,mode='E',seed=20101,group='id',out=None,fmt='map',profile='seven'):
+    def __init__(self,mode='E',seed=20101,group='id',out=None,fmt='map',profile='seven',contract=False,fixed=None):
         if profile not in ('native','seven'):raise ValueError('profile')
         self.profile=profile;self.names=NAMES if profile=='seven' else NATIVE
         if mode not in ('A','B','C','E'):raise ValueError('mode')
@@ -23,6 +24,14 @@ class Session:
             if any(self.directory.iterdir()):raise FileExistsError('Use an empty output directory')
         self.done=False;self.finished=False;self.success=False
         self.fixed=('look_left','sense_heat','feel_contact','listen') if profile=='seven' else ('feel_contact',);self.memo=deque(maxlen=8)
+        self.contract=contract;self.pinned=fixed is not None
+        if contract:
+            if profile!='seven':raise ValueError('The benchmark requires all seven sensor interfaces')
+            cfg=spec()
+            fmt,chosen=resolve(cfg,'M3L',mode,'stock',fmt,fixed)
+            if mode=='B':self.fixed=chosen
+            self.view_sources=cfg['profiles']['M3L']['camera_channels']
+        elif fixed is not None:raise ValueError('Use --fixed with --contract')
         self.step=0;self.t=0.;self.id=0;self.fmt=fmt
         self.e=create(ID if group=='id' else OOD);self.b=self.e.unwrapped
         x=reset(self.e,seed)
@@ -47,9 +56,11 @@ class Session:
         self.window.append(self.t,from_m3l(raw),raw)
         if self.taxels:
             a,_,_=self.taxels.read(self.b.mj_data)
-            self.tiles.append(self.t,a,from_insertion(a.astype('<f4')))
+            raw=from_insertion(a.astype('<f4')) if not self.contract or self.fmt=='skillbook77' else np.empty(0)
+            self.tiles.append(self.t,a,raw)
     def handle(self,user):
         r=parse_alias(user);op=r['op']
+        if getattr(self,'contract',False):enforce(r,self.pinned,self.names)
         if self.finished:raise ValueError('Episode ended')
         if self.id==0 and op!='begin':raise ValueError('Begin first')
         if self.done and op not in ('finish','give_up'):raise ValueError('Simulator terminated. Use finish')
@@ -91,7 +102,7 @@ class Session:
                 self.step+=1;self.record(o)
                 if done or trunc:
                     self.done=True;self.success=bool(info.get('is_success',False));break
-            if mode in ('C','E'):
+            if not self.contract and mode in ('C','E'):
                 record={k:self.extra.one(k) for k in ('sense_heat','listen')} if self.extra else {}
                 self.memo.append((self.id,self.t,record))
             channels=self.names if mode=='A' else self.fixed if mode=='B' else request
@@ -103,6 +114,7 @@ class Session:
             public.update(mode=mode,channels=list(self.names),instruction='Insert the held peg into its socket.',
             actions='The native M3L absolute normalized xyz action, [-1,1]. 22 ms per command. 300 steps.',
             sample_period_s=self.dt,touch_format=self.fmt,synthetic=True,profile=self.profile,thermal_informative=False)
+            if self.contract:public.update(camera_channels=self.view_sources,contract='3.0.0')
             if mode=='B':public['kit']=list(self.fixed)
         packet={}
         for name in channels:
@@ -148,6 +160,7 @@ if __name__=='__main__':
     ap.add_argument('--group',choices=['id','unseen'],default='id');ap.add_argument('--seed',type=int,default=20101)
     ap.add_argument('--format',choices=['summary','raw','map','grid16','grid8','pad_grid','skillbook77'],default='map');ap.add_argument('--verify')
     ap.add_argument('--profile',choices=['native','seven'],default='seven')
+    ap.add_argument('--contract',action='store_true');ap.add_argument('--fixed')
     args=ap.parse_args()
     if args.verify:verify(args.verify)
-    else:stdio(lambda:Session(args.mode,args.seed,args.group,args.out,args.format,args.profile),args.out)
+    else:stdio(lambda:Session(args.mode,args.seed,args.group,args.out,args.format,args.profile,args.contract,args.fixed),args.out)
