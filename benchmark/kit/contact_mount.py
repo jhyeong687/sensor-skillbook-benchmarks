@@ -1,5 +1,5 @@
-"""Flush reference sites for the two existing Panda pads. No new collision,
-visual, inertial or actuator geometry is introduced by instrumentation.
+"""Register the Panda pad sites independently of the selected dynamics.
+Only prepare_mounted selects the contact profile. The markers are passive.
 """
 from types import SimpleNamespace
 import xml.etree.ElementTree as ET
@@ -41,21 +41,35 @@ def instrument(xml):
     return ET.tostring(root,encoding='unicode')
 
 
-def attach_mounted(env, resolution=None, lab=False, *, fitted_geometry=False):
-    """Used only by the explicit open operation. No angular plugin is required."""
-    source = env.env.model.get_xml()
-    if fitted_geometry:
-        import mujoco as mj
-        from .fitted_geometry import fitted, assert_unchanged
-        before = mj.MjModel.from_xml_string(source)
-        source,_ = fitted(source)
-    env.reset_from_xml_string(instrument(source))
+def prepare_mounted(xml, geometry):
+    """The exact same compiler for layouts, recorded initial states and lab assets."""
+    if geometry == 'stock':
+        return instrument(xml), None
+    if geometry not in ('fitted','compliant'):
+        raise ValueError('Unknown Panda contact profile')
+    import mujoco as mj
+    from .fitted_geometry import fitted, assert_unchanged
+    before = mj.MjModel.from_xml_string(xml)
+    source, _ = fitted(xml)
+    source = instrument(source)
+    if geometry == 'fitted':
+        return source, lambda model: assert_unchanged(before, model)
+    from .compliant_hand import prepare
+    plan = prepare(source)
+    assert_unchanged(before, plan.base)
+    return plan.xml, plan.check
+
+
+def attach_mounted(env, resolution=None, lab=False, *, geometry='stock'):
+    """Only entered by an explicit open. Compile before resetting the host."""
+    source, check = prepare_mounted(env.env.model.get_xml(), geometry)
+    env.reset_from_xml_string(source)
     m = env.sim.model._model
+    if check is not None:
+        check(m)
     if lab:
         from .lab.camera import tune
         tune(m)
-    if fitted_geometry:
-        assert_unchanged(before,m)
     return SimpleNamespace(m=m,d=env.sim.data._data)
 
 

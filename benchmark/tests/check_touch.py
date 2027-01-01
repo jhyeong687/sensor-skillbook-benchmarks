@@ -96,7 +96,7 @@ class TouchChecks(unittest.TestCase):
         for code in ("O1", "G2", "lab", "Heat", "M3L"):
             env = Benchmark(code)
             self.assertIsNone(env._p)
-            self.assertEqual(env.spec["geometry"], "stock" if code=="M3L" else "fitted")
+            self.assertEqual(env.spec["geometry"], "stock" if code=="M3L" else "compliant")
             self.assertEqual(env.args[env.args.index("--tactile")+1],"skillbook77")
             for fmt in ("optical", "link_force", "pad_force", "pad_grid"):
                 with self.assertRaises(ValueError):Benchmark(code,tactile=fmt)

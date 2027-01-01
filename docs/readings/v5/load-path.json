@@ -1,0 +1,172 @@
+{
+  "archive_counts": {
+    "stock": {
+      "0.01": 133449,
+      "0.01-edge": 128408,
+      "10": 75690,
+      "10-edge": 73347,
+      "50": 3053,
+      "50-edge": 2992,
+      "100": 791,
+      "100-edge": 776,
+      "150": 183,
+      "150-edge": 181,
+      "200": 63,
+      "200-edge": 62,
+      "300": 5,
+      "300-edge": 5,
+      "500": 2,
+      "500-edge": 2
+    },
+    "fitted": {
+      "0.01": 122265,
+      "0.01-edge": 104595,
+      "10": 66635,
+      "10-edge": 59393,
+      "50": 2504,
+      "50-edge": 2446,
+      "100": 587,
+      "100-edge": 575,
+      "150": 182,
+      "150-edge": 174,
+      "200": 35,
+      "200-edge": 35,
+      "300": 3,
+      "300-edge": 3,
+      "500": 2,
+      "500-edge": 2
+    }
+  },
+  "threshold_N": 200,
+  "extensions": [
+    {
+      "profile": "stock",
+      "record": "heat_0_00",
+      "step_ms": 10,
+      "samples": 1171,
+      "initial_N": [
+        0.0,
+        0.0
+      ],
+      "min_N": 0.0,
+      "max_N": 5.96078,
+      "max_adjacent_change_N": 5.96078
+    },
+    {
+      "profile": "stock",
+      "record": "lab_321_0",
+      "step_ms": 10,
+      "samples": 2571,
+      "initial_N": [
+        0.0,
+        0.0
+      ],
+      "min_N": 0.0,
+      "max_N": 14.32243,
+      "max_adjacent_change_N": 7.47904
+    },
+    {
+      "profile": "fitted",
+      "record": "heat_0_00",
+      "step_ms": 10,
+      "samples": 1171,
+      "initial_N": [
+        0.0,
+        0.0
+      ],
+      "min_N": 0.0,
+      "max_N": 23.93631,
+      "max_adjacent_change_N": 23.92569
+    },
+    {
+      "profile": "fitted",
+      "record": "lab_321_0",
+      "step_ms": 10,
+      "samples": 2571,
+      "initial_N": [
+        0.0,
+        0.0
+      ],
+      "min_N": 0.0,
+      "max_N": 14.37081,
+      "max_adjacent_change_N": 7.71864
+    },
+    {
+      "profile": "m3l",
+      "record": "m3l_20100",
+      "step_ms": 22,
+      "samples": 108,
+      "initial_N": [
+        105.55833,
+        105.55825
+      ],
+      "min_N": 104.96944,
+      "max_N": 105.68391,
+      "max_adjacent_change_N": 0.51815
+    },
+    {
+      "profile": "m3l",
+      "record": "m3l_20101",
+      "step_ms": 22,
+      "samples": 84,
+      "initial_N": [
+        186.45804,
+        186.45806
+      ],
+      "min_N": 186.3453,
+      "max_N": 186.55771,
+      "max_adjacent_change_N": 0.1119
+    },
+    {
+      "profile": "m3l",
+      "record": "m3l_20102",
+      "step_ms": 22,
+      "samples": 108,
+      "initial_N": [
+        105.38568,
+        105.37818
+      ],
+      "min_N": 104.25392,
+      "max_N": 105.43901,
+      "max_adjacent_change_N": 1.11894
+    }
+  ],
+  "positive_distance": {
+    "stock": {
+      "positive_contacts": 60,
+      "rows": 292753,
+      "largest_N": 144.37822,
+      "largest_dist_mm": 0.47789,
+      "record": "task_002_demo_00",
+      "tick": 1611
+    },
+    "fitted": {
+      "positive_contacts": 109,
+      "rows": 168457,
+      "largest_N": 161.26157,
+      "largest_dist_mm": 0.173373,
+      "record": "task_002_demo_00",
+      "tick": 1041
+    }
+  },
+  "per_profile": {
+    "stock": {
+      "side_ticks": 63,
+      "contacts": 103,
+      "single_contact": 43,
+      "largest_at_boundary": 51,
+      "largest_on_knob": 51,
+      "records": 21,
+      "tasks": 13
+    },
+    "fitted": {
+      "side_ticks": 35,
+      "contacts": 52,
+      "single_contact": 18,
+      "largest_at_boundary": 24,
+      "largest_on_knob": 31,
+      "records": 14,
+      "tasks": 8
+    }
+  }
+}

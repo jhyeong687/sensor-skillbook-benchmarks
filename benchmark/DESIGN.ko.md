@@ -8,11 +8,12 @@
 
 | 원문·구현 | 참고한 내용 | 이번 키트의 범위 |
 |---|---|---|
-| [LIBERO 논문](https://arxiv.org/abs/2306.03310) · [저장소](https://github.com/Lifelong-Robot-Learning/LIBERO/tree/8f1084e3132a39270c3a13ebe37270a43ece2a01) · [시연](https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/tree/f13aa24a3da8c43c7225569f28c562979fa0e35a) | 언어 조작과 다섯 과제 묶음, 초기 상태와 시연 | 원래 목표와 판정식을 사용한다. 원본 형상 `stock`과 손 접촉을 보정한 `fitted`를 분리한다. 12+3개 과제 구분은 자체 선택이다. |
+| [LIBERO 논문](https://arxiv.org/abs/2306.03310) · [저장소](https://github.com/Lifelong-Robot-Learning/LIBERO/tree/8f1084e3132a39270c3a13ebe37270a43ece2a01) · [시연](https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/tree/f13aa24a3da8c43c7225569f28c562979fa0e35a) | 언어 조작과 다섯 과제 묶음, 초기 상태와 시연 | 원래 목표와 판정식을 사용한다. 원본 `stock`, 물체 보정 `fitted`, 손끝까지 바꾼 `compliant`를 분리한다. 12+3개 과제 구분은 자체 선택이다. |
 | [MuseVLA](https://arxiv.org/abs/2606.17598) | 관측 종류와 대상을 선택하는 정책 | 입력 요청과 동작을 분리했다. 해당 모델이나 센서 토큰을 평가하지 않았다. |
 | [Apple AMP1 · DROID 실물 구성 및 RoboLab-120](https://arxiv.org/html/2611.09892v1) · [Look Closer](https://arxiv.org/abs/2201.07779) | 외부 두 시점과 손목 시점, 외부·자기 시점의 보완 관계 | 실물 구성 그림 S1의 카메라 수와 역할을 참고했다. 시뮬레이션과 실물에서 같은 수가 최적이라는 근거는 없다. 실제 좌표와 거리 마스크는 각 장면에서 정했다. |
 | [Visible Touch §4.1](https://arxiv.org/html/2609.14156v1#S4.SS1) | LIBERO의 MuJoCo에서 손가락 접촉 벡터를 읽고 영상에 표시 | 정책 RGB는 유지한다. 힘은 별도 채널로, 원과 화살표는 웹에만 표시한다. |
 | [기존 스킬북](https://github.com/jhyeong687/so101-sensing-cost/blob/886d501dd85953917dff911a8caff4893dd3cbd2/environment/sensors.py#L29-L49) · [점 좌표](https://github.com/Jingyi-Z/paxini-sdk/blob/79c82145f88e158dd7706736e8c07f14f11cbd7a/paxini_sdk/data/pxsr_stdcp03b_points.json) | 77점 배치와 최근접 세 점으로 나누는 규칙 | 각 손에 맞게 가로와 세로를 조정했다. 장치의 감도와 탄성에 대한 검교정은 없다. |
+| [MuJoCo 3.3.0 제약식](https://github.com/google-deepmind/mujoco/blob/3.3.0/src/engine/engine_core_constraint.c#L1493-L1607) · [Panda 손가락](https://github.com/ARISE-Initiative/robosuite/blob/v1.4.0/robosuite/models/assets/grippers/panda_gripper.xml#L8-L45) | 접촉 계수와 기준 역질량, 원래 구동기·손가락 몸체 마찰 | [v5 손끝](CONTACT.ko.md)의 접촉식과 여유 거리만 손가락 쌍에 지정한다. 기준 변위 1 mm와 모서리 반경은 이 키트의 설계값이다. |
 | [MuJoCo 3.3 접촉력 API](https://mujoco.readthedocs.io/en/3.3.0/APIreference/APIfunctions.html#mj-contactforce) · [접촉 매개변수](https://mujoco.readthedocs.io/en/3.3.0/modeling.html#contact-parameters) · [힘 센서](https://mujoco.readthedocs.io/en/3.3.0/XMLreference.html#sensor-force) | 접촉 좌표계, 마찰 결합, 관절 반력 | 접촉만 합산한다. 구동·중력·관성 성분을 포함하는 실제 손목 하중과 구분한다. |
 | [Evetac](https://arxiv.org/abs/2312.01236) · [MuJoCo 계산 순서](https://mujoco.readthedocs.io/en/3.3.0/programming/simulation.html) | 접촉의 빠른 변화, 동역학과 적분 시각의 구분 | 시간 해상도의 동기만 참고한다. 광학 센서는 쓰지 않는다. 2 ms는 기존 엔진의 간격이고 25개·11개는 각 제어 간격에서 정해진다. |
 | [MuJoCo 충돌 형상](https://mujoco.readthedocs.io/en/3.3.0/computation/index.html#convex-decomposition) | 오목한 물체에 대한 볼록체 분해 | 시각 삼각망을 기준으로 손과 만나는 별도 조각을 사용한다. 기하와 판정의 검증 한계는 아래에 구분했다. |
@@ -30,12 +31,13 @@
 | 조건 | 고정하는 내용 | 달라지는 내용과 한계 |
 |---|---|---|
 | 원본 LIBERO | `stock`, 시작 배치나 시연의 첫 상태, 언어와 판정, 동작 간격 | 관측 조건. 사전 선택한 15개로 130개 전체의 평균을 추정하지 않는다. |
-| 보정 LIBERO | `fitted`, 시작 배치나 시연의 첫 상태, 같은 언어와 판정, 동작 간격 | 손과 물체가 만나는 형상과 패드 외관만 변경한다. `stock`과 별도로 센서 요청 방식을 비교한다. |
+| 기본 Panda | `compliant`, 물체 보정과 둥근 패드, 명시적 손가락 접촉식 | LIBERO·Heat·lab에서 같은 손끝을 쓴다. 물리 조건별로 점수를 분리한다. |
+| 이전 물체 보정 LIBERO | `fitted`, 시작 배치나 시연의 첫 상태, 같은 언어와 판정, 동작 간격 | 손과 물체가 만나는 형상과 패드 외관만 변경한다. `stock`과 별도로 센서 요청 방식을 비교한다. |
 | 온도 대조 Heat | 같은 T1 시작 상태, 동일 지시, 동일 시점·잡음 시드 | 그릇 세 개의 온도를 순환시키고 가장 따뜻한 위치에 대응하는 목표식을 쓴다. 온도 개입과 목표가 함께 바뀐다. |
 | 가상 실험대 lab | 같은 시드의 기구 배치, 반응 변수, 동작 방식 | 두 시료의 초기 온도 배정과 가열 종료 번호를 분리한다. 한 번에 한 요인을 바꿔야 원인을 구분할 수 있다. |
 | 삽입 M3L | 별도 집게의 초기 핀과 구멍, 시드, 원래 3축 동작 | 원래부터 핀을 쥔 상황의 관측을 비교한다. 잡기 시작과 삽입을 합쳐 점수화하지 않는다. |
 
-`fitted`는 Panda 기본값이다. 사용한 목표, 공식 초기 상태와 기존 파일을 변경하지 않는다. 정착 동작 중에도 충돌체의 영향으로 실제 첫 관측이 달라질 수 있다. 같은 제어 행을 쓴 저장 시연 265쌍 중 [마지막 목표 충족 여부](reference/setup/geometry-pairs.csv)가 42쌍에서 달라졌다. 형상을 섞거나 보정형 점수를 공식 LIBERO 점수로 부르지 않는다. 공개 시연의 원래 물리와 비교할 때 `--geometry stock`을 지정한다. Heat·lab은 각자 목표를 추가한 과제다.
+Panda 기본값 `compliant`에서는 [손끝 접촉 계산](CONTACT.ko.md)과 형상이 바뀐다. 아래 저장 시연 집계는 `stock`과 `fitted`만 비교한다. 사용한 목표, 공식 초기 상태와 기존 파일을 변경하지 않는다. 정착 동작 중에도 충돌체의 영향으로 실제 첫 관측이 달라질 수 있다. 같은 제어 행을 쓴 저장 시연 265쌍 중 [마지막 목표 충족 여부](reference/setup/geometry-pairs.csv)가 42쌍에서 달라졌다. 형상을 섞거나 보정형 점수를 공식 LIBERO 점수로 부르지 않는다. 공개 시연의 원래 물리와 비교할 때 `--geometry stock`을 지정한다. Heat·lab은 각자 목표를 추가한 과제다.
 
 같은 패드 한 채널만 사용한다. 새 `feel_contact`는 양쪽 패드를 2 ms마다 기록한 직전 동작 배열이다. 한 동작을 대표하는 값으로 바꾸지 않는다. 요청이 없으면 미리 접촉을 알리지 않으며 이전 동작으로 돌아가는 요청도 허용하지 않는다. 이 구성은 동작 경계에서 직전 구간을 조회하는 전략을 위한 것이다. 센서의 물리적 전원 제어, 동작 중 긴급 정지나 2 ms 반응을 검증하지 않는다.
 
@@ -87,6 +89,7 @@ Blender 장면은 사진처럼 보이는 카메라 하우징과 지지대를 포
 
 | 검사 | 검산하는 값 | 검산으로 알 수 없는 것 |
 |---|---|---|
+| [접촉 계수](tests/check_compliance.py) · [큰 힘 대조](tests/check_load_path.py) | 기존 530개 기록과 접촉 155개 분석. 265개 XML의 손가락 쌍 535,693개 및 별도 실험대 부품 구성 확인 | 동작 중 최고 힘, 실측 강성, 과제 성능 |
 | [XML 구조](tests/check_mounts.py) · [모델 컴파일](tests/check_models.py) | XML 265개에서 추가한 기준점 두 개를 제거하면 원래 구조와 일치. 130개 모델의 원형·장착·보정형에서 질량, 관성, 카메라, 충돌 마스크와 보정 표면 참조를 대조. M3L 충돌 칸 2,048개 확인 | 실제로 움직인 두 궤적의 일치, 하드웨어 장착 |
 | [과제 정의](tests/check_definitions.py) | 공식 파일별 초기 상태 50개 사용 가능 여부, Heat 온도 할당과 목표식, 실험대 시드별 시료 순열, 선택 형상 정적 컴파일 | 동작 이후의 목표 누출, 실제 성공과 실패 |
 | [기록 검산](tests/check_evidence.py) · [급변 분석](tests/audit_forces.py) | 265개 힘 기록, 150개 부위 기록, 210개 카메라 시연에서 발표한 수치 재계산. 서로 중복된 자료가 있음 | 재질 보정, 접촉력의 실제 정밀도, 독립 실험 횟수 |

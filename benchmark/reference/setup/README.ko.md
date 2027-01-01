@@ -2,7 +2,16 @@
 
 모두 전에 저장된 MuJoCo 시연과 그 요약 자료다. [촉각의 좌표와 한계](../../TACTILE.ko.md) 및 [비교 조건](../../DESIGN.ko.md)을 먼저 확인한다. 이 폴더의 물체명, 목표, 접촉 사건과 미래 프레임은 검산용이다. 센서 배열로 전달하지 않는다.
 
-## v4 공개 입력과 기록의 차이
+## v5의 손끝 접촉식
+
+아래 파일의 기존 접촉은 `stock`·`fitted`로 기록했다. 새 `compliant` 조건은 원본 모델을 정적으로 컴파일해 검사했다. [기준·계산과 검산 범위](../../CONTACT.ko.md)를 참조한다.
+
+- `stock-separation.npz`, `fitted-separation.npz`의 `dist_m`은 같은 형상 패드 기록의 점과 순서가 일치하는 충돌면 간 부호 있는 거리(m)다.
+- `contact-extremes.json`은 한쪽 합력이 200 N을 넘은 98개 시점의 접촉 155행이다. `side` 0은 왼쪽, 1은 오른쪽이다. `tick`은 10 ms 단위다. `source_sha256`은 해당 이전 원자료 파일의 식별값이다.
+- `load-path.csv`는 각 행의 힘과 계수다. `pad_resultant_N`은 같은 패드·시점의 모든 행에 반복되므로 합하지 않는다. `boundary`는 힘의 비에서 추정한 마찰 경계 여부다. `load-path.json`은 [재계산 코드](../../tests/check_load_path.py)가 검산하는 집계다.
+- `contact-models.csv`는 [정적 검사](../../tests/check_compliance.py) 내역이다. `pairs`는 손가락이 포함된 허용 조합 수이며 `two_layers`는 그중 두 손가락의 접촉 조합이다. `lab-fixture`는 시료 두 개와 계측 부품을 추가한 분리 검사다.
+
+## 공개 입력과 기록의 차이
 
 새 요청은 직전 한 동작의 2 ms 간격 모든 표본을 받는다. 여기 있는 이전 시연의 기록 주기는 Panda 10 ms, M3L 22 ms다. 그 사이를 채우지 않는다. 아래 파일 중 이전 합력 선택 통계와 부위 표시는 진단용이다. `kit.recorded_pads.Archive("fitted")`, `Archive("stock")` 또는 `Archive("m3l")`로 연 뒤 `project(key)`를 호출하면 해당 기록 시계의 `[T,2,77,3]`과 원자료를 얻는다. 정책 코드에는 주지 않는다.
 

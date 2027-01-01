@@ -93,16 +93,20 @@ class PhysicalPads:
             if kind == 'panda':
                 g = model.geom(f'gripper0_finger{side+1}_pad_collision')
                 s = model.site('ss_face_' + name)
-                if (s.bodyid[0] != g.bodyid[0] or
-                        not np.allclose(g.size, [.008, .004, .008], rtol=0, atol=1e-9)):
-                    raise ValueError('Panda pad dimensions or attachment mismatch')
+                if s.bodyid[0] != g.bodyid[0] or not int(g.contype[0] | g.conaffinity[0]):
+                    raise ValueError('Panda pad is misplaced or inactive')
                 sign = 1-2*side
-                expected = g.pos - [0, sign*.004, 0]
-                if (g.type[0] != mjtGeom.mjGEOM_BOX or
-                        not int(g.contype[0] | g.conaffinity[0]) or
-                        not np.allclose(s.pos, expected, rtol=0, atol=1e-9)):
-                    raise ValueError('Panda pad face is displaced or inactive')
-                _require_axes(g.quat, np.diag([-1.,-1.,1.]))
+                if g.type[0] == mjtGeom.mjGEOM_MESH:
+                    from .compliant_hand import validate_tip
+                    expected = validate_tip(model, side)
+                else:
+                    if (g.type[0] != mjtGeom.mjGEOM_BOX or
+                            not np.allclose(g.size, [.008,.004,.008], rtol=0, atol=1e-9)):
+                        raise ValueError('Panda pad dimensions or attachment mismatch')
+                    _require_axes(g.quat, np.diag([-1.,-1.,1.]))
+                    expected = g.pos - [0, sign*.004, 0]
+                if not np.allclose(s.pos, expected, rtol=0, atol=1e-9):
+                    raise ValueError('Panda pad face is displaced')
                 _require_axes(s.quat, [[-1.,0,0],[0,0,sign],[0,sign,0]])
                 self.ids[g.id] = side
                 self.mounts.append((s.id, None, None))

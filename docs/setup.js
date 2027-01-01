@@ -368,6 +368,10 @@ function showTouch(){
  $('xyz').dataset.id=primary===null?'':String(primary);
  $('xyz').dataset.vector=v?Array.from(v).join(','):'';
  $('xyz').querySelectorAll('b').forEach((el,i)=>el.textContent=v?signed(v[i]):'—');
+ // An archive-only explanation link. It never changes the tactile recording.
+ const large=!pin(file.code)&&Math.max(file.net[0][sample],file.net[1][sample])>200;
+ $('touchHelp').hidden=large;
+ $('peakLink').hidden=!large;
  $('touchHelp').textContent=explain(b-a);
  $('sensorTime').textContent='촉각 '+timestamp(sample);
  $('previous').disabled=sample===0;$('next').disabled=sample===file.last;
@@ -425,10 +429,10 @@ function details(code){
  $('cameraA').textContent='1 외부 A · '+(ext(code)?'위쪽':insertion?'기본':'사선');
  $('cameraB').textContent='2 외부 B · '+(code==='Heat'?'사선':code==='lab'?'오른쪽':insertion?'반대편':'왼쪽 위');
  $('depth').textContent='깊이 '+(insertion?'70–500':ext(code)?'195–2,000':'70–2,000')+' mm';
- $('note').textContent=insertion?'저장 시연 · 22 ms 간격. 핀을 잡은 초기 하중도 보입니다.':'저장 시연 · 영상 50 ms, 촉각 10 ms 간격. 영상이 없는 시점엔 직전 화면을 유지하고 원을 숨깁니다.';
+ $('note').textContent=insertion?'저장 시연 · 22 ms 간격. 핀을 잡은 초기 하중도 보입니다.':'이전 패드 기록 · 영상은 50 ms, 촉각은 10 ms 간격입니다. 중간에는 직전 영상을 보여 줍니다.';
  $('jump').textContent=insertion?'삽입 구간':'접촉 순간';
  $('geometries').hidden=insertion;
- $('geoNote').textContent=insertion?'M3L · 원본 집게':'같은 명령 · 다른 접촉';
+ $('geoNote').textContent=insertion?'M3L · 원본 집게':'이전 패드 · 저장 시연';
  for(const b of $('geometries').children)b.setAttribute('aria-pressed',String(b.dataset.geo===preGeo));
  $('previous').textContent=insertion?'−22 ms':'−10 ms';
  $('next').textContent=insertion?'+22 ms':'+10 ms';

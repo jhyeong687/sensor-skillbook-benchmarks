@@ -1,4 +1,4 @@
-"""Default simulation-only hand collision model. Does not edit LIBERO files.
+"""Object-side geometry used by fitted and compliant Panda profiles. Does not edit LIBERO files.
 Non-hand pairs, visible geoms, states, action space and task logic are preserved.
 The hand now interacts with convex approximations of the visible surfaces.
 """

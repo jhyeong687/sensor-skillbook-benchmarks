@@ -1,10 +1,16 @@
-"""Shared v4 entry-point rules. This module is safe to import without MuJoCo."""
+"""Shared v5 entry-point rules. This module is safe to import without MuJoCo."""
 import json
 from pathlib import Path
 
 
+VERSION = "5.0.0"
+
+
 def spec():
-    return json.loads((Path(__file__).resolve().parents[1] / 'benchmark.json').read_text(encoding='utf-8'))
+    config = json.loads((Path(__file__).resolve().parents[1] / 'benchmark.json').read_text(encoding='utf-8'))
+    if config['version'] != VERSION:
+        raise ValueError('Configuration does not match this runner')
+    return config
 
 
 def fixed_channels(value, allowed):

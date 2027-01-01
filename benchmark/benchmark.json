@@ -1,6 +1,6 @@
 {
   "name": "Sensor Skillbook",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "platform": "simulated",
   "default_mode": "A",
   "default_geometry": "auto",
@@ -192,7 +192,8 @@
       "terminal_success_ko": "종료 요청 시 원본 과제의 성공 조건을 확인한다.",
       "geometry": [
         "stock",
-        "fitted"
+        "fitted",
+        "compliant"
       ],
       "tactile_span_mm": [
         16,
@@ -230,7 +231,7 @@
         3
       ],
       "touch_bytes": 46200,
-      "default_geometry": "fitted"
+      "default_geometry": "compliant"
     },
     "Heat": {
       "domain": "bowls",
@@ -301,7 +302,8 @@
       "terminal_success_ko": "시작 배치가 같은 세 그릇 중 가장 따뜻한 그릇을 접시에 놓는다. 배정된 위치의 원본 성공 조건을 쓴다.",
       "geometry": [
         "stock",
-        "fitted"
+        "fitted",
+        "compliant"
       ],
       "tactile_span_mm": [
         16,
@@ -339,7 +341,7 @@
         3
       ],
       "touch_bytes": 46200,
-      "default_geometry": "fitted"
+      "default_geometry": "compliant"
     },
     "lab": {
       "domain": "lab",
@@ -410,7 +412,8 @@
       "terminal_success_ko": "22°C에 가까운 시료가 안착·고정되고 버튼을 놓은 상태여야 한다. 잘못 누른 횟수는 0, 200ms 평균력의 최댓값은 12N 이하여야 한다. 가열이 멈춘 뒤 한 번의 확인 누름을 포함해 총 K+1회 누르고 마지막 가열 번호 K를 보고한다.",
       "geometry": [
         "stock",
-        "fitted"
+        "fitted",
+        "compliant"
       ],
       "tactile_span_mm": [
         16,
@@ -448,7 +451,7 @@
         3
       ],
       "touch_bytes": 46200,
-      "default_geometry": "fitted"
+      "default_geometry": "compliant"
     },
     "M3L": {
       "domain": "insertion",
@@ -609,7 +612,7 @@
       "timing": "(previous boundary, current boundary]. All steps in order. No history across boundaries."
     }
   },
-  "touch_default_rule": "Only two signed 77-point pads. Geometry auto resolves to fitted for Panda and stock for M3L.",
+  "touch_default_rule": "One 77-point pad per finger. Auto selects compliant for Panda and stock for M3L. Earlier archived traces use stock/fitted, never compliant.",
   "access": {
     "current_only": true,
     "single_action_per_request": true,
@@ -645,6 +648,17 @@
       "lab",
       "M3L"
     ],
-    "default_geometry": "fitted"
+    "default_geometry": "compliant"
+  },
+  "contact_profiles": {
+    "compliant": "Panda only. Fitted object surfaces, rounded pads and local finite compliance on both fingers. Per-constraint coefficients in kit/rig.json. This changes physics.",
+    "fitted": "Panda v4 reference. Fitted objects with the upstream box pads and contact parameters.",
+    "stock": "Original contact physics, including the native M3L gripper."
+  },
+  "contact_archive": {
+    "scope": "Trusted host on close with a recording directory. Never policy input.",
+    "contact-raw.npz": "All profiles. Every signed 77-point pad reading with its availability time.",
+    "contact-solver.npz": "Panda only. Every active finger constraint and pad frame per solve. Includes shell, self contact and private object names.",
+    "verify": "python -m kit.contact_report DIRECTORY"
   }
 }

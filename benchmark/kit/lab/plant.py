@@ -102,15 +102,26 @@ class Plant:
                                 and self.mean_force<=12. and self.count==self.endpoint+1 and estimate==self.endpoint))
 class LabRig(Rig):
     """Couples instrument dynamics to the lab task. The stock Rig is passive."""
-    def __init__(self,env,seed,target,endpoint,views):
+    def __init__(self,env,seed,target,endpoint,views,*,window=None):
+        self.pad_window=window
         self.plant=Plant(env,seed,target,endpoint)
-        super().__init__(env,surfaces(self.plant.wall),seed=seed+2152,views=views)
+        super().__init__(env,surfaces(self.plant.wall),seed=seed+2152,views=views,legacy_pads=window is None)
         self.sound=ButtonMic(self.sound,self.plant)
     def _step(self,*a,**kw):
         self.plant.drive(self.t)
         return super()._step(*a,**kw)
     def _instrument(self,subpage):
-        self.plant.update(self.t,self.heat,self.contact[-1][1] if self.tick%5==0 else None,subpage)
+        # The judge retains its 100 Hz schedule, even when no channel was requested.
+        # Its Z sums come from the same mounted pads as the 500 Hz sensor.
+        force=None
+        if self.tick%5==0:
+            if self.pad_window is None:
+                force=self.contact[-1][1]
+            else:
+                if self.pad_window.tick!=self.tick:
+                    raise RuntimeError('Lab judge and mounted contact clock differ')
+                force=self.pad_window.buf[-1]
+        self.plant.update(self.t,self.heat,force,subpage)
 
 class ButtonMic:
     """Mix a synthetic snap-action response into the generic contact microphone.

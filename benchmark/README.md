@@ -1,5 +1,5 @@
 # When a Robot Needs to Sense
-## 센서 스킬북 · 시뮬레이션 벤치마크 4.0
+## 센서 스킬북 · 시뮬레이션 벤치마크 5.0
 
 공개 과제에서 같은 시작 상태와 성공 조건을 유지하며 어떤 센서 정보를 받을지 선택한다. 7개 관측은 외부 영상 두 개, 손목 영상, 손목 깊이, 촉각, 열화상, 소리다. 언어 지시와 로봇의 고유 상태는 별도다.
 
@@ -36,8 +36,8 @@ bash benchmark.sh info M3L
 
 ### 충돌 형상과 시점
 
-- Panda는 `--geometry auto`에서 `fitted`를 쓴다. 물체의 시각 표면에 맞춘 손 전용 충돌체를 사용하고 같은 크기의 패드 표면을 보이게 한다. 원래 물체 파일을 수정하지 않는다. 다른 접촉과 과제 판정식은 유지하지만 궤적이 달라질 수 있다.
-- 공개 LIBERO 조건에는 `--geometry stock`을 명시한다. 원본·보정형을 같은 평가에 섞지 않는다. [저장 시연 265쌍](reference/setup/geometry-pairs.csv) 중 42쌍의 마지막 목표 충족 여부가 다르다. M3L은 `stock`만 사용한다.
+- Panda 기본값 `--geometry auto`는 `compliant`다. 지정된 물체에 맞춘 충돌체와 둥근 손끝을 쓴다. 패드와 손가락 몸체의 접촉은 틈이 남은 동안 활성화되지 않는다. 한 접촉에서 중첩 깊이에 곱하는 계수를 물체별 기준 역질량과 분리했다. [기존 값이 튄 원인과 새 계산](CONTACT.ko.md)을 참조한다.
+- 공개 LIBERO의 물리 조건은 `--geometry stock`, 이전 물체 보정 조건은 `--geometry fitted`다. 저장된 [원본과 보정형 265쌍](reference/setup/geometry-pairs.csv) 중 42쌍에서 마지막 목표 충족 여부가 다르다. 조건별로 궤적이 달라질 수 있어 섞지 않는다. 새 물리 조건은 정적 검사까지 마쳤고, 웹 시연과 수치는 이전 기록이다. M3L은 `stock`만 쓴다.
 - LIBERO는 사선 `agentview`, 왼쪽 위 보조 영상, 원래 손목 영상을 쓴다. 손목 깊이 범위는 70–2,000 mm다. Heat는 위쪽과 앞 사선을 모두 유지하며, 고정 조합 B에서는 앞 사선을 기본으로 쓴다.
 
 ### 설치
@@ -77,6 +77,9 @@ print(info["profile"]["control_dt_s"], list(info["channels"]))
 아래 명령은 모델 정적 컴파일, 저장 기록 계산, 가짜 센서 패킷 검사를 수행한다. 정책이나 환경을 열지 않는다. 의존성 설치 후 키트 폴더에서 실행한다.
 
 ```bash
+.venv/bin/python -B tests/check_contact_log.py
+.venv/bin/python -B tests/check_load_path.py
+.venv/bin/python -B tests/check_compliance.py --quick
 .venv/bin/python -B tests/check_window.py
 .venv/bin/python -B tests/check_touch.py
 .venv/bin/python -B tests/check_mounts.py
@@ -89,6 +92,7 @@ env-m3l/bin/python -B tests/check_delivery.py insertion
 .venv/bin/python -B tests/check_readout.py
 ```
 
+- `check_load_path.py`는 기존 접촉점과 힘의 계산을, `check_contact_log.py`는 모의 배열로 호스트 분해와 패드 기록을 대조한다. `check_compliance.py`에서 `--quick`을 빼면 265개 XML과 실험대 부품까지 정적으로 검사한다.
 - `check_window.py`는 한 표본짜리 힘을 25곳과 11곳 각각에 두어 누락, 시각, 부호와 무접촉을 확인한다. `check_delivery.py`는 모의 입력을 실제 전달 코드에 넣는다.
 - `check_mounts.py`는 보관된 XML과 두 패드의 장착을 확인한다. `check_models.py`는 130개 과제를 원형·장착·보정형으로 정적 컴파일한다. `check_definitions.py`는 초기 상태와 추가 과제 정의를 읽는다.
 - `check_registration.py`는 [저장 기록](reference/setup/README.ko.md)에서 두 형상의 접촉점과 세 축 합력, 시각, 표면 거리와 요약 통계를 대조한다. `check_evidence.py`와 `check_readout.py`는 카메라와 이전 힘 기록의 분석용이다. 이전 방식의 시간 필터는 공개 입력 경로에 없다.

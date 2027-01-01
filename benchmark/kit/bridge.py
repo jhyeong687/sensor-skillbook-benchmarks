@@ -12,7 +12,7 @@ from .local_contact import PadForces,record
 from .pad_plane import PadPlane,choose
 from .wrench import GripperResultants
 from .pad_window import PhysicalPads, PadWindow
-from .contact_mount import attach_mounted, MountedObserver, instrument
+from .contact_mount import attach_mounted, MountedObserver, prepare_mounted
 from .contracts import resolve,spec,enforce
 from .lab import build,start
 from .lab.camera import LabViews
@@ -29,7 +29,8 @@ import numpy as np,json,sys,contextlib,argparse
 class Episode:
     def __init__(self,domain='lab',protocol='E',seed=321,goal=0,endpoint=4,layout=0,suite='libero_90',task=None,directory=None,touch_backend='grid16',touch_format='map',code=None,demo=None,view_b='front',near_mm=195,geometry='stock',contract=False,fixed=None):
         if domain not in ('lab','stock','bowls') or protocol not in 'ABCE' or len(protocol)!=1:raise ValueError('invalid profile')
-        if geometry not in ('stock','fitted'):raise ValueError('geometry')
+        if geometry not in ('stock','fitted','compliant'):raise ValueError('geometry')
+        if geometry=='compliant' and not contract:raise ValueError('Compliant requires the benchmark contract')
         self.geometry=geometry
         install=attach
         if geometry=='fitted':
@@ -42,7 +43,7 @@ class Episode:
         observer_type=Observer
         if contract:
             from functools import partial
-            install=partial(attach_mounted,fitted_geometry=geometry=='fitted')
+            install=partial(attach_mounted,geometry=geometry)
             observer_type=MountedObserver
         self.pinned=fixed is not None
         self.tactile_window=PadWindow(archive=directory is not None) if contract else None
@@ -78,7 +79,7 @@ class Episode:
             self.p=proprio(start(self.e,seed))
             if g:self._set_observer(g,observer_type)
             self.v=LabViews(self.e.sim.model._model,self.e.sim.data._data)
-            self.r=LabRig(self.e,seed,goal,endpoint,self.v)
+            self.r=LabRig(self.e,seed,goal,endpoint,self.v,window=self.tactile_window if geometry=='compliant' else None)
             self.prompt='Dock the sample closest to 22 C. Find the last heating dose. Confirm with one more press. Report the last heating dose number.'
         else:
             if domain=='bowls':
@@ -106,16 +107,21 @@ class Episode:
                 self.e=self._stock_context.__enter__()
                 with np.load(trace) as z:
                     xml=local_model(str(z['xml']));archive_initial=z['initial'];grip=z['actions'][0,-1]
-                if geometry=='fitted':
-                    from .fitted_geometry import assert_unchanged
-                    import mujoco as mj
-                    before=mj.MjModel.from_xml_string(xml)
-                    xml,_=fitted(xml)
-                if touch_backend!='pads77':
-                    width=16 if touch_backend=='surface32' else int(touch_backend[4:])
-                    xml=instrument(xml) if contract else specification(self.e,width,source_xml=xml)
+                if contract:
+                    xml, verify_model = prepare_mounted(xml, geometry)
+                else:
+                    if geometry=='fitted':
+                        from .fitted_geometry import assert_unchanged
+                        import mujoco as mj
+                        before=mj.MjModel.from_xml_string(xml)
+                        xml,_=fitted(xml)
+                    if touch_backend!='pads77':
+                        width=16 if touch_backend=='surface32' else int(touch_backend[4:])
+                        xml=specification(self.e,width,source_xml=xml)
                 m,d=setup(self.e,xml,archive_initial,grip)
-                if geometry=='fitted':assert_unchanged(before,m)
+                if contract:
+                    if verify_model is not None:verify_model(m)
+                elif geometry=='fitted':assert_unchanged(before,m)
                 if contract:
                     from types import SimpleNamespace
                     g=SimpleNamespace(m=m,d=d)
@@ -138,13 +144,16 @@ class Episode:
             self.r=Rig(self.e,values=values,seed=rig_seed,views=self.v,legacy_pads=not contract)
     def _set_observer(self,g,observer_type):
         if self.contract:
+            from .contact_diagnostics import ContactLog
             self.pad_reader=PhysicalPads(g.m)
+            self.contact_log=ContactLog(g.m,self.geometry,self.directory is not None)
         else:
             self.pad_plane=PadPlane(g.m);self.surface=SurfaceBuffer(g.m);self.pad_force=PadForces()
             self.wrench=GripperResultants(g.m)
         self.observer=observer_type(self.e,g,self._tap)
     def _tap(self,tick,g,value):
         if self.contract:
+            self.contact_log.tap(tick,g.d)
             self.tactile_window.append(tick,self.pad_reader.read(g.d))
         else:
             record(self,tick,g)
@@ -153,10 +162,14 @@ class Episode:
     def close(self):
         self.r.close()
         if self.observer:self.observer.close()
-        self.v.close()
-        if self._stock_context:self._stock_context.__exit__(None,None,None)
-        else:self.e.close()
-        if self.contract:self.tactile_window.save(self.directory)
+        try:
+            if self.contract:
+                self.tactile_window.save(self.directory)
+                self.contact_log.save(self.directory)
+        finally:
+            self.v.close()
+            if self._stock_context:self._stock_context.__exit__(None,None,None)
+            else:self.e.close()
     def __exit__(self,*args):self.close()
     def reply(self,cmd,names=(),frame=None,materialize=True):
         if frame is None and getattr(self,'contract',False) and 'feel_contact' in names:
@@ -177,7 +190,7 @@ class Episode:
             if self.domain=='stock':public.update(view_B=self.view_b,depth_range_mm=[self.near_mm,2000])
             if self.protocol=='B':public['kit']=list(self.fixed)
             if self.contract:
-                public.update(camera_channels=self.view_sources,contract='4.0.0')
+                public.update(camera_channels=self.view_sources,contract=spec()['version'])
                 public.pop('touch_backend',None)
             elif self.surface is not None:
                 public['surface_formats']=[] if self.geometry=='fitted' else ['imprint','load32']
@@ -334,7 +347,7 @@ def main():
     p.add_argument('--near-mm',type=int,choices=[70,195],default=195)
     p.add_argument('--verify')
     p.add_argument('--contract',action='store_true');p.add_argument('--fixed')
-    p.add_argument('--geometry',choices=['stock','fitted'],default='stock')
+    p.add_argument('--geometry',choices=['stock','fitted','compliant'],default='stock')
     p.add_argument('--touch',default='grid16',choices=['pads77','grid8','grid16','grid32','surface32'])
     p.add_argument('--format',default=None,choices=['link_force','optical','map','summary','raw','wrench','pad_force','imprint','load32','pad_grid','skillbook77'])
     a=p.parse_args()

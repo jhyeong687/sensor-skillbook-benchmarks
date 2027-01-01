@@ -10,10 +10,10 @@ const query=new URLSearchParams(location.search);
 const controls=stage.querySelector('.viewControls');
 const spec={
  PandaGrip:['손끝 안쪽, 두 면에 77점씩',[
- ['장착 위치','Panda의 두 손가락 끝에 있는 16 × 16 mm 패드가 물체를 마주 봅니다. 원래 벌어지는 폭과 손가락 질량을 유지했습니다.'],
+ ['장착 위치','16 × 16 mm 패드가 손가락 안쪽에서 마주 봅니다. v5에서는 가장자리를 둥글게 만들고 패드가 몸체보다 1 mm 앞에 오도록 했습니다.'],
  ['세 방향의 힘','패드를 누르는 힘은 Z, 표면을 따라 미는 힘은 X와 Y입니다. 한 점에 걸린 세 값은 모두 뉴턴(N)으로 읽습니다.'],
  ['닿지 않으면 0 N','손가락 옆면이나 손바닥에만 닿은 힘은 패드에 더하지 않습니다.']
- ],'파란 면 위의 점은 힘을 나눠 기록하는 위치입니다. 실제 센서의 변형이나 전기 신호는 모사하지 않습니다.'],
+ ],'파란 패드는 새 충돌 형상입니다. 점은 접촉력을 기록할 평면 좌표입니다.'],
  MicroGrip:['핀을 쥐고 있는 두 패드',[
  ['장착 위치','핀 삽입 집게의 안쪽 두 면은 각각 22 × 37.5 mm입니다. Panda와 같은 77점 배열을 이 크기에 맞췄습니다.'],
  ['핀을 쥔 채로 시작','패드마다 충돌을 계산하는 작은 칸이 1,024개 있습니다. 각 접촉 위치에서 가까운 세 점에 힘을 나누며, 처음 집고 있던 힘도 남깁니다.']
@@ -46,7 +46,7 @@ function info(k){
  }
  const note=document.createElement('p');note.textContent=blurb;
  words.replaceChildren(head,dl,note);
- $('drawing').textContent=k==='PandaGrip'?'Panda · 가상 장착도':k==='MicroGrip'?'M3L · 패드 위치':(k==='lab'?'실험대':k.startsWith('20')?'M3L':k)+' · '+models[k].time_s.toFixed(2)+'초 자세';
+ $('drawing').textContent=k==='PandaGrip'?'Panda · v5 패드':k==='MicroGrip'?'M3L · 패드 위치':(k==='lab'?'실험대':k.startsWith('20')?'M3L':k)+' · '+models[k].time_s.toFixed(2)+'초 자세';
 }
 function labels(){
  if(!id||!anchor||view==='video'){overlay.replaceChildren();return}
@@ -112,7 +112,7 @@ function setView(state){
 function loadEngine(){
  if(!loading)loading=new Promise((resolve,reject)=>{
   const s=document.createElement('script');
-  s.src='rig-engine.js?v=4';s.onload=resolve;s.onerror=reject;document.head.append(s);
+  s.src='rig-engine.js?v=5';s.onload=resolve;s.onerror=reject;document.head.append(s);
  });
  return loading;
 }
@@ -136,7 +136,7 @@ async function showPart(next){
  for(const b of choices)b.setAttribute('aria-pressed',String(b.dataset.part===part));
  stage.dataset.drawing=id;
  still.onload=fallbackAnchors;still.alt=$('drawing').textContent;
- still.src=(id==='lab'?'figures/rig-main.webp':'figures/models/'+id+'.webp')+'?v=4';
+ still.src=(id==='lab'?'figures/rig-main.webp':'figures/models/'+id+'.webp')+'?v=5';
  anchor=null;overlay.replaceChildren();setView('still');
  pending=!seen;if(pending)return;
  try{

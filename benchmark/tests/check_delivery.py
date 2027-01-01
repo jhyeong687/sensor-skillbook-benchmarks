@@ -1,4 +1,4 @@
-"""Exercise the v4 JSON/NumPy readers with inert fixtures. No simulated motion.
+"""Exercise the v5 JSON/NumPy readers with inert fixtures. No simulated motion.
 
 Run under .venv/bin/python (panda) and env-m3l/bin/python (insertion).
 The object named e.e below is only a function that advances an integer counter.

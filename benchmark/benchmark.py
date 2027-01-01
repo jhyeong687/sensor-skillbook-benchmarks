@@ -19,7 +19,7 @@ def main():
         arg=sub.add_parser(op);arg.add_argument('task')
         arg.add_argument('--demo',type=int);arg.add_argument('--layout',type=int,default=None)
         arg.add_argument('--mode',choices=list('ABCE'),default='A')
-        arg.add_argument('--geometry',choices=['auto','stock','fitted'],default='auto')
+        arg.add_argument('--geometry',choices=['auto','stock','fitted','compliant'],default='auto')
         arg.add_argument('--seed',type=int);arg.add_argument('--goal',type=int);arg.add_argument('--endpoint',type=int)
         arg.add_argument('--tactile',choices=['auto',*load('benchmark.json')['touch_formats']],default='auto')
         arg.add_argument('--fixed',help='B 모드의 고정 센서 목록. 쉼표로 구분')

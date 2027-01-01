@@ -1,5 +1,5 @@
 {
-  "schema": "skillbook-mujoco/4.0",
+  "schema": "skillbook-mujoco/5.0",
   "units": "m, second, degree, newton. MuJoCo +z up. +x from robot base toward bench, +y robot left. All optical centres are virtual. No mounts in physics.",
   "table_reference_xyz": [
     0,
@@ -54,7 +54,7 @@
         2000
       ],
       "design": "stock_mount_plan.json",
-      "scope": "LIBERO, both stock and fitted hand geometry. Archive front/195 remains independent."
+      "scope": "LIBERO. All three Panda profiles share this camera choice."
     },
     "paired_bowls": {
       "size_wh": [
@@ -501,7 +501,7 @@
         3
       ],
       "touch_hz": 500,
-      "default_geometry": "fitted"
+      "default_geometry": "compliant"
     },
     "Heat": {
       "camera_channels": {
@@ -530,7 +530,7 @@
         3
       ],
       "touch_hz": 500,
-      "default_geometry": "fitted"
+      "default_geometry": "compliant"
     },
     "lab": {
       "camera_channels": {
@@ -559,7 +559,7 @@
         3
       ],
       "touch_hz": 500,
-      "default_geometry": "fitted"
+      "default_geometry": "compliant"
     },
     "M3L": {
       "camera_channels": {
@@ -594,7 +594,7 @@
   "mounts": {
     "units": "SI unless stated otherwise. Markers are invisible and add no moving geometry or mass.",
     "Panda": {
-      "install": "Two flush coordinate frames at the centres of the inner faces. Preserve original pad and aperture.",
+      "install": "The centre and aperture are unchanged. The compliant profile replaces the two boxes and their visible skins with matching filleted hulls and recesses both finger shells.",
       "inner_faces": {
         "sites": [
           "ss_face_left",
@@ -613,7 +613,7 @@
           0,
           -4
         ],
-        "role": "Basis and location of the 77-point layout on each existing rigid pad."
+        "role": "Basis and position of the projected 77-point layout, including the curved margins of the compliant profile."
       },
       "axes_relative_to_finger": {
         "L": [
@@ -627,7 +627,32 @@
           "-Y"
         ]
       },
-      "output": "25 x 2 x 77 x 3, signed Fx Fy Fz in N. All pad geometry contacts projected to the plane."
+      "output": "25 x 2 x 77 x 3, signed Fx Fy Fz in N. All pad geometry contacts projected to the plane.",
+      "compliant": {
+        "id": "panda-compliant-v1",
+        "scope": "Each eligible contact involving a Panda pad or its finger shell, before the solver. Points act in parallel. Finger-finger contacts put two layers in series.",
+        "envelope_mm": [
+          16,
+          8,
+          16
+        ],
+        "corner_radius_mm": 0.5,
+        "flat_side_mm": 15,
+        "recess_mm": 1,
+        "normal_stiffness_N_per_m": 20000,
+        "reference_deflection_m": 0.001,
+        "nominal_drive_N": 20,
+        "reference_tip_kg": 0.01,
+        "damping_N_s_per_m": 28.284271247461902,
+        "step_s": 0.002,
+        "impratio": 20,
+        "condim": 4,
+        "sliding_friction": 1,
+        "torsional_friction_m": 0.005,
+        "exposure": "Signed XYZ per point only. Torque, identities and solver diagnostics are not channels.",
+        "law": "CONTACT.ko.md",
+        "calibrated": false
+      }
     },
     "M3L": {
       "install": "Existing moving fingers, 32 by 32 collision tiles per side. No added pads or regrasp.",

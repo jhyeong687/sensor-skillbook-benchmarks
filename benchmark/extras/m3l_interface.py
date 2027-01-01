@@ -132,7 +132,7 @@ class Session:
             public.update(mode=mode,channels=list(self.names),instruction='Insert the held peg into its socket.',
             actions='The native M3L absolute normalized xyz action, [-1,1]. 22 ms per command. 300 steps.',
             sample_period_s=self.dt,touch_format=self.fmt,synthetic=True,profile=self.profile,thermal_informative=False)
-            if self.contract:public.update(camera_channels=self.view_sources,contract='4.0.0',geometry='stock')
+            if self.contract:public.update(camera_channels=self.view_sources,contract=spec()['version'],geometry='stock')
             if mode=='B':public['kit']=list(self.fixed)
         packet={}
         for name in channels:

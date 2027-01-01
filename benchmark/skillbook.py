@@ -127,7 +127,7 @@ class Benchmark:
     def observe(self,name,*,move_id=None):
         if self.mode not in ('C','E') or name not in self.spec['channels']:raise ValueError('Select C or E and a declared channel')
         q={'op':'observe','name':name}
-        if move_id is not None:raise ValueError('v4 only exposes the current interval')
+        if move_id is not None:raise ValueError('The benchmark only exposes the current interval')
         return self._request(q)
     def finish(self,estimate=None,*,give_up=False):
         q={'op':'give_up' if give_up else 'finish'}

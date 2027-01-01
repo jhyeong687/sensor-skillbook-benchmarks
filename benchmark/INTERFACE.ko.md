@@ -2,6 +2,8 @@
 
 ## 관측
 
+v5에서 LIBERO·Heat·lab의 Panda 기본값은 `compliant`다. 물체 보정과 함께 손끝 접촉식을 변경했다. `fitted`는 이전 물체 보정과 사각 패드를, `stock`은 원본 접촉을 쓴다. M3L은 `stock`만 허용한다. [힘의 계산과 각 조건의 범위](CONTACT.ko.md)를 참고한다.
+
 기본 모드 A에서는 일곱 채널을 모두 제공한다. 언어 지시는 첫 응답에, 로봇 고유 상태는 매 응답에 포함한다. 형식이 같아도 서로 다른 집게의 하중과 영상 해상도는 직접 비교하지 않는다.
 
 | 이름 | 배열 | 의미 |
@@ -53,7 +55,8 @@ assert len(list_tasks()) == 130 and len(list_tasks(selected=True)) == 15
 assert describe("G1")["channels"]["feel_contact"]["shape"] == [25, 2, 77, 3]
 assert describe("Heat", mode="B")["fixed"][0] == "look_right"
 assert describe("M3L")["channels"]["feel_contact"]["shape"] == [11, 2, 77, 3]
-assert describe("O2")["geometry"] == "fitted"
+assert describe("O2")["geometry"] == "compliant"
+assert describe("O2", geometry="fitted")["geometry"] == "fitted"
 assert describe("O2", geometry="stock")["channels"]["feel_contact"]["reset_shape"] == [1, 2, 77, 3]
 env = Benchmark("G1", mode="E")
 print(env.spec["profile"]["actions"])
@@ -77,6 +80,7 @@ print(env.spec["profile"]["actions"])
 ```bash
 bash benchmark.sh info 100 --demo 0
 bash benchmark.sh info G2 --geometry stock
+bash benchmark.sh info O1 --geometry compliant --demo 0
 bash benchmark.sh info O1 --geometry fitted --demo 0
 bash benchmark.sh info Heat --layout 0 --goal 2
 bash benchmark.sh info lab --seed 321 --goal 0 --endpoint 4
@@ -87,5 +91,7 @@ bash benchmark.sh info G1 --tactile skillbook77
 ### 호스트 기록
 
 기본 출력은 `runs` 아래의 독립된 하위 폴더다. JSON 요청·응답은 `session.jsonl`, 요청한 배열은 `observation_NNNN.npz`에 저장한다. 정상 종료 시 각 환경은 `contact-raw.npz`에 최초 시점부터의 `tick`, `time_s`, `force_N[시각,2,77,3]`, `rate_hz`, `kind`, `width`를 따로 쓴다. 묻지 않았던 구간까지 담으므로 평가 호스트가 이 파일을 정책에서 격리한다. 이 파일의 힘은 77점으로 나눈 직후의 값이다. 물체명이나 정답은 담지 않는다.
+
+Panda는 같은 폴더에 호스트 전용 `contact-solver.npz`도 쓴다. 각 시점의 양쪽 패드 좌표계, 손가락 접촉별 기저, 물체 식별자, 힘·속도·가속도와 해석기 계수가 들어 있다. 접근 권한을 분리한다. 이 파일은 센서 입력과 전송 예산에 포함되지 않는다. `python -m kit.contact_report 기록폴더`로 저장한 두 배열을 대조할 수 있다. `compliant`에서 `--rows 분해.csv`를 지정하면 접촉별 법선력의 항과 잔차를 새 파일로 쓴다.
 
 공개 진입점은 `benchmark.sh`와 `skillbook.Benchmark`다. 기존 자료 검산에 필요한 내부 보관 도구에는 예전 격자·손 전체 합력·광학 모사 코드가 남아 있다. 공개 규격에서는 이를 선택할 수 없다.

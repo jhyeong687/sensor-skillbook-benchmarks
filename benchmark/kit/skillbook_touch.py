@@ -1,7 +1,7 @@
 """Read-only Sensor Skillbook tactile projection. No simulation or labels here.
 
 One time sample has shape [left/right, 77, Fx/Fy/Fz] and is in newtons.
-The normalized SO-ARM101 layout is fitted to each existing flat surface.
+The normalized SO-ARM101 layout is fitted to the projected face of each pad.
 Local x,y,z denote U,V and compressive N. No image, depth or goal inputs.
 """
 from functools import lru_cache
