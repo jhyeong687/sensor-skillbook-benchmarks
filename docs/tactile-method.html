@@ -16,7 +16,7 @@
 <nav aria-label="다른 페이지"><a href="index.html#streams">시연</a><a href="index.html#tour">센서 배치</a><a href="replay.html">촉각 검증 ↗</a></nav></div></header>
 <main id="content" class="paper">
 <div class="first">
- <p>벤치마크 5.2 · 설계 근거</p>
+ <p>벤치마크 5.3 · 설계 근거</p>
  <h1>언제 닿았고,<br><em>어디에 힘이 걸렸을까?</em></h1>
  <p>감각을 고르는 시점을 비교하려면 먼저 두 가지를 확인해야 합니다. 영상 사이의 접촉이 기록에 남는지, 그 힘이 물체와 손끝이 만나는 곳에서 나오는지입니다.</p>
  <nav class="jump" aria-label="본문 순서"><a href="#time">시점</a><a href="#geometry">충돌 형상</a><a href="#force">촉각</a><a href="#spike">힘의 급변</a><a href="#scope">비교 조건</a><a href="#camera">카메라</a><a href="#heat">온도와 소리</a><a href="#sources">논문</a></nav>
@@ -135,7 +135,8 @@
  </details>
  <h3 id="depth-check">시료에 가까워지면 손목 깊이가 왜 사라졌을까?</h3>
  <p>실험대에서 시료가 손목 카메라 앞으로 65.4&nbsp;mm까지 다가왔습니다. 기존의 195&nbsp;mm 하한보다 가까워 화면 전체가 비는 순간이 있었습니다. 열화상 대조와 실험대의 하한을 40&nbsp;mm로 함께 낮추고, 손목 RGB와 같은 위치에서 다시 읽었습니다.</p>
- <p>새 패드로 기존 명령을 재생했을 때 빈 화면은 열화상 대조에서 61장, 실험대에서 208장이었습니다. 수정 후 총 750장 중 빈 화면은 0장입니다. 이전에 유효했던 거리값과 로봇의 움직임은 그대로입니다.</p>
+ <p>새 패드로 기존 명령을 재생했을 때 빈 화면은 열화상 대조에서 61장, 실험대에서 208장이었습니다. 수정 후 총 750장 중 빈 화면은 0장입니다. 로봇의 움직임과 카메라 위치는 유지했습니다.</p>
+ <p>얇은 띠의 뒷면과 물체의 윤곽에서 다른 표면을 읽는 문제도 있었습니다. 두 확장 환경에서 픽셀 중심에 가장 가까운 표면을 양면으로 계산했습니다. <a href="depth.html#edges">같은 지점에서 수정 전후 비교 ↗</a></p>
  <div class="refs"><a href="depth.html?scene=Heat&amp;frame=98">그릇의 깊이 읽기 ↗</a><a href="depth.html?scene=lab&amp;frame=84">시료의 깊이 읽기 ↗</a><a href="readings/depth/frames.csv">프레임별 유효 픽셀</a></div>
  <details>
   <summary>카메라 지지대가 로봇과 부딪히지는 않나</summary>
@@ -199,5 +200,5 @@
  <a href="index.html#streams" class="outro">← 일곱 입력을 나란히 보기</a>
 </section>
 </main>
-<footer class="wrap"><span>Sensor Skillbook · 벤치마크 5.2</span><nav aria-label="자료"><a href="index.html">프로젝트</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.2.0">다운로드</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks">GitHub ↗</a></nav></footer>
+<footer class="wrap"><span>Sensor Skillbook · 벤치마크 5.3</span><nav aria-label="자료"><a href="index.html">프로젝트</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.3.0">다운로드</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks">GitHub ↗</a></nav></footer>
 </body></html>

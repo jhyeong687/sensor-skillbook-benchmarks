@@ -1,5 +1,5 @@
 {
-  "schema": "skillbook-mujoco/5.2",
+  "schema": "skillbook-mujoco/5.3",
   "units": "m, second, degree, newton. MuJoCo +z up. +x from robot base toward bench, +y robot left. All optical centres are virtual. No mounts in physics.",
   "table_reference_xyz": [
     0,
@@ -234,7 +234,7 @@
     ],
     "quantize_mm": 1,
     "invalid": 0,
-    "source": "First visible geometric surface in wrist RGB coordinates. Inclusive limits on the optical axis in metres before rounding to mm. No stereo model, target mask, hole filling or temporal substitution.",
+    "source": "Pixel-centre optical Z of the nearest visual surface on either side of a triangle. Float64 coverage before depth range and rounding. No stereo, target mask, hole filling or temporal substitution.",
     "scope": "Heat and lab. For LIBERO and M3L use benchmark_profiles.<profile>.depth_mm.",
     "reference": "Intel RealSense D400 family, September 2023, Table 4-11. D401/D405 Min-Z 40 mm at 424x240 is a design reference only. These virtual 384x288 images do not model that mode."
   },
@@ -540,7 +540,8 @@
         3
       ],
       "touch_hz": 500,
-      "default_geometry": "compliant"
+      "default_geometry": "compliant",
+      "depth_method": "pixel_center_two_sided"
     },
     "lab": {
       "camera_channels": {
@@ -569,7 +570,8 @@
         3
       ],
       "touch_hz": 500,
-      "default_geometry": "compliant"
+      "default_geometry": "compliant",
+      "depth_method": "pixel_center_two_sided"
     },
     "M3L": {
       "camera_channels": {

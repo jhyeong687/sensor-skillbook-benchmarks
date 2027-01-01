@@ -193,6 +193,8 @@ class Episode:
             public.update(geometry=self.geometry,touch_backend=self.backend,touch_format=self.touch_format,channels=list(NAMES),max_steps=1000,
                           frame='World metres, +x forward, +y robot left, +z up. Quaternions xyzw. Positive grip closes.')
             public['depth_range_mm']=[self.near_mm,self.far_mm]
+            if self.domain in ('bowls', 'lab') and self.near_mm != 195:
+                public['depth_method'] = 'pixel_center_two_sided'
             if self.domain=='stock':public.update(view_B=self.view_b)
             if self.protocol=='B':public['kit']=list(self.fixed)
             if self.contract:

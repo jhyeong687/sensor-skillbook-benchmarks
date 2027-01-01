@@ -328,7 +328,7 @@
   map.style.aspectRatio=String(aspect);panel.classList.toggle('wide',aspect>1);
   mask.height=Math.round(mask.width/aspect);
   const videoReady=new Promise((resolve,reject)=>{
-   vid.preload='auto';setVideo(vid,'media/sync/'+id+'.mp4?v=52',resolve,()=>reject(Error('시연 영상을 불러오지 못했습니다.')))
+   vid.preload='auto';setVideo(vid,'media/sync/'+id+'.mp4?v=53',resolve,()=>reject(Error('시연 영상을 불러오지 못했습니다.')))
   });
   Promise.all([SkillTracks.load(id),videoReady]).then(([x])=>{
    if(my!==tag)return;

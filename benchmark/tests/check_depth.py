@@ -54,17 +54,25 @@ class Depth(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     metric_to_mm(a, *invalid)
 
-    def test_shared_render_path(self):
-        with patch('kit.optics.mj.Renderer') as renderer:
+    def test_source_selection(self):
+        with patch('kit.optics.mj.Renderer') as renderer, patch.object(Views, 'surface') as surface:
             render = renderer.return_value
             raw = np.array([[.03999, .040, .06537, .070, .19499, .195, 2., 2.001]], 'f4')
             render.render.return_value = raw
+            surface.return_value.capture.return_value = raw
             for cls in (Views, LabViews, MountedViews):
+                surface.reset_mock()
+                renderer.reset_mock()
                 view = cls(None, None)
                 lo = 70 if cls == MountedViews else 40
                 self.assertEqual(view.near_mm, lo)
                 np.testing.assert_array_equal(view.read('measure_depth'), metric_to_mm(raw, lo, 2000))
-                render.update_scene.assert_called_with(None, camera='robot0_eye_in_hand', scene_option=view.opt)
+                if cls is MountedViews:
+                    surface.assert_not_called()
+                    render.update_scene.assert_called_with(None, camera='robot0_eye_in_hand', scene_option=view.opt)
+                else:
+                    surface.return_value.capture.assert_called_once_with(None)
+                    render.render.assert_not_called()
                 np.testing.assert_array_equal(view.read('look_wrist'), raw)
                 legacy = cls(None, None, near_mm=195)
                 np.testing.assert_array_equal(legacy.read('measure_depth'), [[0, 0, 0, 0, 0, 195, 2000, 0]])
@@ -90,6 +98,10 @@ class Depth(unittest.TestCase):
                 reply, values = e.handle(req)
                 lo, hi = b.spec['profile']['depth_mm']
                 self.assertEqual(reply['depth_range_mm'], [lo, hi])
+                if task in ('Heat', 'lab'):
+                    self.assertEqual(reply['depth_method'], 'pixel_center_two_sided')
+                    with self.assertRaisesRegex(ValueError, 'Wrist depth method'):
+                        client(b, req, dict(reply, depth_method='old'))
                 with self.assertRaisesRegex(ValueError, 'Wrist depth range'):
                     client(b, req, dict(reply, depth_range_mm=[195, 2000]))
                 frame = values['measure_depth']

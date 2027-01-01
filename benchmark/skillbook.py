@@ -73,6 +73,9 @@ class Benchmark:
             raise ValueError('Runner configuration does not match the requested benchmark')
         if q['op']=='begin' and self.spec['name']!='M3L' and reply.get('depth_range_mm')!=self.spec['profile']['depth_mm']:
             raise ValueError('Wrist depth range does not match the requested benchmark')
+        if (q['op']=='begin' and self.spec['name'] in ('Heat','lab') and
+                reply.get('depth_method') != self.spec['profile']['depth_method']):
+            raise ValueError('Wrist depth method does not match the requested benchmark')
         if 'file' in reply:
             target=Path(reply['file'])
             if target.name!=str(target) or target.suffix!='.npz':raise ValueError('Unexpected observation file')
@@ -115,7 +118,7 @@ class Benchmark:
             if set(packet)!=expected:raise ValueError('Unexpected requested channels')
         data={'proprio':reply['proprio'],**packet}
         if 'instruction' in reply:data['instruction']=reply['instruction']
-        meta={k:v for k,v in reply.items() if k in ('id','simulation_s','sensors','raw_bytes','terminated','success','steps','command','depth_range_mm')}
+        meta={k:v for k,v in reply.items() if k in ('id','simulation_s','sensors','raw_bytes','terminated','success','steps','command','depth_range_mm','depth_method')}
         return data,meta
     def step(self,action,*,observe_after=()):
         """Issue one normalized native action row. No reward or hidden task state."""

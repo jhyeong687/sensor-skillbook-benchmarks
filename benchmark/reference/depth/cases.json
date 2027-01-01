@@ -1,0 +1,302 @@
+[
+  {
+    "scene": "lab",
+    "frame": 126,
+    "x": 232,
+    "y": 216,
+    "selection": "grid",
+    "previous_mm": 291,
+    "current_mm": 105,
+    "ray_mm": 105.17510362541225,
+    "ray_geom": 135,
+    "visual": "sample_cell_1_cell_white",
+    "matches_52": true,
+    "front": {
+      "mm": 290.67283868789673,
+      "geom": 270
+    },
+    "both": {
+      "mm": 105.19108921289444,
+      "geom": 135
+    },
+    "detail_front": {
+      "mm": 290.6727194786072,
+      "geom": 270
+    },
+    "detail_both": {
+      "mm": 105.1751896739006,
+      "geom": 135
+    },
+    "cause": "backface"
+  },
+  {
+    "scene": "lab",
+    "frame": 227,
+    "x": 56,
+    "y": 216,
+    "selection": "grid",
+    "previous_mm": 250,
+    "current_mm": 181,
+    "ray_mm": 181.1489242694751,
+    "ray_geom": 131,
+    "visual": "sample_cell_1_cell_glass",
+    "matches_52": true,
+    "front": {
+      "mm": 249.6885061264038,
+      "geom": 270
+    },
+    "both": {
+      "mm": 249.6885061264038,
+      "geom": 270
+    },
+    "detail_front": {
+      "mm": 181.1489462852478,
+      "geom": 131
+    },
+    "detail_both": {
+      "mm": 181.1489462852478,
+      "geom": 131
+    },
+    "cause": "edge"
+  },
+  {
+    "scene": "lab",
+    "frame": 117,
+    "x": 136,
+    "y": 104,
+    "selection": "grid",
+    "previous_mm": 207,
+    "current_mm": 228,
+    "ray_mm": 228.1878605575292,
+    "ray_geom": 202,
+    "visual": "sample_cell_2_cell_top",
+    "matches_52": true,
+    "front": {
+      "mm": 206.7585587501526,
+      "geom": 205
+    },
+    "both": {
+      "mm": 206.7585587501526,
+      "geom": 205
+    },
+    "detail_front": {
+      "mm": 228.18797826766968,
+      "geom": 202
+    },
+    "detail_both": {
+      "mm": 228.18797826766968,
+      "geom": 202
+    },
+    "cause": "edge"
+  },
+  {
+    "scene": "lab",
+    "frame": 246,
+    "x": 24,
+    "y": 8,
+    "selection": "grid",
+    "previous_mm": 252,
+    "current_mm": 261,
+    "ray_mm": 260.95175150827754,
+    "ray_geom": 53,
+    "visual": "table_visual",
+    "matches_52": true,
+    "front": {
+      "mm": 252.45463848114014,
+      "geom": 278
+    },
+    "both": {
+      "mm": 252.45463848114014,
+      "geom": 278
+    },
+    "detail_front": {
+      "mm": 260.9512507915497,
+      "geom": 53
+    },
+    "detail_both": {
+      "mm": 260.9512507915497,
+      "geom": 53
+    },
+    "cause": "edge"
+  },
+  {
+    "scene": "lab",
+    "frame": 394,
+    "x": 216,
+    "y": 168,
+    "selection": "grid",
+    "previous_mm": 162,
+    "current_mm": 168,
+    "ray_mm": 168.11669695674976,
+    "ray_geom": 273,
+    "visual": "meter_dock_1_station_black",
+    "matches_52": true,
+    "front": {
+      "mm": 161.58634424209595,
+      "geom": 296
+    },
+    "both": {
+      "mm": 161.58634424209595,
+      "geom": 296
+    },
+    "detail_front": {
+      "mm": 168.11658442020416,
+      "geom": 273
+    },
+    "detail_both": {
+      "mm": 168.11658442020416,
+      "geom": 273
+    },
+    "cause": "edge"
+  },
+  {
+    "scene": "lab",
+    "frame": 159,
+    "x": 232,
+    "y": 216,
+    "selection": "grid",
+    "previous_mm": 88,
+    "current_mm": 90,
+    "ray_mm": 89.96347454067046,
+    "ray_geom": 131,
+    "visual": "sample_cell_1_cell_glass",
+    "matches_52": true,
+    "front": {
+      "mm": 87.65467256307602,
+      "geom": 135
+    },
+    "both": {
+      "mm": 87.65467256307602,
+      "geom": 135
+    },
+    "detail_front": {
+      "mm": 89.96347337961197,
+      "geom": 131
+    },
+    "detail_both": {
+      "mm": 89.96347337961197,
+      "geom": 131
+    },
+    "cause": "edge"
+  },
+  {
+    "scene": "lab",
+    "frame": 28,
+    "x": 200,
+    "y": 168,
+    "selection": "grid",
+    "previous_mm": 225,
+    "current_mm": 223,
+    "ray_mm": 223.33417504184624,
+    "ray_geom": 135,
+    "visual": "sample_cell_1_cell_white",
+    "matches_52": true,
+    "front": {
+      "mm": 225.072979927063,
+      "geom": 131
+    },
+    "both": {
+      "mm": 225.072979927063,
+      "geom": 131
+    },
+    "detail_front": {
+      "mm": 223.3343869447708,
+      "geom": 135
+    },
+    "detail_both": {
+      "mm": 223.3343869447708,
+      "geom": 135
+    },
+    "cause": "edge"
+  },
+  {
+    "scene": "Heat",
+    "frame": 139,
+    "x": 136,
+    "y": 152,
+    "selection": "grid",
+    "previous_mm": 117,
+    "current_mm": 116,
+    "ray_mm": 115.59965562335594,
+    "ray_geom": 88,
+    "visual": "akita_black_bowl_1_g0",
+    "matches_52": true,
+    "front": {
+      "mm": 116.65087938308716,
+      "geom": 88
+    },
+    "both": {
+      "mm": 116.65087938308716,
+      "geom": 88
+    },
+    "detail_front": {
+      "mm": 115.59955775737762,
+      "geom": 88
+    },
+    "detail_both": {
+      "mm": 115.59955775737762,
+      "geom": 88
+    },
+    "cause": "edge"
+  },
+  {
+    "scene": "Heat",
+    "frame": 121,
+    "x": 27,
+    "y": 6,
+    "selection": "full_max",
+    "previous_mm": 1422,
+    "current_mm": 330,
+    "ray_mm": 329.5272743894014,
+    "ray_geom": 11,
+    "visual": "table_visual",
+    "matches_52": true,
+    "front": {
+      "mm": 1421.9266176223755,
+      "geom": 0
+    },
+    "both": {
+      "mm": 1421.9266176223755,
+      "geom": 0
+    },
+    "detail_front": {
+      "mm": 329.5272886753082,
+      "geom": 11
+    },
+    "detail_both": {
+      "mm": 329.5272886753082,
+      "geom": 11
+    },
+    "cause": "edge"
+  },
+  {
+    "scene": "lab",
+    "frame": 0,
+    "x": 107,
+    "y": 219,
+    "selection": "full_max",
+    "previous_mm": 376,
+    "current_mm": 102,
+    "ray_mm": 102.31096084260258,
+    "ray_geom": 121,
+    "visual": "gripper0_finger2_visual",
+    "matches_52": true,
+    "front": {
+      "mm": 376.4968514442444,
+      "geom": 53
+    },
+    "both": {
+      "mm": 376.4968514442444,
+      "geom": 53
+    },
+    "detail_front": {
+      "mm": 102.31101512908936,
+      "geom": 121
+    },
+    "detail_both": {
+      "mm": 102.31101512908936,
+      "geom": 121
+    },
+    "cause": "edge"
+  }
+]

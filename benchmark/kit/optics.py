@@ -40,12 +40,24 @@ class Views:
             raise ValueError('Unknown depth setting')
         self.near_mm=lo if near_mm is None else near_mm
         self.m,self.d=m,d
+        self._surface = None
+        self._size = width, height
         self.ren=mj.Renderer(m,height=height,width=width)
         self.opt=mj.MjvOption()
         self.opt.geomgroup[:]=GROUP
         self.opt.sitegroup[:]=0
     def close(self):self.ren.close()
+    def surface(self):
+        if self._surface is None:
+            from .pixel_surface import SurfaceCamera
+            camera = self.m.cam('robot0_eye_in_hand').id
+            self._surface = SurfaceCamera(self.m, camera, *self._size, GROUP)
+        return self._surface
+
     def metric(self):
+        if self.depth_profile in ('Heat', 'lab') and self.near_mm != 195:
+            return self.surface().capture(self.d)
+        # Stock LIBERO and explicit reconstruction of legacy 195 mm recordings.
         self.ren.enable_depth_rendering()
         try:
             self.ren.update_scene(self.d,camera='robot0_eye_in_hand',scene_option=self.opt)

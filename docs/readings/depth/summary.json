@@ -5,18 +5,18 @@
     "frames": 235,
     "no_depth_before": 61,
     "no_depth_after": 0,
-    "valid_before": 11916679,
+    "valid_before": 11916692,
     "valid_after": 25989120,
-    "new_pixels": 14072441,
+    "new_pixels": 14072428,
     "target_visible_frames": 235,
     "target_out_of_view": [],
-    "target_pixels": 2674884,
-    "target_lost_195": 2281890,
+    "target_pixels": 2674876,
+    "target_lost_195": 2281882,
     "target_lost_70": 0,
     "target_lost_40": 0,
     "target_min_mm": 77.839,
     "frame_min_mm": 41.883,
-    "frame_max_mm": 1462.647,
+    "frame_max_mm": 1462.646,
     "exposure_at_contact": {
       "pad_target": {
         "frames": 107,
@@ -37,20 +37,37 @@
         "previously_empty_frames": 0
       }
     },
+    "all_pixels": {
+      "count": 25989120,
+      "depth_52_gt_1mm": 265,
+      "depth_53_gt_1mm": 0,
+      "changed": 5509,
+      "previous_max_mm": 1092.472725611,
+      "worst_previous_frame": 121,
+      "worst_previous_pixel": [
+        27,
+        6
+      ],
+      "sensor_max_mm": 0.499999998409,
+      "raw_max_mm": 1.9980461729574017e-10,
+      "rounded_differences": 0,
+      "sha256_mm": "f89f156e61aa482f7f19a7131d09eb7d2393f3da1ce9d8db51d61241a03aedca"
+    },
     "independent_rays": {
       "count": 101520,
-      "geom_id_differences": 2,
-      "raw_gt_1mm": 1,
-      "raw_p99_mm": 0.001711,
-      "raw_max_mm": 1.05122,
-      "max_frame": 139,
+      "previous_gt_1mm": 1,
+      "geom_id_differences": 0,
+      "raw_gt_1mm": 0,
+      "raw_p99_mm": 0.0,
+      "raw_max_mm": 3.727573805178963e-11,
+      "max_frame": 168,
       "max_pixel": [
-        136,
-        152
+        40,
+        40
       ],
-      "sensor_gt_1mm": 1,
-      "sensor_p99_mm": 0.49361,
-      "sensor_max_mm": 1.40034
+      "sensor_gt_1mm": 0,
+      "sensor_p99_mm": 0.4936,
+      "sensor_max_mm": 0.49999
     }
   },
   {
@@ -59,17 +76,17 @@
     "frames": 515,
     "no_depth_before": 208,
     "no_depth_after": 0,
-    "valid_before": 23860032,
+    "valid_before": 23859734,
     "valid_after": 56954880,
-    "new_pixels": 33094848,
+    "new_pixels": 33095146,
     "target_visible_frames": 513,
     "target_out_of_view": [
       287,
       288
     ],
-    "target_pixels": 1606128,
-    "target_lost_195": 1457955,
-    "target_lost_70": 272133,
+    "target_pixels": 1607219,
+    "target_lost_195": 1459028,
+    "target_lost_70": 272134,
     "target_lost_40": 0,
     "target_min_mm": 65.374,
     "frame_min_mm": 41.883,
@@ -78,13 +95,13 @@
       "pad_target": {
         "frames": 104,
         "with_depth": 104,
-        "min_pixels": 4328,
+        "min_pixels": 4334,
         "previously_empty_frames": 39
       },
       "hand_target": {
         "frames": 135,
         "with_depth": 135,
-        "min_pixels": 4254,
+        "min_pixels": 4259,
         "previously_empty_frames": 70
       },
       "hand_secondary": {
@@ -94,20 +111,37 @@
         "previously_empty_frames": 35
       }
     },
+    "all_pixels": {
+      "count": 56954880,
+      "depth_52_gt_1mm": 2261,
+      "depth_53_gt_1mm": 0,
+      "changed": 16379,
+      "previous_max_mm": 273.689039157,
+      "worst_previous_frame": 0,
+      "worst_previous_pixel": [
+        107,
+        219
+      ],
+      "sensor_max_mm": 0.499999990754,
+      "raw_max_mm": 1.0577139164524851e-09,
+      "rounded_differences": 0,
+      "sha256_mm": "43433f063775ece6e61f7e28859680fd57048442d3b1f58b545c4dab482292c3"
+    },
     "independent_rays": {
       "count": 222480,
-      "geom_id_differences": 39,
-      "raw_gt_1mm": 7,
-      "raw_p99_mm": 0.002172,
-      "raw_max_mm": 185.49774,
-      "max_frame": 126,
+      "previous_gt_1mm": 7,
+      "geom_id_differences": 0,
+      "raw_gt_1mm": 0,
+      "raw_p99_mm": 0.0,
+      "raw_max_mm": 4.5075054799781356e-11,
+      "max_frame": 422,
       "max_pixel": [
-        232,
-        216
+        120,
+        184
       ],
-      "sensor_gt_1mm": 7,
-      "sensor_p99_mm": 0.49401,
-      "sensor_max_mm": 185.8249
+      "sensor_gt_1mm": 0,
+      "sensor_p99_mm": 0.494,
+      "sensor_max_mm": 0.5
     }
   },
   {
@@ -116,33 +150,50 @@
     "frames": 235,
     "no_depth_before": 62,
     "no_depth_after": 0,
-    "valid_before": 11696078,
+    "valid_before": 11696090,
     "valid_after": 25989120,
-    "new_pixels": 14293042,
+    "new_pixels": 14293030,
     "target_visible_frames": 235,
     "target_out_of_view": [],
-    "target_pixels": 2884367,
-    "target_lost_195": 2491655,
+    "target_pixels": 2884343,
+    "target_lost_195": 2491632,
     "target_lost_70": 0,
     "target_lost_40": 0,
     "target_min_mm": 84.624,
     "frame_min_mm": 41.883,
-    "frame_max_mm": 1462.647,
+    "frame_max_mm": 1462.646,
     "exposure_at_contact": {},
+    "all_pixels": {
+      "count": 25989120,
+      "depth_52_gt_1mm": 280,
+      "depth_53_gt_1mm": 0,
+      "changed": 5570,
+      "previous_max_mm": 1062.568235059,
+      "worst_previous_frame": 32,
+      "worst_previous_pixel": [
+        4,
+        29
+      ],
+      "sensor_max_mm": 0.499999978001,
+      "raw_max_mm": 2.686704192456091e-10,
+      "rounded_differences": 0,
+      "sha256_mm": "3e6925087f39f6d89f407dc1ed2239347ec35714ff4b57ef0b11fc4c250c5dff"
+    },
     "independent_rays": {
       "count": 101520,
-      "geom_id_differences": 2,
-      "raw_gt_1mm": 1,
-      "raw_p99_mm": 0.001743,
-      "raw_max_mm": 14.80603,
-      "max_frame": 132,
+      "previous_gt_1mm": 1,
+      "geom_id_differences": 0,
+      "raw_gt_1mm": 0,
+      "raw_p99_mm": 0.0,
+      "raw_max_mm": 2.5146551507759796e-11,
+      "max_frame": 90,
       "max_pixel": [
-        264,
-        120
+        152,
+        8
       ],
-      "sensor_gt_1mm": 1,
-      "sensor_p99_mm": 0.49366,
-      "sensor_max_mm": 14.84633
+      "sensor_gt_1mm": 0,
+      "sensor_p99_mm": 0.49365,
+      "sensor_max_mm": 0.49999
     }
   },
   {
@@ -151,9 +202,9 @@
     "frames": 515,
     "no_depth_before": 213,
     "no_depth_after": 0,
-    "valid_before": 23526559,
+    "valid_before": 23526362,
     "valid_after": 56954880,
-    "new_pixels": 33428321,
+    "new_pixels": 33428518,
     "target_visible_frames": 505,
     "target_out_of_view": [
       287,
@@ -167,28 +218,45 @@
       487,
       488
     ],
-    "target_pixels": 1500474,
-    "target_lost_195": 1356257,
-    "target_lost_70": 150848,
+    "target_pixels": 1501208,
+    "target_lost_195": 1356975,
+    "target_lost_70": 150846,
     "target_lost_40": 0,
     "target_min_mm": 64.192,
     "frame_min_mm": 41.883,
     "frame_max_mm": 378.971,
     "exposure_at_contact": {},
+    "all_pixels": {
+      "count": 56954880,
+      "depth_52_gt_1mm": 1992,
+      "depth_53_gt_1mm": 0,
+      "changed": 15760,
+      "previous_max_mm": 216.565325755,
+      "worst_previous_frame": 131,
+      "worst_previous_pixel": [
+        292,
+        236
+      ],
+      "sensor_max_mm": 0.499999990807,
+      "raw_max_mm": 3.2645175451762043e-10,
+      "rounded_differences": 0,
+      "sha256_mm": "d59370b6cfd4ab72eeaa057f47b8a9522dc136ac3879f968cf518a4eccb1d2ca"
+    },
     "independent_rays": {
       "count": 222480,
-      "geom_id_differences": 46,
-      "raw_gt_1mm": 5,
-      "raw_p99_mm": 0.002245,
-      "raw_max_mm": 60.7022,
-      "max_frame": 132,
+      "previous_gt_1mm": 5,
+      "geom_id_differences": 0,
+      "raw_gt_1mm": 0,
+      "raw_p99_mm": 0.0,
+      "raw_max_mm": 4.5075054799781356e-11,
+      "max_frame": 280,
       "max_pixel": [
-        40,
-        120
+        200,
+        88
       ],
-      "sensor_gt_1mm": 5,
-      "sensor_p99_mm": 0.4943,
-      "sensor_max_mm": 60.8832
+      "sensor_gt_1mm": 0,
+      "sensor_p99_mm": 0.49428,
+      "sensor_max_mm": 0.49999
     }
   },
   {
@@ -197,33 +265,50 @@
     "frames": 235,
     "no_depth_before": 38,
     "no_depth_after": 0,
-    "valid_before": 12029417,
+    "valid_before": 12029415,
     "valid_after": 25989120,
-    "new_pixels": 13959703,
+    "new_pixels": 13959705,
     "target_visible_frames": 235,
     "target_out_of_view": [],
-    "target_pixels": 2576088,
-    "target_lost_195": 2183659,
+    "target_pixels": 2576087,
+    "target_lost_195": 2183658,
     "target_lost_70": 0,
     "target_lost_40": 0,
     "target_min_mm": 84.332,
     "frame_min_mm": 41.883,
-    "frame_max_mm": 1462.647,
+    "frame_max_mm": 1462.646,
     "exposure_at_contact": {},
+    "all_pixels": {
+      "count": 25989120,
+      "depth_52_gt_1mm": 268,
+      "depth_53_gt_1mm": 0,
+      "changed": 5585,
+      "previous_max_mm": 1062.568235059,
+      "worst_previous_frame": 32,
+      "worst_previous_pixel": [
+        4,
+        29
+      ],
+      "sensor_max_mm": 0.499999965817,
+      "raw_max_mm": 2.7401370061852504e-10,
+      "rounded_differences": 0,
+      "sha256_mm": "2b6d627322ac533aedce21f835f60f22b2d3612427517ab8eba0cadec366f092"
+    },
     "independent_rays": {
       "count": 101520,
+      "previous_gt_1mm": 1,
       "geom_id_differences": 0,
-      "raw_gt_1mm": 1,
-      "raw_p99_mm": 0.001734,
-      "raw_max_mm": 6.7198,
-      "max_frame": 143,
+      "raw_gt_1mm": 0,
+      "raw_p99_mm": 0.0,
+      "raw_max_mm": 1.3988810110276972e-11,
+      "max_frame": 140,
       "max_pixel": [
-        168,
-        168
+        376,
+        136
       ],
-      "sensor_gt_1mm": 1,
-      "sensor_p99_mm": 0.49384,
-      "sensor_max_mm": 6.86909
+      "sensor_gt_1mm": 0,
+      "sensor_p99_mm": 0.49383,
+      "sensor_max_mm": 0.5
     }
   },
   {
@@ -232,9 +317,9 @@
     "frames": 515,
     "no_depth_before": 213,
     "no_depth_after": 0,
-    "valid_before": 23542838,
+    "valid_before": 23542662,
     "valid_after": 56954880,
-    "new_pixels": 33412042,
+    "new_pixels": 33412218,
     "target_visible_frames": 505,
     "target_out_of_view": [
       287,
@@ -248,28 +333,45 @@
       487,
       488
     ],
-    "target_pixels": 1590529,
-    "target_lost_195": 1448490,
-    "target_lost_70": 272295,
+    "target_pixels": 1591574,
+    "target_lost_195": 1449515,
+    "target_lost_70": 272297,
     "target_lost_40": 0,
     "target_min_mm": 65.374,
     "frame_min_mm": 41.883,
     "frame_max_mm": 378.971,
     "exposure_at_contact": {},
+    "all_pixels": {
+      "count": 56954880,
+      "depth_52_gt_1mm": 2274,
+      "depth_53_gt_1mm": 0,
+      "changed": 16494,
+      "previous_max_mm": 211.566940569,
+      "worst_previous_frame": 131,
+      "worst_previous_pixel": [
+        278,
+        231
+      ],
+      "sensor_max_mm": 0.499999990754,
+      "raw_max_mm": 3.4629010770004243e-10,
+      "rounded_differences": 0,
+      "sha256_mm": "65ce0ca94fddce099cf8e254f4d7238c7582239c8bee46755913d567f2de23b1"
+    },
     "independent_rays": {
       "count": 222480,
-      "geom_id_differences": 53,
-      "raw_gt_1mm": 9,
-      "raw_p99_mm": 0.002194,
-      "raw_max_mm": 75.42639,
-      "max_frame": 161,
+      "previous_gt_1mm": 11,
+      "geom_id_differences": 0,
+      "raw_gt_1mm": 0,
+      "raw_p99_mm": 0.0,
+      "raw_max_mm": 1.0824674490095276e-10,
+      "max_frame": 484,
       "max_pixel": [
-        232,
-        216
+        88,
+        120
       ],
-      "sensor_gt_1mm": 11,
-      "sensor_p99_mm": 0.49441,
-      "sensor_max_mm": 75.1334
+      "sensor_gt_1mm": 0,
+      "sensor_p99_mm": 0.49437,
+      "sensor_max_mm": 0.49999
     }
   }
 ]

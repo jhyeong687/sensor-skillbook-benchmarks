@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 const $=id=>document.getElementById(id);
-const query=new URLSearchParams(location.search);
+let query=new URLSearchParams(location.search);
 const width=384,height=288;
 const bound=(v,hi)=>Math.min(hi,Math.max(0,Math.round(v)));
 const videoRate=20;
@@ -50,7 +50,7 @@ function loadData(name){
  entry.promise=new Promise((resolve,reject)=>Object.assign(entry,{resolve,reject}));
  cache.set(name,entry);
  const s=document.createElement('script');
- s.src='data/depth/'+name+'.js?v=52';
+ s.src='data/depth/'+name+'.js?v=53';
  s.onerror=()=>{cache.delete(name);s.remove();entry.reject(new Error('깊이 기록을 열 수 없습니다.'))};
  s.onload=()=>s.remove();
  document.head.append(s);
@@ -172,7 +172,7 @@ async function open(first,carry=false){
  v.playsInline=true;v.muted=true;v.preload='auto';v.setAttribute('aria-label','손목 RGB 영상');
  $('slot').replaceChildren(v);video=v;
  const metadata=waitFor(v,'loadedmetadata');
- v.src=geometry==='compliant'?'media/replay/'+scene+'.mp4?v=52':'media/sync/'+name+'.mp4?v=52';
+ v.src=geometry==='compliant'?'media/replay/'+scene+'.mp4?v=53':'media/sync/'+name+'.mp4?v=53';
  try{
   const [data]=await Promise.all([loadData(name),metadata]);
   if(id!==revision)return;
@@ -214,5 +214,23 @@ for(const view of views){
   e.preventDefault();x=bound(x+delta[0],width-1);y=bound(y+delta[1],height-1);locate();
  });
 }
+// A shared example may already have the same query and differ only by hash.
+// In that case native fragment navigation alone would leave the old frame shown.
+$('edgeLink').addEventListener('click',e=>{
+ if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ const address=new URL($('edgeLink').href);
+ query=address.searchParams;
+ const next=query.get('scene');
+ const ready=episode&&scene===next&&geometry==='compliant';
+ scene=next;geometry='compliant';threshold=40;
+ if(ready){
+  paint();
+  requestFrame(number('frame',episode.count-1),[number('x',width-1),number('y',height-1)]);
+ }else open(true);
+ try{history.replaceState(null,'',address.href)}catch{/* File URL, keep the current address. */}
+ $('rgb').focus({preventScroll:true});
+ $('inspect').scrollIntoView({block:'start'});
+});
 swatch();open(true);
 })();

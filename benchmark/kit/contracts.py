@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 
-VERSION = "5.2.0"
+VERSION = "5.3.0"
 
 
 def spec():
@@ -13,6 +13,10 @@ def spec():
     rig = json.loads(Path(__file__).with_name('rig.json').read_text(encoding='utf-8'))
     for name, profile in config['profiles'].items():
         mm = profile['depth_mm']
+        if name in ('Heat','lab') and not (
+                profile.get('depth_method') == rig['benchmark_profiles'][name].get('depth_method')
+                == 'pixel_center_two_sided'):
+            raise ValueError('Depth method mismatch for ' + name)
         if (mm != rig['benchmark_profiles'][name]['depth_mm'] or len(mm) != 2 or
                 not all(type(v) is int for v in mm) or not 0 < mm[0] < mm[1] <= 65535):
             raise ValueError('Depth configuration mismatch for ' + name)

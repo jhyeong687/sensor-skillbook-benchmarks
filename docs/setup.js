@@ -122,7 +122,7 @@ function dataFor(name){
  let resolve,reject;
  const promise=new Promise((yes,no)=>{resolve=yes;reject=no});
  tasks.set(name,{promise,resolve,reject});
- s.src=name.startsWith('live_')?'data/replay/'+name.slice(5)+'.js?v=52':'data/readouts/'+name+'.js?v=52';
+ s.src=name.startsWith('live_')?'data/replay/'+name.slice(5)+'.js?v=53':'data/readouts/'+name+'.js?v=53';
  s.onerror=()=>{tasks.delete(name);s.remove();reject(Error('기록 파일을 열 수 없습니다.'))};
  s.onload=()=>s.remove();document.head.append(s);
  return promise;
@@ -609,7 +609,7 @@ async function choose(code,opts={}){
    vid.currentTime=(requested+.14)*d.dt/d.stride;
   };
   vid.onloadeddata=()=>{if(request===token&&!vid.seeking)syncSeek()};
-  vid.src=d.live?'media/replay/'+d.video+'?v=52':'media/sync/'+d.video+'?v=52';vid.preload='auto';vid.load();
+  vid.src=d.live?'media/replay/'+d.video+'?v=53':'media/sync/'+d.video+'?v=53';vid.preload='auto';vid.load();
  }catch(e){if(request===token)fail('기록을 불러오지 못했습니다. 최신 브라우저에서 다시 열어 주세요.')}
 }
 function syncSeek(){
