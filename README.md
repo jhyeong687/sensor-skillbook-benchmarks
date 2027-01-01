@@ -1,10 +1,18 @@
 # When a Robot Needs to Sense
 
-**Sensor Skillbook · 벤치마크 세팅 5.0**
+**Sensor Skillbook · 벤치마크 v5 · 시연 자료 5.1**
 
 같은 동작을 할 때 로봇은 언제 어떤 감각을 요청해야 할까? 공개 조작 환경에 외부 영상 두 개, 손목 영상, 깊이, 촉각, 열화상, 소리를 연결했다. 시작 상태와 목표를 맞추고 관측을 전달하는 조건을 바꿀 수 있다. 정책 성능 평가는 아직 하지 않았다.
 
-[한국어 프로젝트 페이지](https://jhyeong687.github.io/sensor-skillbook-benchmarks/) · [관련 연구와 설계 근거](benchmark/DESIGN.ko.md) · [실행 키트](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.0.0/Bench-Kit.zip) · [Blender·GLB 원본](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.0.0/Sensor-Scenes.zip)
+[한국어 프로젝트 페이지](https://jhyeong687.github.io/sensor-skillbook-benchmarks/) · [관련 연구와 설계 근거](benchmark/DESIGN.ko.md) · [실행 키트](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.1.0/Bench-Kit.zip) · [Blender·GLB 원본](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.1.0/Sensor-Scenes.zip)
+
+## 270편 재생 검산
+
+보관된 초기 상태와 시연 명령만 사용했다. [시점별 비교](https://jhyeong687.github.io/sensor-skillbook-benchmarks/replay.html) · [검산 절차](benchmark/REPLAY.ko.md) · [전체 표](benchmark/reference/replay/records.csv)
+
+- LIBERO 130개 과제의 265편에서 한쪽 패드 합력은 2 ms 기록 기준 최대 86.67 N이다. 2 ms 사이에 50 N을 넘게 변한 5개 구간은 세 장면에서 나왔다.
+- 10 ms마다 읽은 모든 값이 0이어서 놓칠 50 ms 구간 94개에서 외부 접촉을 확인했다. 43편에서 앞뒤가 0인 단일 표본 113개를 확인했다.
+- 온도 대조와 실험대 각 한 편, M3L 핀 삽입 세 편은 따로 보고한다. 핀 삽입의 최대 186.59 N은 186.46 N으로 시작하는 시연에서 나왔다.
 
 ## 시뮬레이션을 시작하지 않고 확인하기
 
@@ -29,7 +37,8 @@ bash benchmark.sh info M3L
 
 | 확인할 장면 | 설정과 근거 |
 |---|---|
-| [4.21초, 영상 사이에 닿은 순간](https://jhyeong687.github.io/sensor-skillbook-benchmarks/?scene=Heat&tick=421#streams) | 지난 기록의 왼쪽 패드에 7.89 N이 걸렸다. 앞뒤 영상에 맞춘 값만 보면 0 N이다. 새 키트는 요청할 때 직전 동작의 2 ms 단위 힘을 모두 전달한다. [시각과 전달 방식](benchmark/INTERFACE.ko.md) |
+| [4.534초, 그릇을 스친 순간](https://jhyeong687.github.io/sensor-skillbook-benchmarks/?scene=L2&geometry=compliant&tick=2267#streams) | 새 패드의 왼쪽 합력이 10.27 N이다. 앞뒤 2 ms의 값은 모두 0 N이다. [시각과 전달 방식](benchmark/INTERFACE.ko.md) |
+| [6.378초, 팩이 바구니에 닿은 순간](https://jhyeong687.github.io/sensor-skillbook-benchmarks/?scene=R93&geometry=compliant&tick=3189#streams) | 왼쪽 패드가 19.98 → 86.67 → 32.52 N으로 바뀐다. [물체 사이 접촉과 손끝 기록](https://jhyeong687.github.io/sensor-skillbook-benchmarks/replay.html#impact) |
 | [로봇이 닿는 면과 보이는 면](https://jhyeong687.github.io/sensor-skillbook-benchmarks/tactile-method.html#geometry) | 그릇, 캔, 모카포트, 상자의 실제 모델 단면이다. 기본값 `compliant`는 물체를 보정하고 Panda 손끝의 접촉 계산도 바꾼다. 원본 조건에는 `--geometry stock`을 쓴다. [형상별 자료](benchmark/reference/setup/registration.json) |
 | [패드에 힘이 없는 접시 밀기](https://jhyeong687.github.io/sensor-skillbook-benchmarks/?scene=G2&contact=1#streams) | 손가락 몸체나 손바닥으로 밀 때는 패드 힘이 없을 수 있다. 광학 영상과 구분해 양쪽 77점의 세 축을 한 채널로 읽는다. [계산과 한계](benchmark/TACTILE.ko.md) |
 | [팔에 가려진 접시](https://jhyeong687.github.io/sensor-skillbook-benchmarks/?scene=Heat&geometry=stock&tick=670#streams) | LIBERO의 사선과 손목 시점을 유지한다. Heat에서 외부 시점 하나만 쓰는 기본 조합은 앞 사선을 택한다. [선택 기준](benchmark/kit/stock_mount_plan.json) |
@@ -38,6 +47,6 @@ bash benchmark.sh info M3L
 
 촉각은 한 가지다. `feel_contact`는 국소 좌표의 `float32[시각, 2, 77, 3]` 배열이며 단위는 N이다. 한 동작당 Panda는 25개 시점, M3L은 11개 시점이다. 행동 결정 간격은 각각 50 ms와 22 ms로 유지된다. 관측을 요청하지 않아도 사건을 알려 주는 기능은 없다. 열화상과 소리는 합성 신호다.
 
-[웹 시연](docs/)은 이전 조건의 저장 기록이다. 새 Panda 손 확대도에는 v5의 충돌 메시를 사용했다. 화면의 촉각은 Panda 10 ms, 핀 삽입 22 ms 간격이며 새 키트의 2 ms 출력을 보간한 영상이 아니다. 3D 묶음에는 20개 장면과 집게 상세도 2개가 있다.
+[웹 시연](docs/) 27편은 새 2 ms 촉각 기록을 사용한다. Panda 대표 17편은 이전 사각 패드와 벤치마크 원본의 10 ms 기록도 선택할 수 있다. 배치도는 설치를 설명하는 Blender 원본 20장면과 집게 상세도 2개다.
 
-새 조건의 동작 실험은 하지 않았다. 이전 물체 보정 조건은 `--geometry fitted`로 지정한다. [v4.0 자료](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v4.0.0)는 별도 보관했다.
+물리 계약 버전은 5.0.0 그대로다. 자료 5.1은 기존 명령 재생, 재현 도구와 웹 표시를 추가했다. 별도의 [5.0 배포본](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.0.0)은 보존했다.

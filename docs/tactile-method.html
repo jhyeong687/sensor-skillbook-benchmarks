@@ -6,15 +6,17 @@
 <title>벤치마크 설계 근거 · When a Robot Needs to Sense</title>
 <meta name="description" content="같은 조작에서 센서 선택을 비교하려면 무엇을 고정해야 할까요? 카메라와 촉각의 설계 근거를 저장된 접촉 기록, 논문, 구현과 함께 설명합니다.">
 <link rel="stylesheet" href="setup.css?v=5"><link rel="stylesheet" href="evidence.css?v=5">
+<link rel="stylesheet" href="replay.css?v=51">
 <script defer src="evidence.js?v=5"></script>
+<script defer src="data/replay-windows.js?v=51"></script><script defer src="replay.js?v=51"></script>
 </head>
 <body>
 <a class="skip" href="#content">본문으로</a>
 <header class="mast"><div class="wrap bar"><a class="brand" href="index.html">Sensor Skillbook</a>
-<nav aria-label="다른 페이지"><a href="index.html#streams">시연</a><a href="index.html#tour">센서 배치</a><a href="index.html">처음으로 ↗</a></nav></div></header>
+<nav aria-label="다른 페이지"><a href="index.html#streams">시연</a><a href="index.html#tour">센서 배치</a><a href="replay.html">촉각 검증 ↗</a></nav></div></header>
 <main id="content" class="paper">
 <div class="first">
- <p>벤치마크 설계 근거 · v5.0</p>
+ <p>벤치마크 설계 근거 · 시연 5.1</p>
  <h1>언제 닿았고,<br><em>어디에 힘이 걸렸을까?</em></h1>
  <p>감각을 고르는 시점을 비교하려면 먼저 두 가지를 확인해야 합니다. 영상 사이의 접촉이 기록에 남는지, 그 힘이 물체와 손끝이 만나는 곳에서 나오는지입니다.</p>
  <nav class="jump" aria-label="본문 순서"><a href="#time">시점</a><a href="#geometry">충돌 형상</a><a href="#force">촉각</a><a href="#spike">힘의 급변</a><a href="#scope">비교 조건</a><a href="#camera">카메라</a><a href="#heat">온도와 소리</a><a href="#sources">논문</a></nav>
@@ -22,26 +24,13 @@
 
 <section id="time">
  <h2>영상 두 장만 보면 놓치는 순간</h2>
- <p>따뜻한 그릇에 손을 뻗는 장면입니다. 왼쪽 패드에 걸린 힘은 4.20초와 4.25초에 모두 0&nbsp;N입니다. 그사이 <strong>4.21초에는 7.89&nbsp;N</strong>이 걸렸습니다. 아래 시각을 누르면 같은 기록을 패드 위에서 볼 수 있습니다.</p>
- <figure>
-  <div class="graph">
-   <div class="chartHeader"><b>왼쪽 패드 합력의 크기</b><span>Heat · 보정 형상 · N</span></div>
-   <div class="timeline">
-    <a href="index.html?scene=Heat&amp;tick=420#streams" class="boundary" aria-label="4.20초, 0 뉴턴 장면 열기"><b>0</b><i style="--h:0px"></i><span>4.20</span></a>
-    <a href="index.html?scene=Heat&amp;tick=421#streams" class="peak" aria-label="4.21초, 7.89 뉴턴 장면 열기"><b>7.89</b><i style="--h:100px"></i><span>4.21</span></a>
-    <a href="index.html?scene=Heat&amp;tick=422#streams" class="" aria-label="4.22초, 0.008 뉴턴 장면 열기"><b>0.008</b><i style="--h:0.097px"></i><span>4.22</span></a>
-    <a href="index.html?scene=Heat&amp;tick=423#streams" class="" aria-label="4.23초, 0 뉴턴 장면 열기"><b>0</b><i style="--h:0px"></i><span>4.23</span></a>
-    <a href="index.html?scene=Heat&amp;tick=424#streams" class="" aria-label="4.24초, 0 뉴턴 장면 열기"><b>0</b><i style="--h:0px"></i><span>4.24</span></a>
-    <a href="index.html?scene=Heat&amp;tick=425#streams" class="boundary" aria-label="4.25초, 0 뉴턴 장면 열기"><b>0</b><i style="--h:0px"></i><span>4.25</span></a>
-   </div>
-   <div class="chartLabels"><span>양 끝에만 영상이 있습니다.</span><b>10&nbsp;ms 간격 · 초</b></div>
-  </div>
-  <figcaption>이전 시연의 저장 간격은 촉각 10&nbsp;ms, 영상 50&nbsp;ms입니다. 힘의 정확한 시작 시각과 지속 시간은 이 기록만으로 알 수 없습니다. 사이를 보간하지 않았습니다.</figcaption>
- </figure>
+ <p>따뜻한 그릇에 손을 뻗는 장면입니다. 4.20초와 4.25초에는 두 패드에 힘이 없습니다. 사이에 왼쪽 패드가 그릇에 두 번 닿았습니다. 같은 기록에서 읽는 간격을 바꿔 보세요.</p>
+ <div class="demostrip" data-example="Heat L2" data-decimate="yes"></div>
+ <div class="refs"><a href="replay.html#brief">LIBERO 265편에서 10 ms 간격으로 놓친 구간 94개 ↗</a></div>
  <p>새 키트는 물리 엔진이 힘을 계산할 때마다 <strong>2&nbsp;ms 간격</strong>으로 양쪽의 세 축을 기록합니다. 촉각을 요청하면 직전 동작 구간을 시간순으로 전부 받습니다. Panda는 25개, 핀 삽입 집게는 11개 시점입니다. 한순간의 큰 힘도, 방향이 바뀌는 과정도 그대로 둡니다.</p>
  <div class="box"><p><strong>기록과 반응은 다릅니다.</strong> 동작을 바꿀 기회는 여전히 50&nbsp;ms 또는 22&nbsp;ms마다 옵니다. 요청하지 않은 감각으로 접촉 알림을 주지 않습니다. 그다음 동작까지 지나면 지난 구간을 소급해서 받을 수 없습니다. 2&nbsp;ms보다 짧은 실제 접촉을 항상 감지한다는 의미도 아닙니다.</p></div>
- <details><summary>저장된 LIBERO 시연에서는 얼마나 자주 보였나</summary>
-  <p>보정 형상 265편에서 완전한 50&nbsp;ms 구간 41,359개를 확인했습니다. 양쪽 중 더 큰 패드 합력이 양 끝에서 0.01&nbsp;N 이하이고 내부 네 시점 중 한 번이라도 이를 넘은 구간은 <strong>199개</strong>였습니다. 원본 형상에서는 220개였습니다. 보정형 199개 구간은 109편에 걸쳐 있습니다. 각 구간의 최대 시점에 모두 패드와 외부 물체 사이의 접촉이 있었습니다. 물체가 지시한 대상인지, 이 신호가 동작에 꼭 필요한지는 이 숫자로 알 수 없습니다.</p>
+ <details><summary>이전 조건의 10 ms 기록에서는 얼마나 자주 보였나</summary>
+  <p>이전 물체 보정 조건 265편에서 완전한 50&nbsp;ms 구간 41,359개를 확인했습니다. 양쪽 중 더 큰 패드 합력이 양 끝에서 0.01&nbsp;N 이하이고 내부 네 시점 중 한 번이라도 이를 넘은 구간은 <strong>199개</strong>였습니다. 원본 형상에서는 220개였습니다. 보정형 199개 구간은 109편에 걸쳐 있습니다. 각 구간의 최대 시점에 모두 패드와 외부 물체 사이의 접촉이 있었습니다. 물체가 지시한 대상인지, 이 신호가 동작에 꼭 필요한지는 이 숫자로 알 수 없습니다.</p>
   <p>0.01 N은 저장된 사례를 찾기 위한 기준입니다. 새 입력에서는 이 기준으로 값을 버리지 않습니다. 원기록의 저장 정밀도보다 약하거나 기록 사이에 지나간 힘은 복원할 수 없습니다. M3L의 옛 기록은 22&nbsp;ms마다 한 점만 있어 이 집계에서 뺐습니다.</p>
   <div class="refs"><a href="readings/v4/registration.json">네 가지 기준으로 다시 센 결과</a><a href="readings/v4/short-events.csv">구간별 시작·최대·끝 값</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/blob/main/benchmark/kit/pad_window.py">시각과 전달 규칙</a></div>
  </details>
@@ -99,7 +88,7 @@
   <p>Panda는 16 × 16&nbsp;mm, 핀 삽입은 22 × 37.5&nbsp;mm에 같은 점 배치를 맞춥니다. 패드의 옆면과 뒤쪽 접촉은 안쪽 면에 투영하므로 음의 Z값도 나옵니다. 집게끼리 맞닿은 힘도 기록합니다. 점당 색 범위는 ±10&nbsp;N으로 고정하고 범위 밖의 값도 숫자와 원자료에 남깁니다.</p>
  </details>
  <details><summary>접시를 밀고 있는데 왜 0 N일까?</summary>
-  <p>접시 밀기에서는 손가락 몸체가 먼저 닿습니다. 패드 밖에 닿은 힘은 손끝으로 옮기지 않습니다. 보정형의 저장 기록에서 외부 물체가 손에 닿은 99,769개 시점 중 31,330개는 패드 바깥쪽만 닿았습니다. 이때도 위치와 자세를 영상에서 확인할 수 있습니다.</p>
+  <p>새 패드로 접시 밀기 시연 10편을 재생했을 때 손끝 패드가 외부 물체에 닿은 기록은 없었습니다. 대표 시연 00에서는 손가락 몸체가 접시에 닿습니다. 패드 밖에 닿은 힘은 손끝으로 옮기지 않습니다. 이전 보정형의 저장 기록에서 외부 물체가 손에 닿은 99,769개 시점 중 31,330개는 패드 바깥쪽만 닿았습니다. 이때도 위치와 자세를 영상에서 확인할 수 있습니다.</p>
   <div class="refs"><a href="index.html?scene=G2&amp;contact=1#streams">접시 밀기</a><a href="index.html?scene=K1&amp;contact=1#streams">손바닥 접촉</a><a href="index.html?scene=20101&amp;contact=1#streams">핀 접촉</a></div>
  </details>
  <div class="refs"><a href="index.html#tour">3D 장착 위치</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/blob/main/benchmark/kit/layout.csv">점 배치</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/blob/main/benchmark/TACTILE.ko.md">좌표와 계산식</a></div>
@@ -108,8 +97,9 @@
 <section id="spike">
  <h2>손끝의 힘은 왜 튀었을까?</h2>
  <p>스토브 손잡이와 패드가 0.169&nbsp;mm 겹쳤을 때 한 점에 609.20&nbsp;N이 걸렸습니다. 접촉 계산에서 손잡이의 특성과 손끝 재질이 만나 아주 작은 겹침에도 큰 힘을 만들었습니다. 다른 장면에서는 전자레인지와 패드 사이에 틈이 남아도 힘이 생겼습니다.</p>
- <p><strong>v5에서는 Panda 손끝의 접촉 조건을 바꿨습니다.</strong> 틈이 남으면 힘을 계산하지 않고, 물체가 바뀌어도 한 접촉에서 겹친 깊이에 곱하는 계수를 일정하게 유지합니다. 2&nbsp;ms 동안만 잡힌 힘도 기록합니다.</p>
- <div class="refs"><a href="contact-model.html">패드 간격을 바꾸며 원인 보기 ↗</a><a href="index.html?scene=G4&amp;geometry=stock&amp;tick=1174#streams">이전 와인병 시연 11.74초</a><a href="readings/v5/load-path.csv">큰 힘이 기록된 접촉 155개</a></div>
+ <p><strong>v5에서는 Panda 손끝의 접촉 조건을 바꿨습니다.</strong> 틈이 남으면 힘을 계산하지 않고, 물체가 바뀌어도 한 접촉에서 겹친 깊이에 곱하는 계수를 일정하게 유지합니다. 한 표본에만 잡힌 힘도 남깁니다.</p>
+ <p>같은 스토브 시연의 3.030초에 새 패드도 같은 손잡이에 닿았습니다. 왼쪽 패드 합력은 27.27&nbsp;N입니다. 새 조건의 LIBERO 265편에서 가장 큰 합력은 86.67&nbsp;N으로 주스 팩과 바구니가 맞닿은 순간에 나왔습니다.</p>
+ <div class="refs"><a href="replay.html#impact">남은 세 충돌 보기 ↗</a><a href="contact-model.html">패드 간격을 바꾸며 원인 보기 ↗</a><a href="index.html?scene=G4&amp;geometry=stock&amp;tick=1174#streams">이전 와인병 시연 11.74초</a><a href="readings/v5/load-path.csv">큰 힘이 기록된 접촉 155개</a></div>
 </section>
 
 <section id="scope">
@@ -119,7 +109,7 @@
  <div class="box"><p><strong>비교할 때 고정할 것</strong>　과제와 배치, 시드, 충돌 형상, 카메라, 촉각 형식, 동작 횟수를 맞춥니다. 지시문과 로봇 상태는 모두에게 줍니다. 일곱 채널을 모두 받을지, 미리 정한 조합만 받을지, 필요한 순간에 요청할지를 달리합니다.</p></div>
  <details><summary>같은 채널 수가 같은 정보량을 보장할까?</summary>
   <p>한 동작 뒤 촉각 배열만 해도 Panda는 46,200바이트, 핀 삽입은 20,328바이트입니다. 관측을 거듭 요청해도 물리 시간은 멈춰 있습니다. 요청 수, 전달 바이트, 지연과 동작 수를 따로 제한하고 기록해야 합니다. 현재 키트에는 공통 비용 상한이 없습니다.</p>
-  <p>LIBERO의 원본·물체 보정·새 패드 조건, 같은 배치에서 온도를 바꾸는 Heat, 정밀 삽입용 M3L, 자체 실험대는 구분해서 보고합니다. 지금 공개한 것은 벤치마크 설정과 저장 기록입니다. 정책 성능은 평가하지 않았습니다.</p>
+  <p>LIBERO의 원본·물체 보정·새 패드 조건, 같은 배치에서 온도를 바꾸는 Heat, 정밀 삽입용 M3L, 자체 실험대는 구분해서 보고합니다. 지금 공개한 것은 벤치마크 설정과 기존 명령 재생 기록입니다. 정책 성능은 평가하지 않았습니다.</p>
  </details>
  <div class="refs"><a href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO 원본</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/blob/main/benchmark/TASKS.ko.md">과제별 선정 이유</a><a href="readings/benchmark.json">입력·동작 규격</a></div>
 </section>
@@ -140,11 +130,12 @@
   <p>15개 과제에서 시연 10개씩, 시연마다 11개 시점을 사용했습니다. 먼저 로봇과 센서 사이의 간격 조건을 확인했습니다. 각 시점의 첫 대상 픽셀 수를 64로 나누고 최댓값을 1로 제한했습니다. 이 값을 과제별로 평균 낸 뒤 후보별 최저 과제 점수가 가장 높은 위치를 골랐습니다. 64픽셀은 가까운 물체의 영향이 지나치게 커지지 않게 정한 기준입니다.</p>
   <p>G2의 110개 시점 중 목표가 64픽셀 미만인 경우는 원래 A에서 0회, 수직 후보에서 27회, 선택한 B에서 2회였습니다. G2만 보면 다른 후보도 좋았습니다. 15개 과제 공통 배치로 고른 뒤 과제당 다른 시연 4개에서 확인한 최저 과제 값은 앞 사선 0.119, 왼쪽 위 0.252였습니다.</p>
   <p>기준을 바꿔 보면 선택도 달라집니다. 후보를 고르는 자료에서 16픽셀과 64픽셀은 왼쪽 위, 256픽셀은 오른쪽 위의 최저 과제 값이 가장 컸습니다. 공개 설정은 처음 정한 64픽셀을 따릅니다.</p>
-  <p>원본 LIBERO는 손목 깊이의 허용 범위를 70–2,000&nbsp;mm로 정했습니다. 별도 60개 시연에서 첫 목표 접촉 직후 거리 하한을 195&nbsp;mm로 두면 5개, 70&nbsp;mm로 두면 60개에서 목표 픽셀이 남았습니다. 같은 거리 영상의 허용 범위를 넓힌 효과입니다. 실물 근거리 성능이나 로봇 성공률을 뜻하지 않습니다.</p>
+  <p>LIBERO는 손목 깊이의 허용 범위를 70–2,000&nbsp;mm로 정했습니다. 별도 60개 시연에서 첫 목표 접촉 직후 거리 하한을 195&nbsp;mm로 두면 5개, 70&nbsp;mm로 두면 60개에서 목표 픽셀이 남았습니다. 같은 거리 영상의 허용 범위를 넓힌 효과입니다. 실물 근거리 성능이나 로봇 성공률을 뜻하지 않습니다.</p>
   <div class="refs"><a href="readings/stock_mount_plan.json">후보와 선택식</a><a href="readings/mount-stock-summary.json">전체 집계</a><a href="readings/v3/views.json">시연 210개 원자료</a><a href="readings/v3/G2_dev.csv">G2 시점별 픽셀</a><a href="readings/v3/G2_verification.csv">별도 시연</a></div>
  </details>
  <details>
   <summary>카메라 지지대가 로봇과 부딪히지는 않나</summary>
+  <p>Heat와 실험대는 195–2,000&nbsp;mm 사양을 유지했습니다. 새 시연의 전체 화면에서 유효한 깊이값이 없는 프레임이 각각 235장 중 61장과 515장 중 208장입니다. 이때는 0을 그대로 두고 ‘유효 거리 밖’으로 표시합니다. 0을 물체까지의 거리로 해석하지 않습니다.</p>
   <p>카메라는 시뮬레이션의 가상 시점입니다. Blender 배치도에서는 Heat의 지지대를 뒤쪽 외곽으로 옮겨 접시 위를 비웠습니다. 저장 자세 235개에서 로봇과 고정 장치의 경계 상자 사이 최소 거리는 약 167&nbsp;mm였습니다. 원래 광학 중심은 유지했습니다. 이 수치는 연속 경로나 배선, 실물 안전을 보증하지 않습니다.</p>
   <div class="refs"><a href="readings/v3/heat-clearance.json">간격</a><a href="readings/v3/pose_comparison.json">수정 전후 좌표</a></div>
  </details>
@@ -205,5 +196,5 @@
  <a href="index.html#streams" class="outro">← 일곱 입력을 나란히 보기</a>
 </section>
 </main>
-<footer class="wrap"><span>Sensor Skillbook · 벤치마크 v5.0</span><nav aria-label="자료"><a href="index.html">프로젝트</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.0.0">다운로드</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks">GitHub ↗</a></nav></footer>
+<footer class="wrap"><span>Sensor Skillbook · 벤치마크 v5 · 시연 5.1</span><nav aria-label="자료"><a href="index.html">프로젝트</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.1.0">다운로드</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks">GitHub ↗</a></nav></footer>
 </body></html>

@@ -1,9 +1,15 @@
 # When a Robot Needs to Sense
-## 센서 스킬북 · 시뮬레이션 벤치마크 5.0
+## 센서 스킬북 · 시뮬레이션 벤치마크 v5 · 시연 5.1
 
 공개 과제에서 같은 시작 상태와 성공 조건을 유지하며 어떤 센서 정보를 받을지 선택한다. 7개 관측은 외부 영상 두 개, 손목 영상, 손목 깊이, 촉각, 열화상, 소리다. 언어 지시와 로봇의 고유 상태는 별도다.
 
 [프로젝트 페이지](https://jhyeong687.github.io/sensor-skillbook-benchmarks/) · [선행 연구와 설계 근거](DESIGN.ko.md) · [한국어 과제 목록](tasks.ko.csv) · [과제별 시작 조건](catalog.json) · [환경 규격](benchmark.json) · [센서 배치](kit/rig.json) · [입출력 설명](INTERFACE.ko.md)
+
+### 시연을 다시 읽은 결과
+
+[시각별 확인](https://jhyeong687.github.io/sensor-skillbook-benchmarks/replay.html) · [명령과 원자료](REPLAY.ko.md) · [270편 전체 표](reference/replay/records.csv)
+
+규격 5.0.0의 물리 조건을 유지하고, 저장된 270편을 재생해 1,056,212개 촉각 시점을 확인했다. 정책 학습이나 평가를 실행하지 않았다. NumPy가 있는 환경에서 `python replay/check.py`를 실행하면 MuJoCo를 열지 않고 집계를 다시 계산한다.
 
 ### 우선 설정만 확인하기
 
@@ -32,12 +38,12 @@ bash benchmark.sh info M3L
 
 한 시점만 고르면 접촉이 사라질 수 있어 물리 해석 간격인 2 ms마다 한 값을 남긴다. 관측 요청 시 직전 동작의 모든 표본을 돌려준다. 정책의 다음 동작 선택은 50 ms 또는 22 ms마다 가능하다. 표본은 미래의 접촉을 알려 주지 않으며, 요청하지 않은 구간의 기록은 호스트에서만 보관한다.
 
-웹의 [4.21초 사례](https://jhyeong687.github.io/sensor-skillbook-benchmarks/?scene=Heat&tick=421#streams)는 예전에 저장한 Panda 10 ms 간격의 자료다. M3L 웹 자료는 22 ms 간격이다. 두 기록 모두 2 ms 자료로 보간하지 않았다.
+[웹의 4.228초 사례](https://jhyeong687.github.io/sensor-skillbook-benchmarks/?scene=Heat&geometry=compliant&tick=2114#streams)는 2 ms 간격 원자료다. 왼쪽 패드에 1.23 N이 걸렸다. 양쪽 영상 시점과 그 사이 10 ms 간격으로는 모두 0 N이다. 이전 비교 기록은 따로 표시한다.
 
 ### 충돌 형상과 시점
 
 - Panda 기본값 `--geometry auto`는 `compliant`다. 지정된 물체에 맞춘 충돌체와 둥근 손끝을 쓴다. 패드와 손가락 몸체의 접촉은 틈이 남은 동안 활성화되지 않는다. 한 접촉에서 중첩 깊이에 곱하는 계수를 물체별 기준 역질량과 분리했다. [기존 값이 튄 원인과 새 계산](CONTACT.ko.md)을 참조한다.
-- 공개 LIBERO의 물리 조건은 `--geometry stock`, 이전 물체 보정 조건은 `--geometry fitted`다. 저장된 [원본과 보정형 265쌍](reference/setup/geometry-pairs.csv) 중 42쌍에서 마지막 목표 충족 여부가 다르다. 조건별로 궤적이 달라질 수 있어 섞지 않는다. 새 물리 조건은 정적 검사까지 마쳤고, 웹 시연과 수치는 이전 기록이다. M3L은 `stock`만 쓴다.
+- 공개 LIBERO의 물리 조건은 `--geometry stock`, 이전 물체 보정 조건은 `--geometry fitted`다. 저장된 [원본과 보정형 265쌍](reference/setup/geometry-pairs.csv) 중 42쌍에서 마지막 목표 충족 여부가 다르다. 조건별로 궤적이 달라질 수 있어 섞지 않는다. 새 조건의 [재생 결과](reference/replay/summary.json)는 힘과 시각만 확인한다. M3L은 `stock`만 쓴다.
 - LIBERO는 사선 `agentview`, 왼쪽 위 보조 영상, 원래 손목 영상을 쓴다. 손목 깊이 범위는 70–2,000 mm다. Heat는 위쪽과 앞 사선을 모두 유지하며, 고정 조합 B에서는 앞 사선을 기본으로 쓴다.
 
 ### 설치
@@ -96,7 +102,8 @@ env-m3l/bin/python -B tests/check_delivery.py insertion
 - `check_window.py`는 한 표본짜리 힘을 25곳과 11곳 각각에 두어 누락, 시각, 부호와 무접촉을 확인한다. `check_delivery.py`는 모의 입력을 실제 전달 코드에 넣는다.
 - `check_mounts.py`는 보관된 XML과 두 패드의 장착을 확인한다. `check_models.py`는 130개 과제를 원형·장착·보정형으로 정적 컴파일한다. `check_definitions.py`는 초기 상태와 추가 과제 정의를 읽는다.
 - `check_registration.py`는 [저장 기록](reference/setup/README.ko.md)에서 두 형상의 접촉점과 세 축 합력, 시각, 표면 거리와 요약 통계를 대조한다. `check_evidence.py`와 `check_readout.py`는 카메라와 이전 힘 기록의 분석용이다. 이전 방식의 시간 필터는 공개 입력 경로에 없다.
-- 저장소에서는 `.venv/bin/python -B tests/check_readouts.py ../docs`를 실행한다. 키트와 페이지 압축을 나란히 풀었다면 `../Project-Page`로 바꾼다. 기존 시연 20편과 원본 형상 추가분 17편에서 시각별 패드 값과 영상 대응을 확인한다.
+- 새 기록의 원자료 검사는 `python replay/check.py`, 웹 27편의 전체 벡터와 영상 파일 대조는 `python replay/web.py ../docs`다. 키트와 페이지를 나란히 풀었다면 경로는 `../Project-Page`다.
+- 저장소에서 이전 기록은 `.venv/bin/python -B tests/check_readouts.py ../docs`를 실행한다. 키트와 페이지 압축을 나란히 풀었다면 `../Project-Page`로 바꾼다. 기존 시연 20편과 원본 형상 추가분 17편에서 시각별 패드 값과 영상 대응을 확인한다.
 - 표면까지의 최단 거리를 삼각망에서 다시 계산하려면 검사 전용으로 `libigl==2.6.3`도 설치하고 `.venv/bin/python -B tests/check_surfaces.py`를 실행한다. 설치된 LIBERO 모델과 보관된 물체 좌표만 쓴다. 실행 키트 자체는 libigl을 요구하지 않는다.
 
 ### 나중에 연결할 때

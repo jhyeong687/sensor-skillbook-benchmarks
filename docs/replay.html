@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta name="description" content="LIBERO와 세 확장 환경의 기존 시연 270편에서 손끝 힘을 2 ms마다 다시 읽었습니다. 급격한 힘 변화와 영상 사이에 놓치는 접촉을 원기록으로 비교합니다.">
+<link rel="icon" href="data:,">
+<title>2 ms마다 다시 본 접촉 · Sensor Skillbook</title>
+<link rel="stylesheet" href="setup.css?v=5"><link rel="stylesheet" href="evidence.css?v=5">
+<link rel="stylesheet" href="replay.css?v=51">
+<script defer src="data/replay-windows.js?v=51"></script><script defer src="replay.js?v=51"></script>
+</head>
+<body>
+<a class="skip" href="#content">본문으로</a>
+<header class="mast"><div class="wrap bar"><a class="brand" href="index.html">Sensor Skillbook</a>
+<nav aria-label="다른 페이지"><a href="index.html#streams">시연</a><a href="contact-model.html">힘 계산</a><a href="tactile-method.html">설계 근거</a></nav></div></header>
+<main id="content" class="paper replayPaper">
+<div class="first">
+ <p>벤치마크 v5　/　시연 270편 재생</p>
+ <h1>손끝에서 일어난 일,<br><em>2 ms마다 다시 보기</em></h1>
+ <p>예전에는 그릇을 스친 순간이 빠지거나 패드 한쪽에 수백 뉴턴이 걸렸습니다. 새 패드로 같은 시연 명령을 재생해, 힘이 얼마나 커졌고 언제 닿았는지 확인했습니다.</p>
+ <div class="recap" aria-label="LIBERO 시연 265편의 확인 결과">
+  <a href="#brief"><span>10 ms 간격에서 놓친 구간</span><strong>94<small>개</small></strong><span>61편에서 확인 ↘</span></a>
+  <a href="#impact"><span>한쪽 패드 최대 합력</span><strong>86.67 <small>N</small></strong><span>주스 팩과 바구니 ↘</span></a>
+  <a href="#compare"><span>200 N을 넘은 시점</span><strong>0<small>건</small></strong><span>새 패드의 전체 기록 ↘</span></a>
+ </div>
+ <p class="scope">위 수치는 LIBERO 130개 과제의 265편 기준입니다. 정책 학습과 성공률 평가는 하지 않았습니다.</p>
+</div>
+<section id="brief">
+ <h2>같은 50 ms, 다른 두 기록</h2>
+ <p>로봇이 그릇을 집으려는 순간입니다. 왼쪽 패드에 힘이 두 번 걸렸습니다. 같은 기록에서 10 ms마다 한 점씩만 남기면 두 번 모두 사라집니다.</p>
+ <div class="demostrip" data-example="L2 Heat" data-decimate="yes"></div>
+ <p>LIBERO의 50 ms 구간 <span class="fixedNum">41,359</span>개 중 양 끝이 0 N이어도 중간에 외부 접촉이 있었던 구간은 <strong>272개</strong>입니다. 이 중 94개는 10 ms마다 본 여섯 시점도 모두 0 N이었습니다.</p>
+ <details><summary>짧은 접촉은 어떻게 셌나요?</summary>
+  <p>제어 구간의 양 끝과 그 사이를 포함해 26시점을 봤습니다. 새로 전달되는 표본은 시작점을 제외한 25개입니다. 양쪽 모두 0 N인 시점만 무접촉으로 세고, 중간에는 로봇 외부 물체가 패드에 닿고 한쪽 합력이 0.01 N을 넘는지 검사했습니다. 패드의 자체 접촉이 섞인 시점은 양성으로 세지 않았습니다.</p>
+  <p>94개 중 63개 구간에서 앞뒤 2 ms가 모두 0인 표본 113개를 찾았습니다. 한 표본에만 힘이 나타났다는 뜻입니다. 접촉이 실제로 몇 ms 지속됐는지는 알 수 없습니다. 1 N을 넘는 접촉만 세어도 10 ms로 놓치는 구간은 52개입니다.</p>
+  <p>이 기준은 집계에만 썼습니다. 촉각을 요청할 때는 크기와 무관하게 직전 동작의 기록을 전부 받습니다. 동작을 바꿀 수 있는 주기는 Panda 50 ms, M3L 22 ms로 유지됩니다.</p>
+  <div class="refs"><a href="readings/replay/brief.csv">단일 표본 목록 · 온도 대조 포함</a><a href="readings/replay/summary.json">세 가지 기준의 집계</a></div>
+ </details>
+</section>
+<section id="impact">
+ <h2>남아 있는 급변은 어디서 왔을까?</h2>
+ <p>LIBERO에서 한쪽 패드의 합력 크기가 2 ms 사이에 50 N 넘게 달라진 경우는 <strong>세 시연에서 다섯 번</strong>이었습니다. 접촉 전후에 물리 엔진이 계산한 다른 물체의 힘도 함께 확인했습니다.</p>
+ <div class="demostrip" data-example="R93 R56 R86"></div>
+ <details><summary>구동력은 20 N인데 패드에 <span class="fixedNum">86.67 N</span>이 걸릴 수 있나요?</summary>
+  <p>구동기 힘과 외부 충돌로 전달되는 힘은 다릅니다. 주스 팩 시연에서 왼쪽 구동기의 힘 크기는 전후 모두 20 N이었습니다. 6.378초에 팩과 바구니 사이에 두 접촉점이 새로 생겼고, 각각 74.97 N과 36.28 N이 기록됐습니다. 이 둘은 물체 사이의 힘이라서 패드 측정값에 더하지 않습니다.</p>
+  <p>세 시연 모두 같은 명령을 다시 재생해 검사했고 상태와 촉각 기록이 일치했습니다. 이는 시뮬레이터 안에서 동시에 일어난 접촉과 힘 변화입니다. 실물에서 같은 크기의 충격이 난다고 단정할 수 없습니다.</p>
+  <div class="refs"><a href="readings/replay/moments.json">세 충돌의 시각별 접촉점과 힘</a><a href="contact-model.html">구동기와 접촉력의 관계</a></div>
+ </details>
+</section>
+<section id="compare">
+ <h2>이전 기록과 같은 간격에서도 비교했습니다</h2>
+ <p>양쪽 패드를 따로 보고, 각 패드의 77개 점에서 얻은 X·Y·Z 힘을 축별로 더한 뒤 벡터 크기를 구했습니다. 아래 첫 세 줄은 시연마다 같은 시각을 읽습니다.</p>
+ <div class="numbers">
+ <table>
+  <caption>LIBERO 265편 · 한쪽 패드가 기준을 넘은 시점 수</caption>
+  <thead><tr><th>물리 조건</th><th>간격</th><th>최대 합력</th><th>100 N 초과</th><th>200 N 초과</th></tr></thead>
+  <tbody>
+   <tr><th>원본</th><td>10 ms</td><td><span class="fixedNum">1,399.74 N</span></td><td>791</td><td>63</td></tr>
+   <tr><th>물체 보정</th><td>10 ms</td><td><span class="fixedNum">609.20 N</span></td><td>587</td><td>35</td></tr>
+   <tr><th>새 패드</th><td>10 ms</td><td><span class="fixedNum">67.33 N</span></td><td>0</td><td>0</td></tr>
+   <tr><th>새 패드 전체</th><td>2 ms</td><td><span class="fixedNum">86.67 N</span></td><td>0</td><td>0</td></tr>
+  </tbody>
+ </table>
+ </div>
+ <p class="fine">10 ms마다 <span class="fixedNum">207,060</span>시점, 2 ms마다 <span class="fixedNum">1,034,240</span>시점입니다. 시연마다 시작 시점을 한 번씩 포함합니다. 예전 조건은 10 ms 기록만 남아 있어 그 사이의 최댓값은 알 수 없습니다.</p>
+ <h3>같은 명령으로도 물체가 다르게 움직입니다</h3>
+ <p>이전에 200 N을 넘었던 98건 중 같은 쪽 패드에 같은 물체가 닿은 시점이 새 시연에도 있는 경우는 96건입니다. 그중 68건은 시각까지 일치했습니다. 98건 중 두 건은 서랍 시연 한 편에서 같은 패드와 물체가 한 번도 만나지 않았습니다.</p>
+ <div class="pairs">
+  <a href="index.html?scene=G3b&amp;geometry=compliant&amp;tick=1515#streams"><img loading="lazy" src="media/replay/G3b-1515-b.png" width="128" height="128" alt="스토브 손잡이와 집게"><span><b>스토브 손잡이 · 3.030초 ↗</b>같은 손잡이에 닿은 왼쪽 패드가 <span class="fixedNum">609.20 N</span>에서 27.27 N으로 바뀌었습니다.</span></a>
+  <a href="index.html?scene=G4&amp;geometry=compliant&amp;tick=5870#streams"><img loading="lazy" src="media/replay/G4-5870-b.png" width="128" height="128" alt="와인병을 옮기는 팔"><span><b>와인병 · 11.740초 ↗</b>원본은 <span class="fixedNum">1,399.74 N</span>, 새 패드는 0 N입니다. 이 순간에는 손가락 몸체만 병에 닿았습니다.</span></a>
+ </div>
+ <div class="refs"><a href="readings/replay/aligned.csv">98건 개별 대조표</a><a href="index.html?scene=G4&amp;geometry=compliant&amp;tick=6457#streams">새 와인병 시연 최대 <span class="fixedNum">26.57 N</span> ↗</a><a href="index.html?scene=R02&amp;geometry=compliant&amp;tick=5205#streams">전자레인지 10.410초 ↗</a></div>
+</section>
+<section id="scope">
+ <h2>나머지 다섯 편도 따로 확인했습니다</h2>
+ <p><a href="index.html?scene=Heat&amp;geometry=compliant&amp;tick=2114#streams">온도 대조</a>와 <a href="index.html?scene=lab&amp;geometry=compliant&amp;tick=4155#streams">가상 실험대</a>의 최대 힘은 각각 12.80 N과 9.60 N이었습니다. 이 두 편은 LIBERO 수치에서 제외했습니다.</p>
+ <p><a href="index.html?scene=20101&amp;tick=0#streams">M3L 핀 삽입</a>은 핀을 쥔 채 시작합니다. 시연 B는 첫 시점부터 약 186.46 N이고 최대 186.59 N입니다. 세 편 전체에서 2 ms 사이의 변화는 최대 0.95 N이었습니다.</p>
+ <details><summary>검산과 재현 자료</summary>
+  <p>고정된 기존 시연 270편에서 초기 상태와 명령을 확인했습니다. 시간 평균, 힘 상한, 보간을 쓰지 않았습니다. 모든 조건에서 전달된 촉각과 원본 저장본은 일치했습니다. Panda 267편은 접촉점과 패드 자세로 77점의 세 축 힘을 다시 계산했습니다.</p>
+  <p>페이지에 올린 Panda 24편은 카메라 등 일곱 입력을 모두 기록할 때와 촉각만 기록할 때의 상태와 촉각을 비교했습니다. M3L 세 편은 저장돼 있던 300개 경계 상태, 나머지 여섯 입력과 대조했습니다. 이 확인은 기록이 일치하는 범위만 설명합니다.</p>
+  <div class="refs"><a href="readings/replay/records.csv">270편 전체 표</a><a href="readings/replay/clips.json">공개 시연 27편</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/blob/main/benchmark/REPLAY.ko.md">원자료와 검산 방법 ↗</a></div>
+ </details>
+ <div class="refs"><a href="index.html#streams">일곱 입력으로 돌아가기 ↗</a><a href="tactile-method.html">설계 근거와 선행 연구 ↗</a></div>
+</section>
+</main>
+<footer class="wrap"><span>Sensor Skillbook · 시뮬레이션 재생 기록</span><nav aria-label="자료"><a href="readings/replay/records.csv">시연별 수치</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.1.0">자료 받기 ↗</a></nav></footer>
+</body></html>

@@ -34,7 +34,7 @@ function setupText(id){
  ],'Blender로 표시한 설치 예시입니다. 시뮬레이터의 가상 카메라와 지지대는 로봇의 움직임을 막지 않습니다.'];
 }
 let part=['scene','PandaGrip','MicroGrip'].includes(query.get('rig'))?query.get('rig'):(location.hash==='#tour'?'scene':'PandaGrip');
-rigScene.value=$('clip').value||'G2';
+rigScene.value=Object.hasOwn(scenes,$('clip').value)?$('clip').value:'L2';
 let engine,loading,changed=0,id,enabled=!reduced.matches,seen=false,pending=false,view='still',yaw=0,tilt=0,scale=1,anchor,drag,raf=0,prior=0;
 function info(k){
  const [h,items,blurb]=setupText(k);
@@ -176,7 +176,7 @@ cv.onkeydown=e=>{
 for(const b of choices)b.onclick=()=>showPart(b.dataset.part);
 rigScene.onchange=()=>showPart('scene');
 window.addEventListener('clipchange',event=>{
- if(!Object.hasOwn(scenes,event.detail))return;
+ if(!Object.hasOwn(scenes,event.detail)){if(part==='scene')showPart('PandaGrip');return}
  rigScene.value=event.detail;if(part==='scene')showPart('scene');
 });
 document.addEventListener('visibilitychange',sync);

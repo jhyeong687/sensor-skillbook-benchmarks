@@ -6,7 +6,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const query=new URLSearchParams(location.search);
 const table=[
  ['O1','수프 캔을 바구니에 넣기','같은 명령을 내려도 둥근 캔의 충돌 형상에 따라 양쪽 패드의 힘이 달라집니다.'],
- ['O2','크림치즈 상자를 바구니에 넣기','보정 형상에서는 패드가 상자를 잡지 못하고 서로 맞닿습니다. 원본 형상과 비교해 보세요.'],
+ ['O2','크림치즈 상자를 바구니에 넣기','시연 00에서 두 패드는 상자에 닿지 않습니다. 같은 과제의 시연 05와 비교해 보세요.'],
  ['G1','가운데 서랍 열기','손잡이를 당길 때 손끝 패드가 닿지 않아도 손가락 옆면에는 힘이 걸립니다.'],
  ['G2','접시를 스토브 앞으로 밀기','손가락 몸체로 접시를 미는 동안 손끝 패드에는 힘이 걸리지 않습니다.'],
  ['G3','스토브 켜기','스위치를 미는 짧은 순간에 손가락에 걸리는 힘의 방향을 볼 수 있습니다.'],
@@ -16,24 +16,33 @@ const table=[
  ['K1','전자레인지 열기','손바닥 쪽에 문이 닿으면 손끝 패드만으로는 힘을 읽기 어렵습니다.'],
  ['K2','책을 정리함 앞칸에 넣기','책을 들 때와 놓을 때 손끝에 걸리는 힘의 방향이 어떻게 달라지는지 살펴보세요.'],
  ['L1','스토브를 켜고 모카포트 올리기','스위치를 누르는 순간과 모카포트를 잡는 순간에 힘이 걸리는 부위가 다릅니다.'],
- ['L2','아래 서랍에 그릇을 넣고 닫기','그릇을 집고 서랍을 닫습니다. 손끝과 손가락 몸체의 역할이 달라집니다.'],
+ ['L2','아래 서랍에 그릇을 넣고 닫기','그릇을 집기 직전, 영상 두 장 사이에 두 번의 짧은 접촉이 기록됐습니다.'],
  ['T1','앞 그릇을 접시에 놓기','세 그릇 중 앞에 있는 그릇을 옮깁니다. 지시문과 위치만으로 결정하는 대조 과제입니다.'],
  ['T2','가운데 그릇을 접시에 놓기','세 그릇 중 가운데 그릇을 옮깁니다. 온도 단서는 주지 않습니다.'],
  ['T3','뒤 그릇을 접시에 놓기','세 그릇 중 뒤에 있는 그릇을 옮깁니다. 온도 단서는 주지 않습니다.'],
- ['Heat','따뜻한 그릇 고르기','그릇을 집을 때 양쪽 패드에 힘이 걸립니다. ‘짧은 접촉 보기’로 두 영상 사이에 생긴 힘을 확인해 보세요.'],
+ ['Heat','따뜻한 그릇 고르기','4.20초와 4.25초에는 두 패드가 모두 조용합니다. ‘짧은 접촉’으로 그 사이를 살펴보세요.'],
  ['20100','핀 끼우기 · A','이미 핀을 쥔 채 시작합니다. 양쪽 패드의 좁은 접촉 띠와 힘의 방향을 보세요.'],
  ['20101','핀 끼우기 · B','이미 핀을 쥔 채 시작합니다. 좁은 접촉 띠의 점을 짚으면 세 축의 힘을 읽을 수 있습니다.'],
  ['20102','핀 끼우기 · C','이미 핀을 쥔 채 시작합니다. 핀이 움직일 때 그리퍼의 양쪽 힘을 비교해 보세요.'],
- ['lab','시료 측정과 버튼 누르기','시료를 옮기고 버튼을 누릅니다. 용기의 온도 변화와 누를 때의 합성음을 확인해 보세요.']
+ ['lab','시료 측정과 버튼 누르기','시료를 다루는 동안 온도와 합성 접촉음이 어떻게 바뀌는지 확인해 보세요.'],
+ ['R93','주스 팩과 바구니','6.378초에 주스 팩이 바구니에 닿습니다. 왼쪽 패드에 걸린 힘은 19.98 N에서 86.67 N으로 뛰었다가 32.52 N으로 줄어듭니다.'],
+ ['R56','검은 그릇 쌓기','그릇 두 개가 맞부딪히면서 왼쪽 패드에 66.41 N이 걸립니다.'],
+ ['R86','탁자 위 수프 캔','오른쪽 손끝이 캔을 치는 순간입니다. 2 ms 간격으로 0 → 65.13 → 5.59 N을 읽을 수 있습니다.'],
+ ['G3b','스토브 손잡이 · 시연 25','기존 보정 조건에서 609.20 N이 기록된 시연입니다. 같은 명령으로 새 패드에서 기록한 최댓값은 34.20 N입니다.'],
+ ['R02','전자레인지 문과 머그','이전에 틈이 있어도 힘이 걸렸던 장면입니다. 새 설정에서는 손가락 충돌면이 겹칠 때만 힘을 계산합니다.'],
+ ['O2b','크림치즈 상자 · 시연 05','같은 과제의 다른 시연입니다. 시연 00과 달리 패드에 외부 물체가 닿습니다.'],
+ ['K1b','전자레인지 문 · 시연 05','시연 00은 손바닥에만 문이 닿았습니다. 이 시연은 패드에도 힘이 걸립니다.']
 ];
+const extra=k=>['R93','R56','R86','G3b','R02','O2b','K1b'].includes(k);
 const byCode=Object.fromEntries(table.map(a=>[a[0],a]));
 const pin=k=>k.startsWith('20');
 const ext=k=>k==='Heat'||k==='lab';
 const known=k=>Object.hasOwn(byCode,k);
-const group=k=>pin(k)?'M3L':k==='lab'?'가상 실험대':k==='Heat'?'온도 대조':(k.startsWith('T')?'LIBERO · 위치 대조':'LIBERO · 대표 과제');
+const group=k=>extra(k)?'LIBERO · 접촉 검산':pin(k)?'M3L':k==='lab'?'가상 실험대':k==='Heat'?'온도 대조':(k.startsWith('T')?'LIBERO · 위치 대조':'LIBERO · 대표 과제');
 function addChoices(sel){
  let prior,scope;
  for(const [code,title] of table){
+  if(extra(code)&&sel.id==='rigScene')continue;
   const g=group(code);
   if(g!==prior){scope=document.createElement('optgroup');scope.label=g;sel.append(scope);prior=g}
   const label=ext(code)?title:pin(code)?'M3L · '+title:code+' · '+title;
@@ -42,7 +51,7 @@ function addChoices(sel){
 }
 addChoices($('clip'));
 addChoices($('rigScene'));
-window.sceneTable=byCode;
+window.sceneTable=Object.fromEntries(Object.entries(byCode).filter(([k])=>!extra(k)));
 let rotations=!reduced.matches;
 const reels=Array.from(document.querySelectorAll('[data-film]'));
 const reelToggle=$('reelPause');
@@ -80,14 +89,17 @@ window.sensorClip=async(key,blob)=>{
  try{
   const stream=new Blob([bytes(blob)]).stream().pipeThrough(new DecompressionStream('gzip'));
   const d=JSON.parse(await new Response(stream).text());
-  if((d.geometry==='stock'?'stock_':'')+d.code!==key||d.circles.length!==d.n)throw Error('기록 길이 불일치');
+  const live=key.startsWith('live_');
+  if(live&&(d.recordedHz!==500||d.dt!==d.stride/500||d.depthPixels.length!==d.n||d.geometry!==(pin(d.code)?'m3l':'compliant')))throw Error('기록 시계 불일치');
+  d.live=live;
+  if((live?'live_':d.geometry==='stock'?'stock_':'')+d.code!==key||d.circles.length!==d.n)throw Error('기록 길이 불일치');
   d.heat=new Int16Array(bytes(d.heat).buffer);d.wave=new Int16Array(bytes(d.wave).buffer);
   if(d.heat.length!==768*d.n||d.wave.length!==2*Math.round((d.n-1)*d.dt*1000))throw Error('신호 길이 불일치');
   d.last=(d.n-1)*d.stride;const s=d.points;
   s.ids=bytes(s.ids);s.xyz=new Float32Array(bytes(s.xyz).buffer);
   d.region=d.region?bytes(d.region):null;
   if(s.offsets.length!==d.last+2||s.ids.length!==s.offsets.at(-1)||s.xyz.length!==3*s.ids.length||
-     s.positions.length!==77||d.stride!==(pin(d.code)?1:5)||d.region&&d.region.length!==4*(d.last+1))throw Error('촉각 시각 불일치');
+     s.positions.length!==77||d.stride!==(live?(pin(d.code)?11:25):(pin(d.code)?1:5))||d.region&&d.region.length!==4*(d.last+1))throw Error('촉각 시각 불일치');
   d.net=[new Float64Array(d.last+1),new Float64Array(d.last+1)];
   for(let i=0;i<=d.last;i++){
    const sum=[[0,0,0],[0,0,0]];
@@ -97,6 +109,8 @@ window.sensorClip=async(key,blob)=>{
    }
    for(let k=0;k<2;k++)d.net[k][i]=norm(sum[k]);
   }
+  if(!d.net.every(series=>series.every(Number.isFinite)))throw Error('힘 데이터 오류');
+  if(!Number.isInteger(d.peakTick)||d.peakTick<0||d.peakTick>d.last||d.pulses.some(t=>!Number.isInteger(t)||t<0||t>d.last))throw Error('촉각 시각 오류');
   task.resolve(d);
  }catch(e){task.reject(e)}
 };
@@ -105,7 +119,8 @@ function dataFor(name){
  const s=document.createElement('script');
  let resolve,reject;
  const promise=new Promise((yes,no)=>{resolve=yes;reject=no});
- tasks.set(name,{promise,resolve,reject});s.src='data/readouts/'+name+'.js?v=4';
+ tasks.set(name,{promise,resolve,reject});
+ s.src=name.startsWith('live_')?'data/replay/'+name.slice(5)+'.js?v=51':'data/readouts/'+name+'.js?v=4';
  s.onerror=()=>{tasks.delete(name);s.remove();reject(Error('기록 파일을 열 수 없습니다.'))};
  s.onload=()=>s.remove();document.head.append(s);
  return promise;
@@ -119,6 +134,9 @@ function ramp(colors,t){
 const temperatures=Array.from({length:241},(_,i)=>ramp(therm,i/240));
 const thermalImg=ctx.createImageData(32,24);
 function otherSignals(i){
+ const pixels=file.depthPixels?.[i];
+ $('noDepth').hidden=pixels!==0;
+ if(pixels!=null)$('depth').title='깊이가 유효한 픽셀 '+(pixels*100/(file.width*file.height)).toFixed(1)+'% · 검은색은 측정 범위 밖입니다.';
  let max=-Infinity;
  for(let j=0;j<768;j++){
   const v=file.heat[i*768+j];max=Math.max(v,max);
@@ -170,7 +188,8 @@ function arrow(c,x,y,dx,dy,width=4,head=9,color='#10355a'){
  c.strokeStyle='rgba(4,19,41,.92)';c.lineWidth=width+3;path();c.stroke();c.strokeStyle=color;c.lineWidth=width;path();c.stroke();c.restore();
 }
 let selected=null,tilted=false,sample=-1,requested=null,refs=[],payload=new Float32Array(462),lines=[];
-let videoId=null,rafId=null,traceId=null,preGeo='fitted',pulseIndex=0;
+let videoId=null,rafId=null,traceId=null,preGeo='compliant',pulseIndex=0;
+let zoomed=false,lo=0,hi=0;
 const sideName=['왼쪽','오른쪽'],signColors=['#1765ed','#db731b'];
 const valueAt=id=>triplet(payload,3*id);
 const coord=(id,screen=false)=>{
@@ -339,6 +358,8 @@ function explain(count){
  if(!face&&palm)return '손바닥에 닿았습니다. 패드에는 힘이 없습니다.';
  if(!face&&finger)return '손가락 몸체만 닿아 패드의 힘은 0 N입니다.';
  if(!count)return '이 시점에는 패드에 걸린 힘이 없습니다.';
+ if(file.live&&file.quiet.includes(sample))return '앞뒤 2 ms는 모두 0 N입니다. 10 ms 간격으로 읽으면 이 접촉을 놓칩니다.';
+ if(file.live&&file.code==='R93'&&sample===3189)return '주스 팩이 바구니에 닿아 손끝의 힘이 커졌습니다.';
  if(file.pulses.includes(sample))return '두 영상 사이에만 두드러진 짧은 접촉입니다.';
  if(!$('vectors').checked)return '색은 Z축 힘입니다. 한 점을 누르면 세 축을 읽을 수 있습니다.';
  return tilted?'화살표는 세 축의 힘을 비스듬히 본 방향입니다.':'색은 Z축 힘, 화살표는 표면을 미는 방향입니다.';
@@ -369,43 +390,66 @@ function showTouch(){
  $('xyz').dataset.vector=v?Array.from(v).join(','):'';
  $('xyz').querySelectorAll('b').forEach((el,i)=>el.textContent=v?signed(v[i]):'—');
  // An archive-only explanation link. It never changes the tactile recording.
- const large=!pin(file.code)&&Math.max(file.net[0][sample],file.net[1][sample])>200;
+ const large=!file.live&&!pin(file.code)&&Math.max(file.net[0][sample],file.net[1][sample])>200;
  $('touchHelp').hidden=large;
  $('peakLink').hidden=!large;
  $('touchHelp').textContent=explain(b-a);
  $('sensorTime').textContent='촉각 '+timestamp(sample);
  $('previous').disabled=sample===0;$('next').disabled=sample===file.last;
  $('viewer').dataset.sample=sample;
- $('cursor').style.left=(100*sample/file.last)+'%';
- $('videoTime').textContent=(frame*file.dt).toFixed(file.stride===1?3:2)+'초 영상';
+ if(zoomed&&(sample<lo||sample>hi))drawHistory();
+ $('cursor').style.left=(100*(sample-lo)/(hi-lo))+'%';
+ $('videoTime').textContent=(frame*file.dt).toFixed(file.live||file.stride===1?3:2)+'초 영상';
  $('videoTime').classList.toggle('held',sample!==frame*file.stride);
  $('videoTime').title=sample===frame*file.stride?'같은 시점':'이 시각의 영상이 없어 직전 프레임을 유지합니다.';
 }
-function drawHistory(){
+function drawHistory(target=sample){
  const graph=$('trace'),c=graph.getContext('2d'),h=graph.height,w=graph.width;
- const max=Math.max(.1,...file.net[0],...file.net[1]);
- const y=v=>h-10-(h-26)*Math.asinh(v/.1)/Math.asinh(max/.1);
+ const ms=Math.round(file.dt*1000);
+ const tick=clamp(target,0,file.last);
+ const start=Math.min(file.n-2,Math.floor(tick/file.stride))*file.stride;
+ lo=zoomed?start:0;hi=zoomed?start+file.stride:file.last;
+ const scale=side=>file.net[side].subarray(lo,hi+1);
+ const top=Math.max(...scale(0),...scale(1)),max=Math.max(.001,top);
+ const y=v=>h-12-(h-32)*(zoomed?v/max:Math.asinh(v/.1)/Math.asinh(max/.1));
+ const x=t=>w*(t-lo)/(hi-lo);
  c.clearRect(0,0,w,h);
- c.strokeStyle='#dfeaf8';c.lineWidth=2;
- for(let i=0;i<=4;i++){c.beginPath();c.moveTo(i*w/4,2);c.lineTo(i*w/4,h-9);c.stroke()}
- for(let i=0;i<3;i++){c.beginPath();c.moveTo(0,10+i*(h-20)/2);c.lineTo(w,10+i*(h-20)/2);c.stroke()}
- for(const tick of file.pulses){
-  c.fillStyle='#dbecff';c.fillRect(tick*w/file.last-10,2,20,h-12);
+ c.lineWidth=2;
+ const columns=zoomed?file.stride:4;
+ for(let i=0;i<=columns;i++){
+  c.strokeStyle=zoomed&&i%5===0?'#bed4fb':'#e4ecf8';
+  c.beginPath();c.moveTo(i*w/columns,4);c.lineTo(i*w/columns,h-10);c.stroke();
+ }
+ for(let i=0;i<3;i++){c.strokeStyle='#e4ecf8';c.beginPath();c.moveTo(0,20+i*(h-32)/2);c.lineTo(w,20+i*(h-32)/2);c.stroke()}
+ const pulses=file.pulses.filter(t=>t>=lo&&t<=hi);
+ for(const t of pulses){
+  c.fillStyle='#dbecff';c.fillRect(x(t)-(zoomed?18:8),2,zoomed?36:16,h-12);
  }
  for(let side=0;side<2;side++){
-  c.strokeStyle=signColors[side];c.lineWidth=3.9;c.lineJoin='round';
+  const series=scale(side);
+  c.strokeStyle=signColors[side];c.lineWidth=4;c.lineJoin='round';
   if(side)c.setLineDash([12,5]);c.beginPath();
-  file.net[side].forEach((v,j)=>c.lineTo(j*w/file.last,y(v)));
+  series.forEach((v,j)=>c.lineTo(x(lo+j),y(v)));
   c.stroke();c.setLineDash([]);
+  if(zoomed){
+   c.fillStyle=signColors[side];
+   series.forEach((v,j)=>{c.beginPath();c.arc(x(lo+j),y(v),5.2,0,Math.PI*2);c.fill()});
+  }
  }
- for(const tick of file.pulses){
-  const x=tick*w/file.last,v=Math.max(file.net[0][tick],file.net[1][tick]);
-  c.beginPath();c.arc(x,y(v),7.5,0,Math.PI*2);
+ for(const t of pulses){
+  const v=Math.max(file.net[0][t],file.net[1][t]);
+  c.beginPath();c.arc(x(t),y(v),8,0,Math.PI*2);
   c.fillStyle='#1150d8';c.fill();c.lineWidth=3;c.strokeStyle='#fff';c.stroke();
  }
- graph.title='패드별 합력 크기 0 ~ '+fmt(max)+' N · 높이는 비선형 눈금 · 한 점을 고르면 해당 시점으로 이동합니다.';
+ $('lens').hidden=!file.live;
+ $('lens').textContent=zoomed?'전체 보기':ms+' ms 확대';
+ $('lens').setAttribute('aria-pressed',String(zoomed));
+ graph.dataset.start=lo;graph.dataset.end=hi;
+ $('spanTime').textContent=(zoomed?timestamp(lo).slice(0,-1)+'–'+timestamp(hi):'전체 · 비선형 눈금')+' · 최대 '+fmt(top)+' N';
+ graph.title='한쪽 패드의 합력 크기 · '+(zoomed?'선형 눈금 · 한 칸 2 ms':'비선형 눈금')+' · 누르면 해당 시점으로 이동합니다.';
 }
-function timestamp(t){return (t*file.dt/file.stride).toFixed(file.stride===1?3:2)+'초'}
+
+function timestamp(t){return (t*file.dt/file.stride).toFixed(file.live||file.stride===1?3:2)+'초'}
 function paint(i,force=false,t=undefined){
  if(!file||!ready)return;
  i=clamp(Math.round(i),0,file.n-1);
@@ -429,13 +473,18 @@ function details(code){
  $('cameraA').textContent='1 외부 A · '+(ext(code)?'위쪽':insertion?'기본':'사선');
  $('cameraB').textContent='2 외부 B · '+(code==='Heat'?'사선':code==='lab'?'오른쪽':insertion?'반대편':'왼쪽 위');
  $('depth').textContent='깊이 '+(insertion?'70–500':ext(code)?'195–2,000':'70–2,000')+' mm';
- $('note').textContent=insertion?'저장 시연 · 22 ms 간격. 핀을 잡은 초기 하중도 보입니다.':'이전 패드 기록 · 영상은 50 ms, 촉각은 10 ms 간격입니다. 중간에는 직전 영상을 보여 줍니다.';
- $('jump').textContent=insertion?'삽입 구간':'접촉 순간';
- $('geometries').hidden=insertion;
- $('geoNote').textContent=insertion?'M3L · 원본 집게':'이전 패드 · 저장 시연';
+ const live=preGeo==='compliant';
+ $('geometries').hidden=insertion||extra(code);
+ const ms=insertion?22:50, step=live?2:10;
+ $('note').textContent=(live?'':'과거 기록 · ')+'영상 '+ms+' ms · 촉각 '+step+' ms. 영상 사이에는 직전 화면을 유지합니다. 열화상과 소리는 가상 신호입니다.';
+ $('jump').textContent=insertion?'삽입 구간':(code==='G2'||code==='K1'||code==='O2')?'닿는 부위':'접촉 순간';
+ $('geoNote').textContent=(insertion?'M3L · 원본 집게':extra(code)?'LIBERO · 새 패드':live?'시연 00':'이전 기록')+' · '+step+' ms';
+ if(live&&ext(code))$('geoNote').textContent='새 시연 · 2 ms';
+ if(!live&&['O2','L2','Heat','K1'].includes(code))$('reason').textContent='이전 조건에서 저장한 시연입니다. 같은 명령이라도 물체가 움직이는 경로와 닿는 시점은 달라질 수 있습니다.';
  for(const b of $('geometries').children)b.setAttribute('aria-pressed',String(b.dataset.geo===preGeo));
- $('previous').textContent=insertion?'−22 ms':'−10 ms';
- $('next').textContent=insertion?'+22 ms':'+10 ms';
+ $('previous').textContent='−'+step+' ms';
+ $('next').textContent='+'+step+' ms';
+ $('depth').removeAttribute('title');
 }
 function canPlay(){return ready&&visible&&near&&auto&&!document.hidden&&!preventPlay}
 function buttons(){
@@ -468,7 +517,11 @@ function watch(){
  }
  if('requestVideoFrameCallback' in vid){
   videoId=vid.requestVideoFrameCallback((_,v)=>{
-   videoId=null;if(!vid.seeking)paint(Math.round(v.mediaTime/file.dt));watch();
+   videoId=null;if(!vid.seeking&&file){
+    const i=Math.round(v.mediaTime/file.dt);
+    const t=clamp(Math.floor(vid.currentTime*file.stride/file.dt+.0001),i*file.stride,(i+1)*file.stride-1);
+    if(i!==frame||sample<t)paint(i,false,t);
+   }watch();
   });
  }else{
   rafId=requestAnimationFrame(()=>{
@@ -503,6 +556,8 @@ function fail(text){
 }
 async function choose(code,opts={}){
  if(!known(code))return;
+ if(extra(code)||pin(code))preGeo='compliant';
+ zoomed=!!opts.zoom;
  const request=++token;
  stop();ready=false;file=null;frame=sample=-1;selected=requested=null;pulseIndex=0;
  vid.onloadedmetadata=vid.onloadeddata=vid.onerror=null;
@@ -513,6 +568,7 @@ async function choose(code,opts={}){
  $('loading').hidden=false;$('loading').textContent='장면을 불러오는 중';
  for(const b of [$('play'),$('jump'),seek,$('listen'),$('next'),$('previous'),$('speed'),$('follow')])b.disabled=true;
  planes.replaceChildren();refs=[];$('pulse').hidden=true;$('viewer').removeAttribute('data-sample');
+ $('lens').disabled=true;$('noDepth').hidden=true;$('maxForce').hidden=true;$('spanTime').textContent='';
  $('trace').getContext('2d').clearRect(0,0,1450,170);$('siteID').textContent='점 선택';$('videoTime').textContent='';
  $('xyz').querySelectorAll('b').forEach(b=>b.textContent='—');
  $('sensorTime').textContent='';$('touchHelp').textContent='';$('peak').textContent='';$('clock').textContent='…';
@@ -520,17 +576,24 @@ async function choose(code,opts={}){
  details(code);buttons();
  window.dispatchEvent(new CustomEvent('clipchange',{detail:code}));
  try{
-  const d=await dataFor(!pin(code)&&preGeo==='stock'?'stock_'+code:code);if(request!==token)return;
+  const d=await dataFor(preGeo==='compliant'?'live_'+code:preGeo==='stock'?'stock_'+code:code);if(request!==token)return;
   file=d;
   seek.max=d.last;
   $('viewer').dataset.geometry=d.geometry;
-  makePads();drawHistory();
+  makePads();
   $('pulse').hidden=!d.pulses.length;
-  $('pulse').textContent='짧은 접촉 보기';
-  $('pulse').title='그래프의 파란 점은 양 끝의 패드 합력이 0.01 N 이하이고 그사이에 이 값을 넘은 시점입니다.';
+  $('pulse').textContent='짧은 접촉';
+  $('pulse').title=d.live?'50 ms 양 끝에서 두 패드의 힘이 0 N이고 중간에 외부 접촉이 0.01 N보다 커진 시점입니다.':'양 끝의 합력이 0.01 N 이하이고 중간에 이 값을 넘은 시점입니다.';
+  const pk=Math.max(d.net[0][d.peakTick],d.net[1][d.peakTick]);
+  $('maxForce').hidden=pk===0;
+  $('maxForce').title='한쪽 패드의 최대 합력 '+fmt(pk)+' N';
   if(!d.pulses.length&&code==='Heat')$('reason').textContent='그릇을 집을 때 손목 영상과 양쪽 패드의 힘을 비교해 보세요.';
   dots.width=1000;dots.height=Math.round(1000*d.height/d.width);
-  requested=opts.at!=null?clamp(opts.at,0,d.last):d.focus*d.stride;
+  requested=opts.seconds!=null?clamp(Math.floor(opts.seconds*d.stride/d.dt+.00001),0,d.last):
+   opts.at!=null?clamp(opts.at,0,d.last):['R93','R56','R86'].includes(code)?d.peakTick:code==='G3b'?1515:d.focus*d.stride;
+  if(d.live&&(d.pulses.includes(requested)||requested===d.peakTick&&pk>0||code==='G3b'))zoomed=true;
+  if(!d.live)zoomed=false;
+  drawHistory(requested);
   wanted=Math.floor(requested/d.stride);
   if(opts.at!==null&&opts.at!==undefined&&d.pulses.includes(requested))pulseIndex=d.pulses.indexOf(requested)+1;
   vid.onerror=()=>{if(request===token)fail('영상을 불러오지 못했습니다. 장면을 다시 선택해 주세요.')};
@@ -541,7 +604,7 @@ async function choose(code,opts={}){
    vid.currentTime=(requested+.14)*d.dt/d.stride;
   };
   vid.onloadeddata=()=>{if(request===token&&!vid.seeking)syncSeek()};
-  vid.src='media/sync/'+d.video+'?v=4';vid.preload='auto';vid.load();
+  vid.src=d.live?'media/replay/'+d.video+'?v=51':'media/sync/'+d.video+'?v=4';vid.preload='auto';vid.load();
  }catch(e){if(request===token)fail('기록을 불러오지 못했습니다. 최신 브라우저에서 다시 열어 주세요.')}
 }
 function syncSeek(){
@@ -552,7 +615,7 @@ function syncSeek(){
  if(requested!=null&&frameAt!==wanted)return;
  if(!ready){
   if(requested==null)return;
-  ready=true;$('viewer').setAttribute('aria-busy','false');$('loading').hidden=true;
+  ready=true;$('lens').disabled=false;$('viewer').setAttribute('aria-busy','false');$('loading').hidden=true;
   for(const b of [$('play'),$('jump'),seek,$('listen'),$('next'),$('previous'),$('speed'),$('follow')])b.disabled=false;
  }
  const actualTick=Math.floor(vid.currentTime*file.stride/file.dt+.0001);
@@ -570,19 +633,30 @@ $('play').onclick=()=>{
 };
 $('listen').onclick=()=>{vid.muted=!vid.muted;if(!vid.muted&&vid.paused){auto=true;near=true;playNow()}buttons()};
 $('markers').onchange=markers;
-$('jump').onclick=()=>{selected=null;go(file.focus*file.stride)};
+$('jump').onclick=()=>{if(!ready)return;selected=null;zoomed=false;drawHistory();go(file.focus*file.stride)};
+$('lens').onclick=()=>{if(!ready)return;zoomed=!zoomed;drawHistory();showTouch()};
+function detailAt(t){
+ if(!ready)return;
+ selected=null;zoomed=file.live;drawHistory(t);go(t);
+}
+$('maxForce').onclick=()=>{if(ready)detailAt(file.peakTick)};
 $('previous').onclick=()=>go((requested??sample)-1);
 $('next').onclick=()=>go((requested??sample)+1);
 $('pulse').onclick=()=>{
  if(!ready||!file.pulses.length)return;
- selected=null;go(file.pulses[pulseIndex++%file.pulses.length]);
+ detailAt(file.pulses[pulseIndex++%file.pulses.length]);
  if(file.pulses.length>1)$('pulse').textContent='다음 짧은 접촉';
 };
 $('speed').onchange=()=>vid.playbackRate=+$('speed').value;
 $('history').onclick=e=>{
  if(!ready)return;
  const box=$('trace').getBoundingClientRect();
- go((e.clientX-box.left)/box.width*file.last);
+ const t=lo+clamp((e.clientX-box.left)/box.width,0,1)*(hi-lo);
+ if(!zoomed){
+  const nearest=file.pulses.reduce((a,b)=>Math.abs(b-t)<Math.abs(a-t)?b:a,Infinity);
+  if(Math.abs(nearest-t)*box.width/(hi-lo)<=7){detailAt(nearest);return}
+ }
+ go(t);
 };
 $('follow').onclick=()=>choosePoint(null);
 $('vectors').onchange=showTouch;
@@ -593,19 +667,28 @@ for(const b of $('touchPick').children)b.onclick=()=>{
 };
 for(const b of $('geometries').children)b.onclick=()=>{
  if(b.dataset.geo===preGeo)return;
- preGeo=b.dataset.geo;choose(clip.value,{auto:false,at:sample>=0?sample:null});
+ const seconds=file&&sample>=0?sample*file.dt/file.stride:null;
+ preGeo=b.dataset.geo;choose(clip.value,{auto:false,seconds});
 };
 seek.oninput=()=>go(+seek.value);
 function selectFromPage(k){
  if(!known(k))return;
- if(file&&k===file.code&&ready){selected=null;go(file.focus*file.stride);return}
- choose(k,{auto:false});
+ if(file&&k===file.code&&ready&&preGeo==='compliant'){$('jump').click();return}
+ preGeo='compliant';choose(k,{auto:false});
 }
 clip.onchange=()=>selectFromPage(clip.value);
 for(const a of document.querySelectorAll('[data-scene]')){
  a.addEventListener('click',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
   e.preventDefault();selectFromPage(a.dataset.scene);$('streams').scrollIntoView();
+ });
+}
+for(const a of document.querySelectorAll('[data-moment]')){
+ a.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  e.preventDefault();preGeo='compliant';
+  choose(a.dataset.moment,{auto:false,at:+a.dataset.tick,zoom:true});
+  $('streams').scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
  });
 }
 const inView=new IntersectionObserver(([entry])=>{
@@ -618,10 +701,11 @@ document.addEventListener('visibilitychange',()=>{
 reduced.addEventListener?.('change',e=>{
  if(e.matches){auto=false;rotations=false;reelState();stop()}
 });
-const raw=query.get('scene')||query.get('case')||'Heat';
+const raw=query.get('scene')||query.get('case')||'L2';
 const key=raw.replace(/^(stock_|m3l_|fitted_)/,'');
-const initial=known(key)?key:'Heat';
-preGeo=(raw.startsWith('stock_')||query.get('geometry')==='stock')?'stock':'fitted';
+const initial=known(key)?key:'L2';
+preGeo=(raw.startsWith('stock_')||query.get('geometry')==='stock')?'stock':
+ (raw.startsWith('fitted_')||query.get('geometry')==='fitted'||(!query.has('geometry')&&query.has('tick')&&key==='Heat'&&+query.get('tick')>=420&&+query.get('tick')<=425))?'fitted':'compliant';
 const at=query.has('tick')&&/^\d+$/.test(query.get('tick'))?+query.get('tick'):null;
 choose(initial,{auto:!query.has('contact')&&at===null&&!query.has('scene'),at});
 if(['#patches','#sensors','#sync','#contact'].includes(location.hash))$('streams').scrollIntoView();

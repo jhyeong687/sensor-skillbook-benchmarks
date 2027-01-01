@@ -126,3 +126,65 @@
 #peakLink:hover{text-decoration:underline}
 .forceLinks{display:flex;gap:5px 18px;flex-wrap:wrap;flex-shrink:0}
 @media(max-width:740px){.forceLinks{flex-shrink:1}}
+
+/* Replay navigation. The small trace can show all samples of one action. */
+.navRig{display:inline-flex}
+#streams .subtitle{margin-bottom:15px;min-height:1.62em}
+.moments,.moments a,.timeLens{display:flex;align-items:center}
+.moments{gap:9px;flex-wrap:wrap;margin:0 0 20px}
+.moments a{font-size:14px;gap:11px;font-weight:650;border:1px solid #d4e2fb;background:white;padding:6px 13px;border-radius:10px;color:#1a4380}
+.moments a span{color:#1256dd;font-weight:560;font-variant-numeric:tabular-nums}
+.moments a:hover{border-color:#8faeeb;background:#f7faff}
+.moments a.full-report{background:transparent;border-color:transparent;color:#1656d0;margin-left:auto;padding-inline:0}
+.moments a.full-report:hover{text-decoration:underline;text-underline-offset:4px}
+.void{position:absolute;top:75%;left:75%;transform:translate(-50%,-50%);letter-spacing:-.02em;color:#d8e8ff;font-weight:520;font-size:13px;white-space:nowrap}
+.timeLens{justify-content:space-between;gap:8px;margin:10px 0 0}
+.timeLens button,#maxForce{font-size:13px;line-height:1.45;padding:5px 9px;border-radius:8px;color:#1452bb;border-color:#d9e6fc}
+.timeLens span{color:#4b6387;font-size:12px;font-weight:540;font-variant-numeric:tabular-nums}
+.timeLens button[aria-pressed=true]{background:#edf4ff;border-color:#bbd5ff}
+.timeLens button:hover,#maxForce:hover,#pulse:hover{background:#dfedff;border-color:#acc8f8}
+#pulse[hidden]+#maxForce{margin-left:auto}
+#pulse,#maxForce,.timeLens button{white-space:nowrap}
+#spanTime:only-child{margin-left:auto}
+.stripHead{gap:9px}
+.stripHead>span:first-child{white-space:nowrap}
+#clock{min-width:148px}
+#geoNote{font-variant-numeric:tabular-nums;white-space:nowrap}
+#geometries[hidden]+#geoNote{font-weight:660;color:#194581}
+#sensorTime{font-variant-numeric:tabular-nums}
+@media(max-width:1050px){
+ .condition{gap:6px}.stripHead{gap:6px}.stripHead button{font-size:12px}
+ #maxForce,#pulse{font-size:12px;padding-inline:8px}
+}
+@media(max-width:850px){
+ .moments{gap:7px}#clock{min-width:auto}
+ .navRig{display:none}
+}
+@media(max-width:640px){
+ .brand{white-space:nowrap}.mast nav{gap:11px;font-size:13px}
+ .moments a{padding:6px 9px;gap:6px;font-size:13px}
+ .moments{margin-bottom:13px}
+ .moments a.full-report{margin-left:0;padding-block:2px}
+ .timeLens span,.timeLens button,.void,#maxForce{font-size:12px}
+ .timeLens button,#maxForce,#pulse{padding:5px 7px}
+ .timeLens{margin-top:7px}
+ #clock{font-size:12px}
+}
+@media(max-width:415px){
+ .stripHead{gap:5px}
+ .stripHead>span:first-child{font-size:12px}
+ .stripHead .channelsKey{font-size:11px;gap:3px}
+ #maxForce,#pulse{padding-inline:6px}
+ .condition .switch button{font-size:12px;padding:4px 6px}
+ .condition #geoNote{font-size:11px}
+ .timeLens span{font-size:11px}
+ #clock{font-size:11px}
+}
+@media(max-width:378px){
+ .mast nav{gap:9px;font-size:12px}.brand{font-size:16px}
+ .stripHead{flex-wrap:wrap}
+ .moments a{font-size:12px}
+ .transport #clock{order:3}
+ .camline #videoTime{margin-left:auto}
+}
+@media(max-width:340px){.mast .bar{height:auto;min-height:58px;flex-wrap:wrap;gap:6px;padding-block:9px}.mast nav{gap:14px}.condition{flex-wrap:wrap}.timeLens span{max-width:165px;text-align:right}}

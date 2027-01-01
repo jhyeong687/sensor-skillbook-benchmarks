@@ -2,7 +2,7 @@
 
 v5 공개 촉각은 `feel_contact` 한 채널이다. [기존 센서 스킬북](https://jhyeong687.github.io/so101-sensing-cost/bench.html)의 양쪽 패드에 각각 77점과 세 축을 쓰는 방식을 옮겼다. 여러 센서 형식을 비교하는 변수를 없애고, 같은 신호에서 **언제 정보를 받았는지**를 추적하려는 선택이다. 77이 최적의 개수라는 주장은 하지 않는다.
 
-[손끝 접촉식과 큰 힘의 원인](CONTACT.ko.md) · [4.21초 사례](https://jhyeong687.github.io/sensor-skillbook-benchmarks/?scene=Heat&tick=421#streams) · [장착 도면](https://jhyeong687.github.io/sensor-skillbook-benchmarks/#tour) · [물체별 단면](https://jhyeong687.github.io/sensor-skillbook-benchmarks/tactile-method.html#geometry) · [측정 코드](kit/pad_window.py) · [기록 읽기](reference/setup/README.ko.md)
+[손끝 접촉식과 큰 힘의 원인](CONTACT.ko.md) · [4.228초 사례](https://jhyeong687.github.io/sensor-skillbook-benchmarks/?scene=Heat&geometry=compliant&tick=2114#streams) · [270편 검산](REPLAY.ko.md) · [장착 도면](https://jhyeong687.github.io/sensor-skillbook-benchmarks/#tour) · [물체별 단면](https://jhyeong687.github.io/sensor-skillbook-benchmarks/tactile-method.html#geometry) · [측정 코드](kit/pad_window.py) · [기록 읽기](reference/setup/README.ko.md)
 
 ## 1. 촉각을 요청한 뒤에 보이는 시간
 
@@ -20,7 +20,9 @@ v5 공개 촉각은 `feel_contact` 한 채널이다. [기존 센서 스킬북](h
 
 ### 저장 기록에서 찾은 반례
 
-Heat 보정형의 저장된 4.20–4.25초에서 왼쪽 패드의 합력 크기는 10 ms마다 0, 7.89264, 0.00766, 0, 0, 0 N이다. 두 끝만 읽으면 전부 0이다. 새 입력의 2 ms 값을 예전 기록에서 추정하지 않았다.
+새 Heat 기록에서는 4.206초와 4.228초에 왼쪽 패드의 합력이 각각 0.643 N, 1.234 N이다. 4.20–4.25초 중 이 두 시점 외에는 양쪽 모두 0 N이다. 아래 통계는 예전 조건을 따로 설명한다.
+
+이전 Heat 보정형의 저장된 4.20–4.25초에서 왼쪽 패드의 합력 크기는 10 ms마다 0, 7.89264, 0.00766, 0, 0, 0 N이다. 두 끝만 읽으면 전부 0이다. 새 입력의 2 ms 값을 예전 기록에서 추정하지 않았다.
 
 원본·보정형 LIBERO 시연 각 265편의 50 ms 구간 41,359개에 대해 각 시점에서 양쪽 중 더 큰 합력 크기를 썼다. 0.01 N은 설명용 기준이다. 실제 입력은 이 값으로 거르지 않는다.
 
@@ -89,5 +91,6 @@ v5에서는 [저장 기록 530개를 대조해 손끝의 접촉식을 수정](CO
 ## 6. 독립 검산과 표시의 한계
 
 - [저장점 검사](tests/check_registration.py)는 Panda 원본 308,854개, 보정 183,629개, M3L 72,287개에 같은 배분식을 적용한다. Panda 점 수에는 각 형상의 Heat와 lab 각 한 편을 포함한다. 한 패드의 축별 합력은 별도 저장한 값과 비교해 최대 절대 차이 0.000028 N 이내였다. [표면 검사](tests/check_surfaces.py)는 확장 과제와 핀을 포함한 외부 물체 쪽 점 519,478개의 거리를 표면 모델에서 다시 계산한다.
-- [웹 배열 대조](tests/check_readouts.py)는 원본 17편, 보정 17편, 핀 3편에서 32,234개 촉각 표본을 다시 만든다. 영상 6,714개 시각의 패드 합력은 별도 물리 격자와 대조한다. 촉각 시점의 영상이 없으면 직전 화면을 유지하고 영상 위 접촉 원을 숨긴다. 그래프의 높이와 화살표 길이는 큰 값의 가독성을 위해 변환한다. 정면은 X·Y, 3D는 Z까지 투영한다. 화살표를 전부 그리면 겹치기 때문에 주요 지점만 그린다. 점당 Z 색 범위는 ±10 N으로 고정한다. 수치를 보고 힘을 비교한다.
+- [새 시연 27편](replay/web.py)은 4,664개 영상 시점과 111,794개 촉각 시점에서 원자료, 그래프, 표시와 영상을 대조한다. 시점이 맞지 않는 영상에는 접촉 위치를 그리지 않는다.
+- [이전 웹 배열 대조](tests/check_readouts.py)는 원본 17편, 보정 17편, 핀 3편에서 32,234개 촉각 표본을 다시 만든다. 영상 6,714개 시각의 패드 합력은 별도 물리 격자와 대조한다. 촉각 시점의 영상이 없으면 직전 화면을 유지하고 영상 위 접촉 원을 숨긴다. 그래프의 높이와 화살표 길이는 큰 값의 가독성을 위해 변환한다. 정면은 X·Y, 3D는 Z까지 투영한다. 화살표를 전부 그리면 겹치기 때문에 주요 지점만 그린다. 점당 Z 색 범위는 ±10 N으로 고정한다. 수치를 보고 힘을 비교한다.
 - 실험대의 [기존 판정식](kit/lab/plant.py)은 100 Hz에서 양 패드별 Z 합 중 큰 수를 택하고 최근 20개 값의 평균 최댓값이 12 N 이하인지 본다. 처음에는 빈 구간을 0으로 둔다. 과제의 가상 제약으로 공개 입력의 시각이나 형식을 결정하지 않으며 실물 안전 기준으로 쓸 수 없다.

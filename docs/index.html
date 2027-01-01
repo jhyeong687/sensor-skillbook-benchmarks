@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="공개 로봇 조작 과제에 카메라와 손끝 패드, 열화상, 소리를 연결했습니다. 저장된 시연과 3D 배치도로 일곱 입력을 확인하세요.">
+<meta name="description" content="공개 로봇 조작 과제에 일곱 입력을 연결했습니다. 기존 시연 270편을 재생하고 2 ms 간격으로 기록한 촉각을 확인하세요.">
 <link rel="icon" href="data:,">
 <title>When a Robot Needs to Sense · 벤치마크 세팅</title>
 <link rel="stylesheet" href="setup.css?v=5">
-<link rel="stylesheet" href="pads.css?v=5">
+<link rel="stylesheet" href="pads.css?v=51">
 <script src="data/rig-models.js?v=5" defer></script>
-<script src="setup.js?v=5" defer></script>
-<script src="setup-rig.js?v=5" defer></script>
+<script src="setup.js?v=51" defer></script>
+<script src="setup-rig.js?v=51" defer></script>
 </head>
 <body>
 <a href="#streams" class="skip">일곱 입력으로 바로 가기</a>
@@ -20,7 +20,7 @@
  <div class="wrap bar">
   <a class="brand" href="./index.html">Sensor Skillbook</a>
   <nav aria-label="페이지 메뉴">
-   <a href="#streams">시연</a><a href="#tour">센서 배치</a><a href="tactile-method.html">설계 근거</a>
+   <a href="#streams">시연</a><a href="replay.html">촉각 검증</a><a class="navRig" href="#tour">센서 배치</a><a href="tactile-method.html">설계 근거</a>
    <a class="source" href="https://github.com/jhyeong687/sensor-skillbook-benchmarks">GitHub <span aria-hidden="true">↗</span></a>
   </nav>
  </div>
@@ -30,7 +30,7 @@
   <h1 id="main-title"><span lang="en">When a Robot <em>Needs to Sense</em></span><small>벤치마크 세팅</small></h1>
   <p>로봇은 언제 어떤 감각을 써야 할까요?</p>
   <p>감각을 고르는 시점을 비교하려고 공개 로봇 조작 벤치마크 LIBERO에 일곱 입력을 연결했습니다.</p>
-  <div class="primary"><a class="solid" href="#streams">시연 보기 <span aria-hidden="true">↓</span></a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.0.0/Bench-Kit.zip">실행 키트 받기 <span aria-hidden="true">↓</span></a></div>
+  <div class="primary"><a class="solid" href="#streams">시연 보기 <span aria-hidden="true">↓</span></a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.1.0/Bench-Kit.zip">실행 키트 받기 <span aria-hidden="true">↓</span></a></div>
  </section>
  <section class="wrap gallery" aria-label="대표 장면">
   <div class="reels">
@@ -51,7 +51,7 @@
     <span class="kicker">가상 실험대</span><h2>시료 측정하기 <span>↘</span></h2><p>온도를 읽고 버튼을 누르는 순서</p>
    </a>
   </div>
-  <div class="reel-foot"><span>MuJoCo 시뮬레이션 · 저장된 시연의 3D 배치도</span><button type="button" class="link" id="reelPause">회전 멈추기</button></div>
+  <div class="reel-foot"><span>센서 장착 위치를 보여 주는 3D 배치도</span><button type="button" class="link" id="reelPause">회전 멈추기</button></div>
  </section>
  <section class="band" id="streams" aria-labelledby="streamTitle">
   <div class="wrap">
@@ -59,20 +59,25 @@
     <h2 id="streamTitle">한 동작, <em>일곱 가지 입력</em></h2>
     <label class="picker"><span class="sr">시연 선택</span><select id="clip"></select></label>
    </div>
-   <p class="subtitle" id="reason">그릇을 집을 때 손목 영상과 양쪽 패드에 힘이 걸리는 순간을 비교해 보세요.</p>
+   <p class="subtitle" id="reason">같은 영상 안에서도 손끝에 닿는 힘은 달라집니다.</p>
+   <div class="moments" aria-label="촉각 확인하기">
+    <a href="?scene=L2&amp;geometry=compliant&amp;tick=2267#streams" data-moment="L2" data-tick="2267">짧은 접촉 <span>4.534초</span></a>
+    <a href="?scene=R93&amp;geometry=compliant&amp;tick=3189#streams" data-moment="R93" data-tick="3189">최대 합력 <span>6.378초</span></a>
+    <a class="full-report" href="replay.html">270편 검증 기록 ↗</a>
+   </div>
    <div class="viewer" id="viewer" aria-busy="true">
     <div class="media">
      <div class="condition">
-      <div class="switch" role="group" id="geometries" aria-label="같은 명령의 충돌 형상 선택">
-       <button data-geo="fitted" type="button" aria-pressed="true">보정 형상</button><button data-geo="stock" type="button" aria-pressed="false">원본 형상</button>
+      <div class="switch" role="group" id="geometries" aria-label="같은 시연 명령의 물리 조건">
+       <button data-geo="compliant" type="button" aria-pressed="true" title="둥근 패드와 유한한 접촉 강성">새 패드</button><button data-geo="fitted" type="button" aria-pressed="false" title="물체 보정과 이전 사각 패드">이전 패드</button><button data-geo="stock" type="button" aria-pressed="false" title="벤치마크 원래 물리 조건">원본</button>
       </div>
-      <span id="geoNote">이전 패드 · 저장 시연</span>
+      <span id="geoNote">새 패드 · 2 ms</span>
      </div>
      <div class="quad" id="quad">
       <video id="video" playsinline muted preload="metadata" loop aria-label="같은 시점의 외부 영상 두 개, 손목 영상, 깊이"></video>
       <canvas id="dots" width="1000" height="1000" aria-hidden="true"></canvas>
       <span class="cam c1" id="cameraA">1 외부 A</span><span class="cam c2" id="cameraB">2 외부 B</span>
-      <span class="cam c3">3 손목</span><span class="cam c4">4 깊이</span>
+      <span class="cam c3">3 손목</span><span class="cam c4">4 깊이</span><span class="void" id="noDepth" hidden>유효 거리 밖</span>
       <div class="loading" id="loading" role="status">장면을 불러오는 중</div>
      </div>
      <div class="camline">
@@ -80,8 +85,9 @@
       <span id="videoTime"></span><span id="depth">깊이 70–2,000 mm</span>
      </div>
      <div class="strip">
-      <div class="stripHead"><span>패드 합력 <small>N</small></span><span class="channelsKey"><i></i>왼쪽<i></i>오른쪽</span><button type="button" id="pulse" hidden>짧은 접촉 보기</button></div>
+      <div class="stripHead"><span>패드 합력 <small>N</small></span><span class="channelsKey"><i></i>왼쪽<i></i>오른쪽</span><button type="button" id="pulse" hidden>짧은 접촉</button><button type="button" id="maxForce" hidden>최대 힘</button></div>
       <div class="graph" id="history"><canvas width="1450" height="170" id="trace" aria-hidden="true"></canvas><i id="cursor"></i></div>
+      <div class="timeLens"><button id="lens" type="button" aria-pressed="false" disabled>50 ms 확대</button><span id="spanTime"></span></div>
      </div>
     </div>
     <div class="channels">
@@ -105,9 +111,9 @@
       </div>
       <div class="explain"><span id="touchHelp"></span><a id="peakLink" hidden href="contact-model.html#stove">이전 패드에서 큰 힘이 나온 이유 ↗</a></div>
       <div class="sampleNav">
-       <button id="previous" type="button" disabled aria-label="이전 촉각 표본">−10 ms</button>
+       <button id="previous" type="button" disabled aria-label="이전 촉각 표본">−2 ms</button>
        <span id="sensorTime"></span>
-       <button id="next" type="button" disabled aria-label="다음 촉각 표본">+10 ms</button>
+       <button id="next" type="button" disabled aria-label="다음 촉각 표본">+2 ms</button>
       </div>
      </article>
      <div class="signals">
@@ -125,13 +131,13 @@
     </div>
     <div class="transport">
      <button type="button" id="play" class="play" aria-label="재생" disabled>재생</button>
-     <select id="speed" aria-label="재생 속도" disabled><option value="0.2">0.2×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select>
+     <select id="speed" aria-label="재생 속도" disabled><option value="0.1">0.1×</option><option value="0.2">0.2×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select>
      <input id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="시연 시점" disabled>
      <output id="clock">0.00초</output>
      <button type="button" id="jump" disabled>접촉 순간</button>
     </div>
    </div>
-   <div class="under"><span id="note">저장된 시연입니다. 열화상과 소리는 합성 신호입니다.</span><span class="forceLinks"><a href="tactile-method.html#force">힘 읽는 법 ↗</a><a href="contact-model.html">새 패드의 힘 계산 ↗</a></span></div>
+   <div class="under"><span id="note">시뮬레이션의 기존 명령 재생입니다. 열화상과 소리는 합성 신호입니다.</span><span class="forceLinks"><a href="tactile-method.html#force">힘 읽는 법 ↗</a><a href="contact-model.html">힘 계산 근거 ↗</a></span></div>
   </div>
  </section>
  <section class="wrap mount" id="tour" aria-labelledby="mountTitle">
@@ -155,7 +161,7 @@
    <div class="placement">
     <label class="picker compact" id="mountChooser" hidden><span class="sr">배치도 장면</span><select id="rigScene"></select></label>
     <div id="mountWords"></div>
-    <a class="download" href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.0.0/Sensor-Scenes.zip">Blender · GLB 원본 받기 <span>↓</span></a>
+    <a class="download" href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.1.0/Sensor-Scenes.zip">Blender · GLB 원본 받기 <span>↓</span></a>
    </div>
   </div>
  </section>
@@ -163,8 +169,8 @@
   <details>
     <summary>짧은 접촉은 어떻게 남기나요?</summary>
     <p>로봇이 한 번 움직이는 사이에도 힘이 생겼다가 사라집니다. 새 키트에서는 촉각을 요청하면 직전 동작의 힘을 2 ms 간격으로 모두 보냅니다. Panda는 25개, 핀 삽입 집게는 11개 시점입니다. 정책이 다음 동작을 정할 수 있는 시점은 각각 50 ms와 22 ms마다 돌아옵니다.</p>
-    <p>이 페이지는 예전에 저장한 Panda 10 ms, 핀 삽입 22 ms 간격의 기록을 보여 줍니다. 중간 시각에 영상이 없으면 직전 영상을 유지하고 원은 숨깁니다.</p>
-    <a href="?scene=Heat&amp;tick=421#streams">4.21초에만 두드러지는 접촉 보기 ↗</a>
+    <p>새 시연은 2 ms 간격으로 힘을 기록했습니다. ‘짧은 접촉’을 누르면 두 영상 사이에서 잠깐 닿은 시점에 멈춥니다. 이때는 직전 영상을 유지하고 접촉 위치를 나타내는 원은 숨깁니다. 시점을 넘겨 힘을 읽을 수 있습니다.</p>
+    <a href="?scene=Heat&amp;geometry=compliant&amp;tick=2114#streams">따뜻한 그릇이 닿은 4.228초 보기 ↗</a>　<a href="replay.html#brief">2 ms와 10 ms 비교 ↗</a>
   </details>
   <details>
     <summary>왜 LIBERO에서 이 과제들을 골랐나요?</summary>
@@ -189,8 +195,8 @@ bash benchmark.sh info Heat --mode B</code></pre>
  </section>
 </main>
 <footer class="wrap">
- <span>Sensor Skillbook · 벤치마크 v5.0</span>
- <nav aria-label="자료"><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.0.0">다운로드</a><a href="readings/rig.json">장착 좌표</a><a href="tactile-method.html">설계 근거와 논문</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks">GitHub ↗</a></nav>
+ <span>Sensor Skillbook · 벤치마크 v5 · 시연 5.1</span>
+ <nav aria-label="자료"><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.1.0">다운로드</a><a href="readings/rig.json">장착 좌표</a><a href="tactile-method.html">설계 근거와 논문</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks">GitHub ↗</a></nav>
 </footer>
 </body>
 </html>
