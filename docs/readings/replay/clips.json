@@ -4,8 +4,8 @@
   "code": "Heat",
   "n": 235,
   "samples": 5851,
-  "frames_with_depth": 174,
-  "depth_fraction": 0.458525683055063,
+  "frames_with_depth": 235,
+  "depth_fraction": 1.0,
   "tag": "compliant",
   "focus": 98,
   "peak": 4592,
@@ -35,15 +35,15 @@
   "h": 288,
   "dt": 0.05,
   "points": 39719,
-  "clip_sha": "422507472b6d8bc1bd0ebb149d0e9b12fe0ddc8b46288e78eb4023cd3b72a4f5"
+  "clip_sha": "4b3de8b76911d13eb0160b5f32c77adaf2945ede87218fe1e2b48ce8a7596ab0"
  },
  {
   "id": "lab_321_0",
   "code": "lab",
   "n": 515,
   "samples": 12851,
-  "frames_with_depth": 307,
-  "depth_fraction": 0.4189286677454153,
+  "frames_with_depth": 515,
+  "depth_fraction": 1.0,
   "tag": "compliant",
   "focus": 166,
   "peak": 4155,
@@ -58,7 +58,7 @@
   "h": 288,
   "dt": 0.05,
   "points": 67930,
-  "clip_sha": "055d68700fc14f3e908090f41bea24a967c952add49fdc74ddd120dde40672c9"
+  "clip_sha": "7ed276a873713d43659cef0318585bfcd015ce91c5e892a4e429053d3cd4cc0b"
  },
  {
   "id": "task_000_demo_00",

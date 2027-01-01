@@ -13,6 +13,7 @@ class StockViews(Views):
     camera is a virtual viewer pose. Arrays here are in top-left display order.
     Stored demonstration images themselves always have priority for training.
     """
+    depth_profile = 'LIBERO'
     def __init__(self,*a,**kw):
         super().__init__(*a,**kw)
         # Match robosuite 1.4 _reset_internal. In particular keep the native

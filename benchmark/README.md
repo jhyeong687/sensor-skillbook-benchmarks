@@ -1,15 +1,19 @@
 # When a Robot Needs to Sense
-## 센서 스킬북 · 시뮬레이션 벤치마크 v5 · 시연 5.1
+## 센서 스킬북 · 시뮬레이션 벤치마크 5.2
 
 공개 과제에서 같은 시작 상태와 성공 조건을 유지하며 어떤 센서 정보를 받을지 선택한다. 7개 관측은 외부 영상 두 개, 손목 영상, 손목 깊이, 촉각, 열화상, 소리다. 언어 지시와 로봇의 고유 상태는 별도다.
 
 [프로젝트 페이지](https://jhyeong687.github.io/sensor-skillbook-benchmarks/) · [선행 연구와 설계 근거](DESIGN.ko.md) · [한국어 과제 목록](tasks.ko.csv) · [과제별 시작 조건](catalog.json) · [환경 규격](benchmark.json) · [센서 배치](kit/rig.json) · [입출력 설명](INTERFACE.ko.md)
 
+### 손목 깊이
+
+열화상 대조와 실험대의 손목 깊이 하한을 195 mm에서 40 mm로 바꿨다. 기존 두 명령열을 세 가지 충돌 설정에서 재생했다. 2,250장 중 유효 픽셀이 하나도 없던 795장은 새 범위에서 모두 표면이 보인다. [비교 화면](https://jhyeong687.github.io/sensor-skillbook-benchmarks/depth.html) · [하한 선정과 검산](DEPTH.ko.md)
+
 ### 시연을 다시 읽은 결과
 
 [시각별 확인](https://jhyeong687.github.io/sensor-skillbook-benchmarks/replay.html) · [명령과 원자료](REPLAY.ko.md) · [270편 전체 표](reference/replay/records.csv)
 
-규격 5.0.0의 물리 조건을 유지하고, 저장된 270편을 재생해 1,056,212개 촉각 시점을 확인했다. 정책 학습이나 평가를 실행하지 않았다. NumPy가 있는 환경에서 `python replay/check.py`를 실행하면 MuJoCo를 열지 않고 집계를 다시 계산한다.
+5.0의 접촉 모델을 유지하고, 저장된 270편을 재생해 1,056,212개 촉각 시점을 확인했다. 정책 학습이나 평가를 실행하지 않았다. NumPy가 있는 환경에서 `python replay/check.py`를 실행하면 MuJoCo를 열지 않고 집계를 다시 계산한다.
 
 ### 우선 설정만 확인하기
 
@@ -87,6 +91,8 @@ print(info["profile"]["control_dt_s"], list(info["channels"]))
 .venv/bin/python -B tests/check_load_path.py
 .venv/bin/python -B tests/check_compliance.py --quick
 .venv/bin/python -B tests/check_window.py
+.venv/bin/python -B tests/check_depth.py
+.venv/bin/python -B replay/depth.py
 .venv/bin/python -B tests/check_touch.py
 .venv/bin/python -B tests/check_mounts.py
 .venv/bin/python -B tests/check_models.py

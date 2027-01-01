@@ -1,4 +1,4 @@
-"""Compare every v4 public sample with saved contacts. No episode or policy.
+"""Compare every v4 tactile sample with saved contacts. No episode or policy.
 
 Usage: python tests/check_readouts.py ../docs (or the extracted Project-Page)
 """
@@ -53,7 +53,11 @@ def check(pages):
             assert data['geometry']==profile and data['video']==f.stem+'.mp4'
             assert (pages/'media/sync'/data['video']).is_file()
             if profile!='m3l':
-                expected_view,near={'lab':('right',195),'Heat':('front',195)}.get(code,('high_left',70))
+                expected_view,near={'lab':('right',40),'Heat':('front',40)}.get(code,('high_left',70))
+                if code in ('Heat','lab'):
+                    assert clip['depthRangeMM']==data['depthRangeMM']==[near,2000]
+                    assert data['depthPixels']==clip['goodD'] and len(clip['goodD'])==data['n']
+                    assert 0<min(clip['goodD'])<=max(clip['goodD'])<=data['width']*data['height']
                 assert clip['near']==near and clip['notes']==expected_view
             assert data['stride']==stride and data['dt']==clip['dt'] and data['n']==clip['n']
             assert len(data['circles'])==clip['n']

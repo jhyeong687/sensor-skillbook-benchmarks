@@ -16,7 +16,7 @@
 <nav aria-label="다른 페이지"><a href="index.html#streams">시연</a><a href="index.html#tour">센서 배치</a><a href="replay.html">촉각 검증 ↗</a></nav></div></header>
 <main id="content" class="paper">
 <div class="first">
- <p>벤치마크 설계 근거 · 시연 5.1</p>
+ <p>벤치마크 5.2 · 설계 근거</p>
  <h1>언제 닿았고,<br><em>어디에 힘이 걸렸을까?</em></h1>
  <p>감각을 고르는 시점을 비교하려면 먼저 두 가지를 확인해야 합니다. 영상 사이의 접촉이 기록에 남는지, 그 힘이 물체와 손끝이 만나는 곳에서 나오는지입니다.</p>
  <nav class="jump" aria-label="본문 순서"><a href="#time">시점</a><a href="#geometry">충돌 형상</a><a href="#force">촉각</a><a href="#spike">힘의 급변</a><a href="#scope">비교 조건</a><a href="#camera">카메라</a><a href="#heat">온도와 소리</a><a href="#sources">논문</a></nav>
@@ -133,9 +133,12 @@
   <p>LIBERO는 손목 깊이의 허용 범위를 70–2,000&nbsp;mm로 정했습니다. 별도 60개 시연에서 첫 목표 접촉 직후 거리 하한을 195&nbsp;mm로 두면 5개, 70&nbsp;mm로 두면 60개에서 목표 픽셀이 남았습니다. 같은 거리 영상의 허용 범위를 넓힌 효과입니다. 실물 근거리 성능이나 로봇 성공률을 뜻하지 않습니다.</p>
   <div class="refs"><a href="readings/stock_mount_plan.json">후보와 선택식</a><a href="readings/mount-stock-summary.json">전체 집계</a><a href="readings/v3/views.json">시연 210개 원자료</a><a href="readings/v3/G2_dev.csv">G2 시점별 픽셀</a><a href="readings/v3/G2_verification.csv">별도 시연</a></div>
  </details>
+ <h3 id="depth-check">시료에 가까워지면 손목 깊이가 왜 사라졌을까?</h3>
+ <p>실험대에서 시료가 손목 카메라 앞으로 65.4&nbsp;mm까지 다가왔습니다. 기존의 195&nbsp;mm 하한보다 가까워 화면 전체가 비는 순간이 있었습니다. 열화상 대조와 실험대의 하한을 40&nbsp;mm로 함께 낮추고, 손목 RGB와 같은 위치에서 다시 읽었습니다.</p>
+ <p>새 패드로 기존 명령을 재생했을 때 빈 화면은 열화상 대조에서 61장, 실험대에서 208장이었습니다. 수정 후 총 750장 중 빈 화면은 0장입니다. 이전에 유효했던 거리값과 로봇의 움직임은 그대로입니다.</p>
+ <div class="refs"><a href="depth.html?scene=Heat&amp;frame=98">그릇의 깊이 읽기 ↗</a><a href="depth.html?scene=lab&amp;frame=84">시료의 깊이 읽기 ↗</a><a href="readings/depth/frames.csv">프레임별 유효 픽셀</a></div>
  <details>
   <summary>카메라 지지대가 로봇과 부딪히지는 않나</summary>
-  <p>Heat와 실험대는 195–2,000&nbsp;mm 사양을 유지했습니다. 새 시연의 전체 화면에서 유효한 깊이값이 없는 프레임이 각각 235장 중 61장과 515장 중 208장입니다. 이때는 0을 그대로 두고 ‘유효 거리 밖’으로 표시합니다. 0을 물체까지의 거리로 해석하지 않습니다.</p>
   <p>카메라는 시뮬레이션의 가상 시점입니다. Blender 배치도에서는 Heat의 지지대를 뒤쪽 외곽으로 옮겨 접시 위를 비웠습니다. 저장 자세 235개에서 로봇과 고정 장치의 경계 상자 사이 최소 거리는 약 167&nbsp;mm였습니다. 원래 광학 중심은 유지했습니다. 이 수치는 연속 경로나 배선, 실물 안전을 보증하지 않습니다.</p>
   <div class="refs"><a href="readings/v3/heat-clearance.json">간격</a><a href="readings/v3/pose_comparison.json">수정 전후 좌표</a></div>
  </details>
@@ -196,5 +199,5 @@
  <a href="index.html#streams" class="outro">← 일곱 입력을 나란히 보기</a>
 </section>
 </main>
-<footer class="wrap"><span>Sensor Skillbook · 벤치마크 v5 · 시연 5.1</span><nav aria-label="자료"><a href="index.html">프로젝트</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.1.0">다운로드</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks">GitHub ↗</a></nav></footer>
+<footer class="wrap"><span>Sensor Skillbook · 벤치마크 5.2</span><nav aria-label="자료"><a href="index.html">프로젝트</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.2.0">다운로드</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks">GitHub ↗</a></nav></footer>
 </body></html>

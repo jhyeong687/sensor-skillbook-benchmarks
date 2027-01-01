@@ -1,10 +1,14 @@
 # When a Robot Needs to Sense
 
-**Sensor Skillbook · 벤치마크 v5 · 시연 자료 5.1**
+**Sensor Skillbook · 벤치마크 5.2**
 
 같은 동작을 할 때 로봇은 언제 어떤 감각을 요청해야 할까? 공개 조작 환경에 외부 영상 두 개, 손목 영상, 깊이, 촉각, 열화상, 소리를 연결했다. 시작 상태와 목표를 맞추고 관측을 전달하는 조건을 바꿀 수 있다. 정책 성능 평가는 아직 하지 않았다.
 
-[한국어 프로젝트 페이지](https://jhyeong687.github.io/sensor-skillbook-benchmarks/) · [관련 연구와 설계 근거](benchmark/DESIGN.ko.md) · [실행 키트](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.1.0/Bench-Kit.zip) · [Blender·GLB 원본](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.1.0/Sensor-Scenes.zip)
+[한국어 프로젝트 페이지](https://jhyeong687.github.io/sensor-skillbook-benchmarks/) · [관련 연구와 설계 근거](benchmark/DESIGN.ko.md) · [실행 키트](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.2.0/Bench-Kit.zip) · [Blender·GLB 원본](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.2.0/Sensor-Scenes.zip)
+
+## 손목 가까이에서 깊이를 읽는 방법
+
+열화상 대조와 가상 실험대의 손목 깊이를 40–2,000 mm로 설정했다. 기존 명령을 새 패드로 재생한 750장 중 깊이가 비던 269장에 모두 값이 돌아왔다. 전에 유효했던 깊이, 카메라 자세, 물리 상태, 나머지 여섯 입력은 그대로였다. [같은 화면에서 40·70·195 mm 비교](https://jhyeong687.github.io/sensor-skillbook-benchmarks/depth.html) · [근거와 검산](benchmark/DEPTH.ko.md)
 
 ## 270편 재생 검산
 
@@ -49,4 +53,4 @@ bash benchmark.sh info M3L
 
 [웹 시연](docs/) 27편은 새 2 ms 촉각 기록을 사용한다. Panda 대표 17편은 이전 사각 패드와 벤치마크 원본의 10 ms 기록도 선택할 수 있다. 배치도는 설치를 설명하는 Blender 원본 20장면과 집게 상세도 2개다.
 
-물리 계약 버전은 5.0.0 그대로다. 자료 5.1은 기존 명령 재생, 재현 도구와 웹 표시를 추가했다. 별도의 [5.0 배포본](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.0.0)은 보존했다.
+5.2.0은 두 확장 환경에서 손목 깊이의 유효 범위를 바꿨다. 5.0의 접촉 모델과 5.1의 촉각 시계는 유지했다. [5.1 기록](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.1.0)도 남아 있다.

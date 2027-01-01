@@ -10,6 +10,14 @@ HEAT_POS=np.array(IR['xyz'],float)
 HEAT_FOV=tuple(IR['fov_xy'])
 DEPTH_LIMITS=RIG['measure_depth']['range_m']
 
+def metric_to_mm(z, near_mm, far_mm):
+    """Mask metric camera Z before rounding. A missing return stays zero."""
+    if not 0 < near_mm < far_mm <= 65535:
+        raise ValueError('Invalid depth range')
+    ok = np.isfinite(z) & (z >= near_mm / 1000.) & (z <= far_mm / 1000.)
+    return np.rint(np.where(ok, z, 0.) * 1000.).astype('<u2')
+
+
 def orient(camera,pos,forward,up,fovy):
     f=forward/np.linalg.norm(forward)
     u=up-f*np.dot(f,up)
@@ -23,18 +31,33 @@ def orient(camera,pos,forward,up,fovy):
     camera.frustum_bottom=-camera.frustum_top
 
 class Views:
-    def __init__(self,m,d,width=384,height=288):
+    depth_profile = 'Heat'
+
+    def __init__(self,m,d,width=384,height=288,*,near_mm=None):
+        lo,self.far_mm=RIG['benchmark_profiles'][self.depth_profile]['depth_mm']
+        # The old limit is available only for explicit archive reconstruction.
+        if near_mm is not None and near_mm not in (lo,195):
+            raise ValueError('Unknown depth setting')
+        self.near_mm=lo if near_mm is None else near_mm
         self.m,self.d=m,d
         self.ren=mj.Renderer(m,height=height,width=width)
         self.opt=mj.MjvOption()
         self.opt.geomgroup[:]=GROUP
         self.opt.sitegroup[:]=0
     def close(self):self.ren.close()
+    def metric(self):
+        self.ren.enable_depth_rendering()
+        try:
+            self.ren.update_scene(self.d,camera='robot0_eye_in_hand',scene_option=self.opt)
+            return self.ren.render().copy()
+        finally:
+            self.ren.disable_depth_rendering()
+
     def read(self,skill):
-        depth=skill=="measure_depth"
-        cam="robot0_eye_in_hand" if skill in ("look_wrist","measure_depth") else "agentview"
-        if depth:self.ren.enable_depth_rendering()
-        else:self.ren.disable_depth_rendering()
+        if skill=='measure_depth':
+            return metric_to_mm(self.metric(),self.near_mm,self.far_mm)
+        cam="robot0_eye_in_hand" if skill=="look_wrist" else "agentview"
+        self.ren.disable_depth_rendering()
         self.ren.update_scene(self.d, camera=cam,scene_option=self.opt)
         if skill=="look_left":
             for c in self.ren.scene.camera:
@@ -42,13 +65,8 @@ class Views:
         elif skill=="look_right":
             for c in self.ren.scene.camera:
                 orient(c,SIDE_POS,SIDE_TARGET-SIDE_POS,np.array(CAM['front']['up'],float),SIDE_V)
-        elif skill not in ('agentview','look_wrist','measure_depth'): raise KeyError(skill)
-        image=self.ren.render().copy()
-        if depth:
-            # Metric optical-axis distance, uint16 in millimetres; zero is invalid.
-            ok=np.isfinite(image)&(image>=DEPTH_LIMITS[0])&(image<=DEPTH_LIMITS[1])
-            image=np.rint(np.where(ok,image*1000.,0.)).astype('<u2')
-        return image
+        elif skill not in ('agentview','look_wrist'): raise KeyError(skill)
+        return self.ren.render().copy()
 
 def heat_pixel(xy, z=.953):
     h=(HEAT_POS[2]-z)*np.tan(np.deg2rad(np.array(HEAT_FOV)*.5))

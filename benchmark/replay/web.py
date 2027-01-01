@@ -17,12 +17,15 @@ def decode(s, dtype):
     return np.frombuffer(base64.b64decode(s, validate=True), dtype=dtype)
 
 
-def unpack(path):
+def unpack(path, *, comparison=False):
     s = path.read_text().strip()
     assert s.startswith('window.sensorClip(') and s.endswith(');')
     name, encoded = json.loads('[' + s[len('window.sensorClip('):-2] + ']')
     data = json.loads(gzip.decompress(base64.b64decode(encoded, validate=True)))
-    assert name == 'live_'+path.stem and data['code'] == path.stem
+    if comparison:
+        assert name == path.stem == ('stock_' if data['geometry']=='stock' else '')+data['code']
+    else:
+        assert name == 'live_'+path.stem and data['code'] == path.stem
     return data
 
 

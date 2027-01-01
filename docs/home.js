@@ -166,7 +166,7 @@ initialize(()=>{
  select.onchange=()=>{
   const k=select.value;
   $('infoCommand').textContent='bash benchmark.sh info '+k;
-  $('infoDetails').textContent=k==='M3L'?'핀 삽입 · 동작 3축 · 22ms · 깊이 70~500mm':(k==='lab'||k==='Heat'?'추가 환경 · 동작 7축 · 50ms · 깊이 195~2,000mm':'LIBERO · 동작 7축 · 50ms · 깊이 70~2,000mm');
+  $('infoDetails').textContent=k==='M3L'?'핀 삽입 · 동작 3축 · 22ms · 깊이 70~500mm':(k==='lab'||k==='Heat'?'추가 환경 · 동작 7축 · 50ms · 깊이 40~2,000mm':'LIBERO · 동작 7축 · 50ms · 깊이 70~2,000mm');
  };
  select.onchange()
 })();

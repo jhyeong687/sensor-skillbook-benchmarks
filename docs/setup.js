@@ -91,6 +91,8 @@ window.sensorClip=async(key,blob)=>{
   const d=JSON.parse(await new Response(stream).text());
   const live=key.startsWith('live_');
   if(live&&(d.recordedHz!==500||d.dt!==d.stride/500||d.depthPixels.length!==d.n||d.geometry!==(pin(d.code)?'m3l':'compliant')))throw Error('기록 시계 불일치');
+  if(ext(d.code)&&(!d.depthRangeMM||d.depthRangeMM[0]!==40||d.depthRangeMM[1]!==2000||
+     d.depthPixels?.length!==d.n||!d.depthPixels.every(n=>Number.isInteger(n)&&n>=0&&n<=d.width*d.height)))throw Error('손목 깊이 설정 불일치');
   d.live=live;
   if((live?'live_':d.geometry==='stock'?'stock_':'')+d.code!==key||d.circles.length!==d.n)throw Error('기록 길이 불일치');
   d.heat=new Int16Array(bytes(d.heat).buffer);d.wave=new Int16Array(bytes(d.wave).buffer);
@@ -120,7 +122,7 @@ function dataFor(name){
  let resolve,reject;
  const promise=new Promise((yes,no)=>{resolve=yes;reject=no});
  tasks.set(name,{promise,resolve,reject});
- s.src=name.startsWith('live_')?'data/replay/'+name.slice(5)+'.js?v=51':'data/readouts/'+name+'.js?v=4';
+ s.src=name.startsWith('live_')?'data/replay/'+name.slice(5)+'.js?v=52':'data/readouts/'+name+'.js?v=52';
  s.onerror=()=>{tasks.delete(name);s.remove();reject(Error('기록 파일을 열 수 없습니다.'))};
  s.onload=()=>s.remove();document.head.append(s);
  return promise;
@@ -135,6 +137,7 @@ const temperatures=Array.from({length:241},(_,i)=>ramp(therm,i/240));
 const thermalImg=ctx.createImageData(32,24);
 function otherSignals(i){
  const pixels=file.depthPixels?.[i];
+ if(ext(file.code))$('depth').href='depth.html?scene='+file.code+'&geometry='+file.geometry+'&frame='+i;
  $('noDepth').hidden=pixels!==0;
  if(pixels!=null)$('depth').title='깊이가 유효한 픽셀 '+(pixels*100/(file.width*file.height)).toFixed(1)+'% · 검은색은 측정 범위 밖입니다.';
  let max=-Infinity;
@@ -472,7 +475,9 @@ function details(code){
  $('reason').textContent=byCode[code][2];
  $('cameraA').textContent='1 외부 A · '+(ext(code)?'위쪽':insertion?'기본':'사선');
  $('cameraB').textContent='2 외부 B · '+(code==='Heat'?'사선':code==='lab'?'오른쪽':insertion?'반대편':'왼쪽 위');
- $('depth').textContent='깊이 '+(insertion?'70–500':ext(code)?'195–2,000':'70–2,000')+' mm';
+ $('depth').textContent='깊이 '+(insertion?'70–500':ext(code)?'40–2,000':'70–2,000')+' mm';
+ $('depth').removeAttribute('href');
+ $('depthReport').href=ext(code)?'depth.html?scene='+code+'&geometry='+preGeo:'depth.html';
  const live=preGeo==='compliant';
  $('geometries').hidden=insertion||extra(code);
  const ms=insertion?22:50, step=live?2:10;
@@ -604,7 +609,7 @@ async function choose(code,opts={}){
    vid.currentTime=(requested+.14)*d.dt/d.stride;
   };
   vid.onloadeddata=()=>{if(request===token&&!vid.seeking)syncSeek()};
-  vid.src=d.live?'media/replay/'+d.video+'?v=51':'media/sync/'+d.video+'?v=4';vid.preload='auto';vid.load();
+  vid.src=d.live?'media/replay/'+d.video+'?v=52':'media/sync/'+d.video+'?v=52';vid.preload='auto';vid.load();
  }catch(e){if(request===token)fail('기록을 불러오지 못했습니다. 최신 브라우저에서 다시 열어 주세요.')}
 }
 function syncSeek(){

@@ -1,0 +1,275 @@
+[
+  {
+    "scene": "Heat",
+    "geometry": "compliant",
+    "frames": 235,
+    "no_depth_before": 61,
+    "no_depth_after": 0,
+    "valid_before": 11916679,
+    "valid_after": 25989120,
+    "new_pixels": 14072441,
+    "target_visible_frames": 235,
+    "target_out_of_view": [],
+    "target_pixels": 2674884,
+    "target_lost_195": 2281890,
+    "target_lost_70": 0,
+    "target_lost_40": 0,
+    "target_min_mm": 77.839,
+    "frame_min_mm": 41.883,
+    "frame_max_mm": 1462.647,
+    "exposure_at_contact": {
+      "pad_target": {
+        "frames": 107,
+        "with_depth": 107,
+        "min_pixels": 12034,
+        "previously_empty_frames": 21
+      },
+      "hand_target": {
+        "frames": 107,
+        "with_depth": 107,
+        "min_pixels": 12034,
+        "previously_empty_frames": 21
+      },
+      "hand_secondary": {
+        "frames": 0,
+        "with_depth": 0,
+        "min_pixels": null,
+        "previously_empty_frames": 0
+      }
+    },
+    "independent_rays": {
+      "count": 101520,
+      "geom_id_differences": 2,
+      "raw_gt_1mm": 1,
+      "raw_p99_mm": 0.001711,
+      "raw_max_mm": 1.05122,
+      "max_frame": 139,
+      "max_pixel": [
+        136,
+        152
+      ],
+      "sensor_gt_1mm": 1,
+      "sensor_p99_mm": 0.49361,
+      "sensor_max_mm": 1.40034
+    }
+  },
+  {
+    "scene": "lab",
+    "geometry": "compliant",
+    "frames": 515,
+    "no_depth_before": 208,
+    "no_depth_after": 0,
+    "valid_before": 23860032,
+    "valid_after": 56954880,
+    "new_pixels": 33094848,
+    "target_visible_frames": 513,
+    "target_out_of_view": [
+      287,
+      288
+    ],
+    "target_pixels": 1606128,
+    "target_lost_195": 1457955,
+    "target_lost_70": 272133,
+    "target_lost_40": 0,
+    "target_min_mm": 65.374,
+    "frame_min_mm": 41.883,
+    "frame_max_mm": 378.971,
+    "exposure_at_contact": {
+      "pad_target": {
+        "frames": 104,
+        "with_depth": 104,
+        "min_pixels": 4328,
+        "previously_empty_frames": 39
+      },
+      "hand_target": {
+        "frames": 135,
+        "with_depth": 135,
+        "min_pixels": 4254,
+        "previously_empty_frames": 70
+      },
+      "hand_secondary": {
+        "frames": 35,
+        "with_depth": 35,
+        "min_pixels": 5934,
+        "previously_empty_frames": 35
+      }
+    },
+    "independent_rays": {
+      "count": 222480,
+      "geom_id_differences": 39,
+      "raw_gt_1mm": 7,
+      "raw_p99_mm": 0.002172,
+      "raw_max_mm": 185.49774,
+      "max_frame": 126,
+      "max_pixel": [
+        232,
+        216
+      ],
+      "sensor_gt_1mm": 7,
+      "sensor_p99_mm": 0.49401,
+      "sensor_max_mm": 185.8249
+    }
+  },
+  {
+    "scene": "Heat",
+    "geometry": "stock",
+    "frames": 235,
+    "no_depth_before": 62,
+    "no_depth_after": 0,
+    "valid_before": 11696078,
+    "valid_after": 25989120,
+    "new_pixels": 14293042,
+    "target_visible_frames": 235,
+    "target_out_of_view": [],
+    "target_pixels": 2884367,
+    "target_lost_195": 2491655,
+    "target_lost_70": 0,
+    "target_lost_40": 0,
+    "target_min_mm": 84.624,
+    "frame_min_mm": 41.883,
+    "frame_max_mm": 1462.647,
+    "exposure_at_contact": {},
+    "independent_rays": {
+      "count": 101520,
+      "geom_id_differences": 2,
+      "raw_gt_1mm": 1,
+      "raw_p99_mm": 0.001743,
+      "raw_max_mm": 14.80603,
+      "max_frame": 132,
+      "max_pixel": [
+        264,
+        120
+      ],
+      "sensor_gt_1mm": 1,
+      "sensor_p99_mm": 0.49366,
+      "sensor_max_mm": 14.84633
+    }
+  },
+  {
+    "scene": "lab",
+    "geometry": "stock",
+    "frames": 515,
+    "no_depth_before": 213,
+    "no_depth_after": 0,
+    "valid_before": 23526559,
+    "valid_after": 56954880,
+    "new_pixels": 33428321,
+    "target_visible_frames": 505,
+    "target_out_of_view": [
+      287,
+      288,
+      337,
+      338,
+      387,
+      388,
+      437,
+      438,
+      487,
+      488
+    ],
+    "target_pixels": 1500474,
+    "target_lost_195": 1356257,
+    "target_lost_70": 150848,
+    "target_lost_40": 0,
+    "target_min_mm": 64.192,
+    "frame_min_mm": 41.883,
+    "frame_max_mm": 378.971,
+    "exposure_at_contact": {},
+    "independent_rays": {
+      "count": 222480,
+      "geom_id_differences": 46,
+      "raw_gt_1mm": 5,
+      "raw_p99_mm": 0.002245,
+      "raw_max_mm": 60.7022,
+      "max_frame": 132,
+      "max_pixel": [
+        40,
+        120
+      ],
+      "sensor_gt_1mm": 5,
+      "sensor_p99_mm": 0.4943,
+      "sensor_max_mm": 60.8832
+    }
+  },
+  {
+    "scene": "Heat",
+    "geometry": "fitted",
+    "frames": 235,
+    "no_depth_before": 38,
+    "no_depth_after": 0,
+    "valid_before": 12029417,
+    "valid_after": 25989120,
+    "new_pixels": 13959703,
+    "target_visible_frames": 235,
+    "target_out_of_view": [],
+    "target_pixels": 2576088,
+    "target_lost_195": 2183659,
+    "target_lost_70": 0,
+    "target_lost_40": 0,
+    "target_min_mm": 84.332,
+    "frame_min_mm": 41.883,
+    "frame_max_mm": 1462.647,
+    "exposure_at_contact": {},
+    "independent_rays": {
+      "count": 101520,
+      "geom_id_differences": 0,
+      "raw_gt_1mm": 1,
+      "raw_p99_mm": 0.001734,
+      "raw_max_mm": 6.7198,
+      "max_frame": 143,
+      "max_pixel": [
+        168,
+        168
+      ],
+      "sensor_gt_1mm": 1,
+      "sensor_p99_mm": 0.49384,
+      "sensor_max_mm": 6.86909
+    }
+  },
+  {
+    "scene": "lab",
+    "geometry": "fitted",
+    "frames": 515,
+    "no_depth_before": 213,
+    "no_depth_after": 0,
+    "valid_before": 23542838,
+    "valid_after": 56954880,
+    "new_pixels": 33412042,
+    "target_visible_frames": 505,
+    "target_out_of_view": [
+      287,
+      288,
+      337,
+      338,
+      387,
+      388,
+      437,
+      438,
+      487,
+      488
+    ],
+    "target_pixels": 1590529,
+    "target_lost_195": 1448490,
+    "target_lost_70": 272295,
+    "target_lost_40": 0,
+    "target_min_mm": 65.374,
+    "frame_min_mm": 41.883,
+    "frame_max_mm": 378.971,
+    "exposure_at_contact": {},
+    "independent_rays": {
+      "count": 222480,
+      "geom_id_differences": 53,
+      "raw_gt_1mm": 9,
+      "raw_p99_mm": 0.002194,
+      "raw_max_mm": 75.42639,
+      "max_frame": 161,
+      "max_pixel": [
+        232,
+        216
+      ],
+      "sensor_gt_1mm": 11,
+      "sensor_p99_mm": 0.49441,
+      "sensor_max_mm": 75.1334
+    }
+  }
+]

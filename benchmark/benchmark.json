@@ -1,6 +1,6 @@
 {
   "name": "Sensor Skillbook",
-  "version": "5.0.0",
+  "version": "5.2.0",
   "platform": "simulated",
   "default_mode": "A",
   "default_geometry": "auto",
@@ -289,7 +289,7 @@
         384
       ],
       "depth_mm": [
-        195,
+        40,
         2000
       ],
       "cameras": {
@@ -325,7 +325,7 @@
         "look_right": "front",
         "look_wrist": "robot0_eye_in_hand"
       },
-      "camera_basis": "Keep overhead A for layout. In the fixed subset use oblique front B by default to see the plate during occlusion.",
+      "camera_basis": "Keep overhead A for layout. In the fixed subset use oblique front B by default to see the plate during occlusion. Coaxial wrist depth with a fixed 40 to 2000 mm axial window across contact models.",
       "fixed_other_view": [
         "look_left",
         "sense_heat",
@@ -399,7 +399,7 @@
         384
       ],
       "depth_mm": [
-        195,
+        40,
         2000
       ],
       "cameras": {
@@ -435,7 +435,7 @@
         "look_right": "right",
         "look_wrist": "robot0_eye_in_hand"
       },
-      "camera_basis": "Keep overhead A for locating sample cells and dock. Oblique right B is available for height and button contact.",
+      "camera_basis": "Keep overhead A for locating sample cells and dock. Oblique right B is available for height and button contact. Coaxial wrist depth with a fixed 40 to 2000 mm axial window across contact models.",
       "fixed_other_view": [
         "look_right",
         "sense_heat",

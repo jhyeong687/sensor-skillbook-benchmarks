@@ -4,7 +4,7 @@ Use reset explicitly to create the selected environment. No policy, training,
 automatic episode sweep or reward loop is launched by this module.
 """
 from pathlib import Path
-from kit.contracts import resolve as resolve_contract, geometry_for, touch_schema
+from kit.contracts import spec as read_spec, resolve as resolve_contract, geometry_for, touch_schema
 import json, math, os, subprocess
 root=Path(__file__).resolve().parent
 def _read(f):return json.loads((root/f).read_text(encoding='utf-8'))
@@ -16,7 +16,7 @@ def describe(task='O1',*,tactile='auto',mode='A',geometry='auto',fixed=None):
     label=str(task)
     alias={'heat':'Heat','lab':'lab','m3l':'M3L'}
     group=alias.get(label.lower(),'LIBERO')
-    spec=_read('benchmark.json')
+    spec=read_spec()
     out={'version':spec['version'],'name':group,'profile':spec['profiles'][group],'channels':spec['sensor_schema']}
     geometry=geometry_for(spec,group,geometry)
     tactile,selected=resolve_contract(spec,group,mode,geometry,tactile,fixed)
@@ -71,6 +71,8 @@ class Benchmark:
         if not math.isfinite(t) or t<0:raise ValueError('Invalid simulation time')
         if q['op']=='begin' and (reply.get('contract')!=self.spec['version'] or reply.get('geometry')!=self.spec['geometry'] or t!=0):
             raise ValueError('Runner configuration does not match the requested benchmark')
+        if q['op']=='begin' and self.spec['name']!='M3L' and reply.get('depth_range_mm')!=self.spec['profile']['depth_mm']:
+            raise ValueError('Wrist depth range does not match the requested benchmark')
         if 'file' in reply:
             target=Path(reply['file'])
             if target.name!=str(target) or target.suffix!='.npz':raise ValueError('Unexpected observation file')
@@ -100,6 +102,10 @@ class Benchmark:
             if x.dtype!=np.dtype(contract['dtype']) or list(x.shape)!=expected or list(x.shape)!=data['shape']:
                 raise ValueError('Unexpected type or shape for '+name)
             if not np.isfinite(x).all():raise ValueError('Non-finite sensor value')
+            if name=='measure_depth':
+                lo,hi=self.spec['profile']['depth_mm']
+                if np.any(((x>0)&(x<lo))|(x>hi)):
+                    raise ValueError('Unexpected depth outside the fixed profile range')
         if self.mode=='A' and q['op'] in ('begin','move') and set(packet)!=set(self.spec['channels']):
             raise ValueError('Missing sensor in all-channel mode')
         if self.mode=='B' and q['op'] in ('begin','move') and set(packet)!=set(self.spec['fixed']):
@@ -109,7 +115,7 @@ class Benchmark:
             if set(packet)!=expected:raise ValueError('Unexpected requested channels')
         data={'proprio':reply['proprio'],**packet}
         if 'instruction' in reply:data['instruction']=reply['instruction']
-        meta={k:v for k,v in reply.items() if k in ('id','simulation_s','sensors','raw_bytes','terminated','success','steps','command')}
+        meta={k:v for k,v in reply.items() if k in ('id','simulation_s','sensors','raw_bytes','terminated','success','steps','command','depth_range_mm')}
         return data,meta
     def step(self,action,*,observe_after=()):
         """Issue one normalized native action row. No reward or hidden task state."""

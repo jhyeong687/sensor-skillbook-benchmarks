@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>손목 깊이 · When a Robot Needs to Sense</title>
+<meta name="description" content="같은 손목 영상에서 40·70·195 mm 거리 하한을 비교합니다. 시뮬레이터가 기록한 거리를 픽셀마다 직접 읽어 보세요.">
+<link rel="stylesheet" href="setup.css?v=52">
+<link rel="stylesheet" href="depth.css?v=52">
+<script defer src="data/depth/palette.js?v=52"></script>
+<script defer src="depth.js?v=52"></script>
+</head>
+<body>
+<a class="skip" href="#inspect">거리 비교로 이동</a>
+<header class="mast"><div class="wrap bar">
+ <a class="brand" href="index.html">Sensor Skillbook</a>
+ <nav aria-label="다른 페이지"><a href="tactile-method.html#camera">센서 설계</a><a class="source" id="return" href="index.html#streams">일곱 입력 보기 ↗</a></nav>
+</div></header>
+<main class="study">
+ <div class="opening">
+  <p class="over">손목 깊이　/　벤치마크 5.2</p>
+  <h1>손끝에 가까워진 물체, <em>어디까지 보일까?</em></h1>
+  <p>같은 손목 영상에서 측정할 수 있는 가장 가까운 거리를 바꿔 보세요. 두 화면의 원은 같은 픽셀을 가리킵니다.</p>
+ </div>
+ <section id="inspect" aria-label="손목 거리 비교">
+  <div class="controls">
+   <div role="group" aria-label="환경" class="seg" id="scenes"><button data-scene="Heat" aria-pressed="true">열화상 대조</button><button data-scene="lab" aria-pressed="false">화학 실험대</button></div>
+   <div class="model"><label for="geometry">충돌 설정</label>
+    <select id="geometry"><option value="compliant">새 패드</option><option value="stock">원본 형상</option><option value="fitted">보정 형상</option></select></div>
+  </div>
+  <div class="images" id="images" aria-busy="true">
+   <figure>
+    <div class="screen" id="rgb" tabindex="0" role="group" aria-label="손목 RGB. 화면을 짚거나 방향키로 한 칸씩 이동합니다.">
+     <div id="slot"></div><i class="mark" hidden></i>
+    </div>
+    <figcaption>손목 RGB <span id="stamp"></span></figcaption>
+   </figure>
+   <figure>
+    <div class="screen" id="distance" tabindex="0" role="group" aria-label="손목 깊이. RGB와 같은 곳의 거리를 읽습니다.">
+     <canvas id="map" width="384" height="288"></canvas><i class="mark" hidden></i>
+    </div>
+    <figcaption>깊이 <span id="coverage"></span></figcaption>
+   </figure>
+   <div id="curtain" role="status">두 화면을 맞추고 있습니다</div>
+  </div>
+  <div class="panel">
+   <div class="reading"><p id="position">선택한 지점</p><output id="value" aria-live="polite">—</output></div>
+   <div class="setting"><span>최소 거리</span><div class="seg" role="group" id="limits" aria-label="최소 거리 선택">
+    <button data-limit="40" aria-pressed="true">40 mm <small>현재</small></button>
+    <button data-limit="70" aria-pressed="false">70 mm</button>
+    <button data-limit="195" aria-pressed="false">195 mm <small>이전</small></button>
+   </div></div>
+  </div>
+  <div class="timeline">
+   <button id="back" aria-label="이전 프레임">−</button>
+   <input id="seek" type="range" min="0" max="234" step="1" value="98" aria-label="카메라 프레임">
+   <button id="forward" aria-label="다음 프레임">+</button>
+   <div id="poses" role="group" aria-label="대표 순간"></div>
+  </div>
+  <div class="notes">
+   <p id="hint">손목 또는 깊이 화면을 짚어 거리를 읽어 보세요.</p>
+   <div class="legend"><span>40 mm</span><canvas id="key" width="241" height="10" aria-label="40 mm 노랑, 110 mm 초록, 200 mm 파랑, 2,000 mm 남색"></canvas><span>2,000 mm</span></div>
+  </div>
+ </section>
+ <article class="why">
+  <h2>손목이 다가가자 화면이 비던 이유</h2>
+  <p>카메라가 그릇에 가까워지면서 화면 속 모든 표면이 195&nbsp;mm 안으로 들어왔습니다. 시뮬레이터에는 거리가 남아 있었지만 센서가 하한보다 가까운 값을 모두 0으로 처리했습니다.</p>
+  <p>두 환경의 손목 깊이 범위를 <strong>40–2,000&nbsp;mm</strong>로 고정했습니다. 아래는 같은 초기 상태와 명령을 새 패드로 재생한 기록입니다. 한 픽셀도 읽히지 않은 프레임을 셌습니다.</p>
+  <div class="findings">
+   <a href="?scene=Heat&amp;frame=98#inspect"><span>열화상 대조 · 235장</span><b>61장 <i>→</i> <em>0장</em></b><span>패드가 그릇에 닿은 107장 모두 그릇의 깊이를 읽었습니다.</span></a>
+   <a href="?scene=lab&amp;frame=166#inspect"><span>화학 실험대 · 515장</span><b>208장 <i>→</i> <em>0장</em></b><span>패드가 시료에 닿은 104장 모두 시료의 깊이를 읽었습니다.</span></a>
+  </div>
+  <details><summary>기존 LIBERO와 최소 거리가 다른 이유</summary>
+   <p>일반 LIBERO의 70&nbsp;mm 기준을 적용해도 완전히 빈 화면은 사라집니다. 하지만 시료는 65.4&nbsp;mm까지 다가옵니다. 새 패드 시연에서 시료가 보이는 1,606,128개 픽셀 중 272,133개가 70&nbsp;mm 안쪽에 있었습니다. <a href="?scene=lab&amp;frame=84&amp;min=70#inspect">시료를 잡는 4.20초</a>에서 차이를 볼 수 있습니다.</p>
+   <p>손목 카메라에 가장 가까운 집게 표면은 41.9&nbsp;mm입니다. 집게와 물체를 함께 담기 위해 근거리 하한을 40&nbsp;mm로 정했습니다. 이 수치는 <a href="https://www.realsenseai.com/wp-content/uploads/2023/10/Intel-RealSense-D400-Series-Datasheet-September-2023.pdf#page=91">D400 계열 자료 표 4-11</a>의 D401/D405 424×240 모드를 참고했습니다. 여기서 쓰는 384×288 가상 카메라는 실제 기기의 시차, 노이즈, 정확도를 재현하지 않습니다.</p>
+   <p>열화상 대조와 실험대에서 모든 시점과 충돌 설정에 같은 하한을 씁니다. 일반 LIBERO는 70–2,000&nbsp;mm, M3L은 70–500&nbsp;mm를 유지합니다.</p>
+  </details>
+  <details><summary>어떻게 검산했나요?</summary>
+   <p>손목 RGB와 동일한 시점에서 <a href="https://github.com/google-deepmind/mujoco/blob/3.3.0/python/mujoco/renderer.py">MuJoCo의 깊이 버퍼</a>를 읽습니다. 색은 카메라 앞쪽으로 잰 거리인 광축 깊이를 나타냅니다. 미터 단위로 범위를 검사한 뒤 1&nbsp;mm 단위로 반올림합니다. 그래서 같은 70&nbsp;mm로 표시돼도 실제 값이 70&nbsp;mm 미만이면 하한 70&nbsp;mm에서 제외됩니다. 0은 검정으로 표시합니다.</p>
+   <p>기존 두 동작을 세 가지 충돌 설정에서 각각 재생한 2,250장 중 깊이가 완전히 빈 화면은 795장에서 0장으로 줄었습니다. 이전에 유효했던 값은 모두 같았습니다. 카메라 위치나 시야각을 바꾸거나, 빈 곳을 보간하거나, 가려진 물체를 채우지 않았습니다.</p>
+   <p>새 패드 시연의 750장에서 가로와 세로 16픽셀 간격으로 픽셀 중심에 <a href="https://mujoco.readthedocs.io/en/3.3.0/APIreference/APIfunctions.html#mj-ray">개별 광선</a>을 쏴서 광축 방향으로 환산했습니다. 324,000개 표본 중 8개에서 전달값과의 차이가 1&nbsp;mm를 넘었습니다. 가장 큰 차이는 시료와 거치대가 겹치는 윤곽에서 185.8&nbsp;mm였습니다. <a href="?scene=lab&amp;frame=126&amp;x=232&amp;y=216#inspect">해당 지점</a>에서 옆 픽셀로 움직이면 두 표면을 비교할 수 있습니다.</p>
+   <p>접촉 프레임은 50&nbsp;ms마다 카메라가 촬영할 때 패드에 대상의 힘이 걸린 경우입니다. 이때 물체가 보이는 영역에 유효한 깊이가 있는지를 셌습니다. 손가락에 가려진 접촉점 자체의 거리나 영상 사이 2&nbsp;ms 촉각 표본의 가시성을 뜻하지 않습니다.</p>
+   <p>저장된 시연을 확인한 결과입니다. 정책을 학습하거나 평가하지 않았습니다.</p>
+  </details>
+  <div class="sources"><a href="readings/depth/frames.csv">프레임별 기록 ↗</a><a href="readings/depth/summary.json">환경별 검산 ↗</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/tree/v5.2.0/benchmark/reference/depth">깊이 원본 ↗</a></div>
+ </article>
+</main>
+<footer class="wrap"><span>Sensor Skillbook · 벤치마크 5.2</span><a href="index.html#streams">일곱 입력 보기 ↗</a></footer>
+</body>
+</html>

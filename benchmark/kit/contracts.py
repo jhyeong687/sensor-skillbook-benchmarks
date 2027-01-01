@@ -3,13 +3,19 @@ import json
 from pathlib import Path
 
 
-VERSION = "5.0.0"
+VERSION = "5.2.0"
 
 
 def spec():
     config = json.loads((Path(__file__).resolve().parents[1] / 'benchmark.json').read_text(encoding='utf-8'))
     if config['version'] != VERSION:
         raise ValueError('Configuration does not match this runner')
+    rig = json.loads(Path(__file__).with_name('rig.json').read_text(encoding='utf-8'))
+    for name, profile in config['profiles'].items():
+        mm = profile['depth_mm']
+        if (mm != rig['benchmark_profiles'][name]['depth_mm'] or len(mm) != 2 or
+                not all(type(v) is int for v in mm) or not 0 < mm[0] < mm[1] <= 65535):
+            raise ValueError('Depth configuration mismatch for ' + name)
     return config
 
 

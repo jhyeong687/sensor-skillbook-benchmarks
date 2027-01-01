@@ -94,7 +94,7 @@
  #speed{font-size:12px;padding:7px 4px}.transport button{font-size:13px;min-width:55px;padding:7px}
 }
 @media(max-width:385px){
- #depth{display:none}
+ #depth:not([href]){display:none}
  .padTop{flex-direction:column;gap:2px}.padTop strong{font-size:11px}
  .channelsKey{gap:3px}.stripHead{gap:5px}#geoNote{font-size:11px}
  .condition{flex-wrap:wrap}
@@ -188,3 +188,13 @@
  .camline #videoTime{margin-left:auto}
 }
 @media(max-width:340px){.mast .bar{height:auto;min-height:58px;flex-wrap:wrap;gap:6px;padding-block:9px}.mast nav{gap:14px}.condition{flex-wrap:wrap}.timeLens span{max-width:165px;text-align:right}}
+#depth{font-variant-numeric:tabular-nums}
+#depth[href]{font-weight:650;color:#1253ce}
+#depth[href]:hover{text-decoration:underline;text-underline-offset:3px}
+#depth[href]::after{content:" ↗"}
+@media(max-width:550px){
+ .moments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .moments a,.moments .depth-report,.moments a.full-report{min-width:0;font-size:12.5px;justify-content:center;gap:4px;padding:6px 3px;margin:0}
+ .moments a.depth-report,.moments a.full-report{padding:1px 3px;color:#1452bf;font-weight:600;border:1px solid transparent;background:transparent}
+ .camline #depth[href]{margin-left:auto}
+}

@@ -33,7 +33,7 @@
    const label=extra?'추가 과제':m?'M3L · 삽입':'LIBERO · 시연 0';
    update('Check',label+'  /  '+(file.terminal?'마지막에 목표 충족':'마지막에 목표 미충족'));
    update('Resolution',m?'외부 A는 원래 64×64, 보조 B와 손목·깊이는 128×128이다. 동작과 촉각 간격은 모두 22 ms다. 깊이 유효 범위는 70~500 mm다.':
-    (extra?'외부 A는 위에서, B는 '+(k==='lab'?'오른쪽':'사선')+'에서 본다. 영상은 384×288, 깊이는 195~2,000 mm다.':'외부 A와 손목은 공개 시연의 시점을 유지했다. 보조 B는 왼쪽 위다. 영상은 128×128, 깊이는 70~2,000 mm다.')+' 영상은 50 ms마다, 패드는 10 ms마다 기록됐다. 영상은 해당 시각 또는 바로 앞 프레임이다. ±1과 시간 막대로 영상 사이의 촉각도 볼 수 있다.');
+    (extra?'외부 A는 위에서, B는 '+(k==='lab'?'오른쪽':'사선')+'에서 본다. 영상은 384×288, 깊이는 40~2,000 mm다.':'외부 A와 손목은 공개 시연의 시점을 유지했다. 보조 B는 왼쪽 위다. 영상은 128×128, 깊이는 70~2,000 mm다.')+' 영상은 50 ms마다, 패드는 10 ms마다 기록됐다. 영상은 해당 시각 또는 바로 앞 프레임이다. ±1과 시간 막대로 영상 사이의 촉각도 볼 수 있다.');
    update('ForceScale',m?'패드 크기는 22×37.5 mm다. 각 충돌 칸 중심에서 77점에 힘을 배분한다. 원래 각도 지도에서 한 칸이 차지하는 실제 길이는 접촉 거리에 따라 달라진다. 화면은 패드의 +x와 −z 방향을 각각 오른쪽과 위로 두었다.':
     '16×16 mm 패드의 접촉점마다 가까운 세 점에 힘을 분배한다. 32×32 충돌 격자에서는 패드 쪽 표면 좌표를 0.5 mm 간격으로 모은다. 모서리와 뒷면, 로봇끼리의 접촉도 포함한다. + 기호는 77점 배분에 사용한 충돌 중점이다.');
    const comment=m?'핀을 이미 잡은 상태로 시연이 시작된다. 길고 좁은 두 줄을 따라 힘이 실리는 이유는 집게가 핀의 좁은 부분을 쥐고 있기 때문이다. 삽입 성공은 별도 기준으로 판정한다.':
@@ -328,7 +328,7 @@
   map.style.aspectRatio=String(aspect);panel.classList.toggle('wide',aspect>1);
   mask.height=Math.round(mask.width/aspect);
   const videoReady=new Promise((resolve,reject)=>{
-   vid.preload='auto';setVideo(vid,'media/sync/'+id+'.mp4',resolve,()=>reject(Error('시연 영상을 불러오지 못했습니다.')))
+   vid.preload='auto';setVideo(vid,'media/sync/'+id+'.mp4?v=52',resolve,()=>reject(Error('시연 영상을 불러오지 못했습니다.')))
   });
   Promise.all([SkillTracks.load(id),videoReady]).then(([x])=>{
    if(my!==tag)return;

@@ -15,6 +15,7 @@ SHOTS={
     'dose':((-.25,-.55,1.267),(.038,-.008,1.035),32.)
 }
 class LabViews(Views):
+    depth_profile = 'lab'
     def read(self,name):
         if name not in SHOTS:return super().read(name)
         pos,target,f=SHOTS[name]

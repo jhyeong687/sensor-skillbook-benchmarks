@@ -20,6 +20,7 @@ from .lab.plant import LabRig
 from .sense import Rig,NAMES
 from .compatibility import StockViews
 from .optics import Views
+from .config import RIG
 from .scenes import surfaces,conditions
 from .rollouts import sha
 from pathlib import Path
@@ -27,7 +28,7 @@ from collections import deque
 import numpy as np,json,sys,contextlib,argparse
 
 class Episode:
-    def __init__(self,domain='lab',protocol='E',seed=321,goal=0,endpoint=4,layout=0,suite='libero_90',task=None,directory=None,touch_backend='grid16',touch_format='map',code=None,demo=None,view_b='front',near_mm=195,geometry='stock',contract=False,fixed=None):
+    def __init__(self,domain='lab',protocol='E',seed=321,goal=0,endpoint=4,layout=0,suite='libero_90',task=None,directory=None,touch_backend='grid16',touch_format='map',code=None,demo=None,view_b='front',near_mm=None,geometry='stock',contract=False,fixed=None):
         if domain not in ('lab','stock','bowls') or protocol not in 'ABCE' or len(protocol)!=1:raise ValueError('invalid profile')
         if geometry not in ('stock','fitted','compliant'):raise ValueError('geometry')
         if geometry=='compliant' and not contract:raise ValueError('Compliant requires the benchmark contract')
@@ -47,20 +48,24 @@ class Episode:
             observer_type=MountedObserver
         self.pinned=fixed is not None
         self.tactile_window=PadWindow(archive=directory is not None) if contract else None
+        group={'stock':'LIBERO','bowls':'Heat','lab':'lab'}[domain]
+        default_near,self.far_mm=RIG['benchmark_profiles'][group]['depth_mm']
+        if near_mm is None:near_mm=default_near
         if contract:
-            group={'stock':'LIBERO','bowls':'Heat','lab':'lab'}[domain]
             config=spec()
+            if [near_mm,self.far_mm]!=config['profiles'][group]['depth_mm']:
+                raise ValueError('The benchmark locks the wrist depth range')
             touch_format,chosen=resolve(config,group,protocol,geometry,touch_format,fixed)
             if protocol=='B':self.fixed=chosen
             self.view_sources=config['profiles'][group]['camera_channels']
-            if domain=='stock' and (view_b,near_mm)!=('high_left',70):
-                raise ValueError('The benchmark locks the stock side view and depth mask')
+            if domain=='stock' and view_b!='high_left':
+                raise ValueError('The benchmark locks the stock side view')
             if touch_backend!='grid16':raise ValueError('Unexpected acquisition backend')
         elif fixed is not None:raise ValueError('Use --fixed with --contract')
         self.keep=deque(maxlen=8)
         self.pad_plane=None;self.surface=None;self.wrench=None;self.pad_force=None;self._stock_context=None
-        if (view_b!='front' or near_mm!=195) and domain!='stock':raise ValueError('view_b and near_mm are for stock LIBERO')
-        if view_b not in ('front','high_left') or near_mm not in (70,195):raise ValueError('unknown rig')
+        if view_b!='front' and domain!='stock':raise ValueError('view_b is for stock LIBERO')
+        if view_b not in ('front','high_left') or near_mm not in (default_near,195):raise ValueError('unknown rig')
         self.view_b=view_b;self.near_mm=near_mm
         if (code is not None or demo is not None) and domain!='stock':raise ValueError('code and demo are for stock LIBERO')
         if demo is not None and not code:raise ValueError('Use a panel code or local manifest index with --demo')
@@ -78,7 +83,7 @@ class Episode:
             g=None if touch_backend=='pads77' else install(self.e,16 if touch_backend=='surface32' else int(touch_backend[4:]),lab=True)
             self.p=proprio(start(self.e,seed))
             if g:self._set_observer(g,observer_type)
-            self.v=LabViews(self.e.sim.model._model,self.e.sim.data._data)
+            self.v=LabViews(self.e.sim.model._model,self.e.sim.data._data,near_mm=near_mm)
             self.r=LabRig(self.e,seed,goal,endpoint,self.v,window=self.tactile_window if geometry=='compliant' else None)
             self.prompt='Dock the sample closest to 22 C. Find the last heating dose. Confirm with one more press. Report the last heating dose number.'
         else:
@@ -139,7 +144,7 @@ class Episode:
                 mat=re.search(r'\(:language\s+([^)]*)\)',text,re.S)
                 self.prompt=' '.join(mat.group(1).split()) if mat else 'Refer to the original language instruction.'
             else:
-                self.v=Views(m,d);values=surfaces(np.roll(conditions(layout),goal))
+                self.v=Views(m,d,near_mm=near_mm);values=surfaces(np.roll(conditions(layout),goal))
                 self.prompt='Put the warmest black bowl on the plate.'
             self.r=Rig(self.e,values=values,seed=rig_seed,views=self.v,legacy_pads=not contract)
     def _set_observer(self,g,observer_type):
@@ -187,7 +192,8 @@ class Episode:
         if index==0:
             public.update(geometry=self.geometry,touch_backend=self.backend,touch_format=self.touch_format,channels=list(NAMES),max_steps=1000,
                           frame='World metres, +x forward, +y robot left, +z up. Quaternions xyzw. Positive grip closes.')
-            if self.domain=='stock':public.update(view_B=self.view_b,depth_range_mm=[self.near_mm,2000])
+            public['depth_range_mm']=[self.near_mm,self.far_mm]
+            if self.domain=='stock':public.update(view_B=self.view_b)
             if self.protocol=='B':public['kit']=list(self.fixed)
             if self.contract:
                 public.update(camera_channels=self.view_sources,contract=spec()['version'])
@@ -344,7 +350,7 @@ def main():
     p.add_argument('--code');p.add_argument('--demo',type=int)
     p.add_argument('--task');p.add_argument('--suite',default='libero_90');p.add_argument('--out',default='packets')
     p.add_argument('--view-b',choices=['front','high_left'],default='front')
-    p.add_argument('--near-mm',type=int,choices=[70,195],default=195)
+    p.add_argument('--near-mm',type=int,default=None,help='Locked by the benchmark profile. 195 is for legacy captures outside the contract.')
     p.add_argument('--verify')
     p.add_argument('--contract',action='store_true');p.add_argument('--fixed')
     p.add_argument('--geometry',choices=['stock','fitted','compliant'],default='stock')

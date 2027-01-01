@@ -9,10 +9,10 @@
 <link rel="icon" href="data:,">
 <title>When a Robot Needs to Sense · 벤치마크 세팅</title>
 <link rel="stylesheet" href="setup.css?v=5">
-<link rel="stylesheet" href="pads.css?v=51">
+<link rel="stylesheet" href="pads.css?v=52">
 <script src="data/rig-models.js?v=5" defer></script>
-<script src="setup.js?v=51" defer></script>
-<script src="setup-rig.js?v=51" defer></script>
+<script src="setup.js?v=52" defer></script>
+<script src="setup-rig.js?v=52" defer></script>
 </head>
 <body>
 <a href="#streams" class="skip">일곱 입력으로 바로 가기</a>
@@ -30,7 +30,7 @@
   <h1 id="main-title"><span lang="en">When a Robot <em>Needs to Sense</em></span><small>벤치마크 세팅</small></h1>
   <p>로봇은 언제 어떤 감각을 써야 할까요?</p>
   <p>감각을 고르는 시점을 비교하려고 공개 로봇 조작 벤치마크 LIBERO에 일곱 입력을 연결했습니다.</p>
-  <div class="primary"><a class="solid" href="#streams">시연 보기 <span aria-hidden="true">↓</span></a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.1.0/Bench-Kit.zip">실행 키트 받기 <span aria-hidden="true">↓</span></a></div>
+  <div class="primary"><a class="solid" href="#streams">시연 보기 <span aria-hidden="true">↓</span></a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.2.0/Bench-Kit.zip">실행 키트 받기 <span aria-hidden="true">↓</span></a></div>
  </section>
  <section class="wrap gallery" aria-label="대표 장면">
   <div class="reels">
@@ -60,10 +60,11 @@
     <label class="picker"><span class="sr">시연 선택</span><select id="clip"></select></label>
    </div>
    <p class="subtitle" id="reason">같은 영상 안에서도 손끝에 닿는 힘은 달라집니다.</p>
-   <div class="moments" aria-label="촉각 확인하기">
+   <div class="moments" aria-label="주요 시점과 센서 검증">
     <a href="?scene=L2&amp;geometry=compliant&amp;tick=2267#streams" data-moment="L2" data-tick="2267">짧은 접촉 <span>4.534초</span></a>
     <a href="?scene=R93&amp;geometry=compliant&amp;tick=3189#streams" data-moment="R93" data-tick="3189">최대 합력 <span>6.378초</span></a>
-    <a class="full-report" href="replay.html">270편 검증 기록 ↗</a>
+    <a class="depth-report" id="depthReport" href="depth.html">손목 깊이 비교 ↗</a>
+    <a class="full-report" href="replay.html">촉각 검증 270편 ↗</a>
    </div>
    <div class="viewer" id="viewer" aria-busy="true">
     <div class="media">
@@ -82,7 +83,7 @@
      </div>
      <div class="camline">
       <label><input type="checkbox" id="markers" checked>영상 속 접촉</label>
-      <span id="videoTime"></span><span id="depth">깊이 70–2,000 mm</span>
+      <span id="videoTime"></span><a id="depth">깊이 70–2,000 mm</a>
      </div>
      <div class="strip">
       <div class="stripHead"><span>패드 합력 <small>N</small></span><span class="channelsKey"><i></i>왼쪽<i></i>오른쪽</span><button type="button" id="pulse" hidden>짧은 접촉</button><button type="button" id="maxForce" hidden>최대 힘</button></div>
@@ -161,7 +162,7 @@
    <div class="placement">
     <label class="picker compact" id="mountChooser" hidden><span class="sr">배치도 장면</span><select id="rigScene"></select></label>
     <div id="mountWords"></div>
-    <a class="download" href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.1.0/Sensor-Scenes.zip">Blender · GLB 원본 받기 <span>↓</span></a>
+    <a class="download" href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.2.0/Sensor-Scenes.zip">Blender · GLB 원본 받기 <span>↓</span></a>
    </div>
   </div>
  </section>
@@ -195,8 +196,8 @@ bash benchmark.sh info Heat --mode B</code></pre>
  </section>
 </main>
 <footer class="wrap">
- <span>Sensor Skillbook · 벤치마크 v5 · 시연 5.1</span>
- <nav aria-label="자료"><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.1.0">다운로드</a><a href="readings/rig.json">장착 좌표</a><a href="tactile-method.html">설계 근거와 논문</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks">GitHub ↗</a></nav>
+ <span>Sensor Skillbook · 벤치마크 5.2</span>
+ <nav aria-label="자료"><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.2.0">다운로드</a><a href="readings/rig.json">장착 좌표</a><a href="tactile-method.html">설계 근거와 논문</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks">GitHub ↗</a></nav>
 </footer>
 </body>
 </html>

@@ -1,7 +1,7 @@
 """Explicit entry point for the benchmark. Listing never imports MuJoCo."""
 import json,os,sys,argparse
 from pathlib import Path
-from kit.contracts import resolve as resolve_contract, geometry_for, touch_schema
+from kit.contracts import spec as read_spec, resolve as resolve_contract, geometry_for, touch_schema
 root=Path(__file__).resolve().parent
 def load(name):return json.loads((root/name).read_text(encoding='utf-8'))
 def resolve(key):
@@ -32,7 +32,7 @@ def main():
                 print('%3d  %-3s  %s'%(obj['idx'],obj['code'] or '—',obj['ko']))
         return
     group,row=resolve(a.task)
-    config=load('benchmark.json')
+    config=read_spec()
     profile=config['profiles'][group]
     try:
         a.geometry=geometry_for(config,group,a.geometry)
@@ -49,11 +49,11 @@ def main():
             parser.error('M3L에는 원본 집게와 --seed만 사용합니다.')
         args+=['--profile','seven','--seed',str(20101 if a.seed is None else a.seed)]
     else:
-        args+=['--domain',profile['domain'],'--geometry',a.geometry]
+        args+=['--domain',profile['domain'],'--geometry',a.geometry,'--near-mm',str(profile['depth_mm'][0])]
         if group=='LIBERO':
             if a.goal is not None or a.endpoint is not None or a.seed is not None:parser.error('LIBERO는 --layout 또는 --demo로 시작합니다.')
             cfg.update(identifier=row['task'],suite=row['suite'],title=ko[row['task']]['ko'],code=row['code'],index=row['index'])
-            args+=['--code',str(row['index']),'--view-b','high_left','--near-mm','70']
+            args+=['--code',str(row['index']),'--view-b','high_left']
             if a.demo is not None:
                 if a.layout is not None or a.demo not in (list(range(0,50,5)) if row['code'] else [0]):parser.error('사용할 수 없는 시연 번호 또는 --layout과 중복')
                 if not (root/'reference/stock_contact/traces'/('task_%03d_demo_%02d.npz'%(row['index'],a.demo))).exists():parser.error('시연 파일을 찾을 수 없습니다.')

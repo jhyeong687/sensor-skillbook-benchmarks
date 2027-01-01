@@ -1,5 +1,5 @@
 {
-  "schema": "skillbook-mujoco/5.0",
+  "schema": "skillbook-mujoco/5.2",
   "units": "m, second, degree, newton. MuJoCo +z up. +x from robot base toward bench, +y robot left. All optical centres are virtual. No mounts in physics.",
   "table_reference_xyz": [
     0,
@@ -65,7 +65,11 @@
       "look_right": "front",
       "look_wrist": "robot0_eye_in_hand",
       "measure_depth": "robot0_eye_in_hand",
-      "mount": "Virtual cameras. In the Heat illustration the overhead unit hangs from the rear outside the arm sweep. No support was added to the simulator. Optical centres unchanged."
+      "mount": "Virtual cameras. In the Heat illustration the overhead unit hangs from the rear outside the arm sweep. No support was added to the simulator. Optical centres unchanged.",
+      "depth_range_mm": [
+        40,
+        2000
+      ]
     },
     "lab": {
       "size_wh": [
@@ -75,7 +79,11 @@
       "look_left": "overhead",
       "look_right": "right",
       "look_wrist": "robot0_eye_in_hand",
-      "measure_depth": "robot0_eye_in_hand"
+      "measure_depth": "robot0_eye_in_hand",
+      "depth_range_mm": [
+        40,
+        2000
+      ]
     },
     "shoulder_pair": {
       "size_wh": [
@@ -221,12 +229,14 @@
     "count": 1,
     "frame": "coaxial robot0_eye_in_hand",
     "range_m": [
-      0.195,
+      0.04,
       2.0
     ],
     "quantize_mm": 1,
     "invalid": 0,
-    "source": "MuJoCo metric z-buffer. This is a near-range mask on an ideal depth image, not stereo emulation."
+    "source": "First visible geometric surface in wrist RGB coordinates. Inclusive limits on the optical axis in metres before rounding to mm. No stereo model, target mask, hole filling or temporal substitution.",
+    "scope": "Heat and lab. For LIBERO and M3L use benchmark_profiles.<profile>.depth_mm.",
+    "reference": "Intel RealSense D400 family, September 2023, Table 4-11. D401/D405 Min-Z 40 mm at 424x240 is a design reference only. These virtual 384x288 images do not model that mode."
   },
   "sense_heat": {
     "count": 1,
@@ -516,7 +526,7 @@
         "listen"
       ],
       "depth_mm": [
-        195,
+        40,
         2000
       ],
       "default_touch": "skillbook77",
@@ -545,7 +555,7 @@
         "listen"
       ],
       "depth_mm": [
-        195,
+        40,
         2000
       ],
       "default_touch": "skillbook77",

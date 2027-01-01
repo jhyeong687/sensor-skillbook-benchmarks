@@ -61,7 +61,7 @@ const SkillTracks=(()=>{
   const s=document.createElement('script'),q={};
   q.p=new Promise((resolve,reject)=>Object.assign(q,{resolve,reject}));
   pending.set(id,q);
-  s.src=(id.startsWith('pad_')?'data/actual/'+id.slice(4):id.startsWith('patch_')?'data/patch/'+id.slice(6):'data/sync/'+id)+'.js?v=sb77b';
+  s.src=(id.startsWith('pad_')?'data/actual/'+id.slice(4):id.startsWith('patch_')?'data/patch/'+id.slice(6):'data/sync/'+id)+'.js?v=52';
   s.onload=()=>s.remove();
   s.onerror=()=>{s.remove();pending.delete(id);q.reject(Error('기록을 읽지 못했습니다.'))};
   document.head.append(s);

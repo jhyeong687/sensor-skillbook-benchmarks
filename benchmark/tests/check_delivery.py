@@ -26,7 +26,8 @@ def dummy(B,name):
     if isinstance(shape,str):
         prof=B.spec['profile']
         shape=prof['rgb_shapes'][name] if name.startswith('look_') else prof['depth_shape']
-    return np.full(shape,list(B.spec['channels']).index(name)+1,dtype=rule['dtype'])
+    value=B.spec['profile']['depth_mm'][0] if name=='measure_depth' else list(B.spec['channels']).index(name)+1
+    return np.full(shape,value,dtype=rule['dtype'])
 
 
 def fill(e):
@@ -44,7 +45,7 @@ def panda(B,folder):
     e=Episode.__new__(Episode)
     e.__dict__.update(contract=True,domain=profile['domain'],protocol=B.mode,logs=[],p={},finished=False,
         actions=[],fixed=tuple(B.spec['fixed']),pinned=True,observer=True,geometry=B.spec['geometry'],backend='grid16',
-        view_b='high_left',near_mm=70,view_sources=profile['camera_channels'],prompt='Fixture',
+        view_b='high_left',near_mm=profile['depth_mm'][0],far_mm=profile['depth_mm'][1],view_sources=profile['camera_channels'],prompt='Fixture',
         tactile_window=PadWindow(archive=True),directory=folder,touch_format='skillbook77')
     def packet(names):
         assert 'feel_contact' not in names

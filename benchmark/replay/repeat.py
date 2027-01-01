@@ -49,7 +49,7 @@ def session(meta, dest, seven):
     if key.startswith('task_'):
         _, number, _, episode = key.split('_')
         config = dict(domain='stock', code=str(int(number)), demo=int(episode),
-                      view_b='high_left', near_mm=70)
+                      view_b='high_left')
     else:
         assert key in ('heat_0_00', 'lab_321_0')
         config = dict(domain='lab' if key=='lab_321_0' else 'bowls',
@@ -90,6 +90,11 @@ def replay(bank, key, dest, seven):
             cmd = {'op':'move', 'actions':[actions[j-1].tolist()]} if j else {'op':'begin'}
             hdr, buf = e.handle(cmd)
             assert len(buf) == (7 if seven else 1) and not data.warning.number.any()
+            if j == 0 and not is_pin:
+                from kit.contracts import spec
+                group = meta['code'] if meta['code'] in ('Heat', 'lab') else 'LIBERO'
+                depth_range = spec()['profiles'][group]['depth_mm']
+                assert hdr['depth_range_mm'] == depth_range
             batch = buf['feel_contact']
             t = np.arange((j-1)*packet+1 if j else 0, j*packet+1)/500.
             assert np.array_equal(hdr['sensors']['feel_contact']['sample_times_s'], t)
@@ -129,6 +134,17 @@ def replay(bank, key, dest, seven):
                  same_states=state_sha == meta['state_sha'],
                  same_tactile=sent.hexdigest() == meta['tactile_sha'],
                  max_axis_difference_N=float(abs(measured-reference).max()))
+    if seven and not is_pin:
+        depth = np.stack(signals['measure_depth'])
+        lo, hi = depth_range
+        assert depth.dtype == np.dtype('<u2') and np.all((depth == 0) | ((depth >= lo) & (depth <= hi)))
+        proof.update(depth_range_mm=depth_range, depth_sha=sha(depth),
+                     no_depth_frames=int((~depth.any(axis=(1,2))).sum()))
+        if group in ('Heat', 'lab'):
+            with np.load(K/'reference/depth'/('compliant_'+group+'.npz'), allow_pickle=False) as ref:
+                old = ref['depth_mm']
+            assert old.shape == depth.shape
+            proof['different_depth_pixels'] = int(np.count_nonzero(depth != old))
     (dest/'audit.json').write_text(json.dumps(proof, indent=2, allow_nan=False)+'\n')
     return proof
 
