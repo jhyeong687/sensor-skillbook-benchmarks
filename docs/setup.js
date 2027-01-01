@@ -7,7 +7,7 @@ const query=new URLSearchParams(location.search);
 const table=[
  ['O1','수프 캔을 바구니에 넣기','같은 명령을 내려도 둥근 캔의 충돌 형상에 따라 양쪽 패드의 힘이 달라집니다.'],
  ['O2','크림치즈 상자를 바구니에 넣기','시연 00에서 두 패드는 상자에 닿지 않습니다. 같은 과제의 시연 05와 비교해 보세요.'],
- ['G1','가운데 서랍 열기','손잡이를 당길 때 손끝 패드가 닿지 않아도 손가락 옆면에는 힘이 걸립니다.'],
+ ['G1','가운데 서랍 열기','서랍 손잡이를 당길 때 손가락 옆면과 안쪽 패드가 언제 닿는지 확인해 보세요.'],
  ['G2','접시를 스토브 앞으로 밀기','손가락 몸체로 접시를 미는 동안 손끝 패드에는 힘이 걸리지 않습니다.'],
  ['G3','스토브 켜기','스위치를 미는 짧은 순간에 손가락에 걸리는 힘의 방향을 볼 수 있습니다.'],
  ['G4','와인병을 랙에 놓기','병을 잡고 놓을 때 손가락의 힘과 접촉 위치가 어떻게 바뀌는지 살펴보세요.'],
@@ -25,7 +25,7 @@ const table=[
  ['20101','핀 끼우기 · B','이미 핀을 쥔 채 시작합니다. 좁은 접촉 띠의 점을 짚으면 세 축의 힘을 읽을 수 있습니다.'],
  ['20102','핀 끼우기 · C','이미 핀을 쥔 채 시작합니다. 핀이 움직일 때 그리퍼의 양쪽 힘을 비교해 보세요.'],
  ['lab','시료 측정과 버튼 누르기','시료를 다루는 동안 온도와 합성 접촉음이 어떻게 바뀌는지 확인해 보세요.'],
- ['R93','주스 팩과 바구니','6.378초에 주스 팩이 바구니에 닿습니다. 왼쪽 패드에 걸린 힘은 19.98 N에서 86.67 N으로 뛰었다가 32.52 N으로 줄어듭니다.'],
+ ['R93','주스 팩과 바구니','5.20초에는 양쪽 패드가 주스 팩을 잡고 있습니다. 색은 패드를 누르는 힘, 화살표는 표면을 따라 미는 방향입니다.'],
  ['R56','검은 그릇 쌓기','그릇 두 개가 맞부딪히면서 왼쪽 패드에 66.41 N이 걸립니다.'],
  ['R86','탁자 위 수프 캔','오른쪽 손끝이 캔을 치는 순간입니다. 2 ms 간격으로 0 → 65.13 → 5.59 N을 읽을 수 있습니다.'],
  ['G3b','스토브 손잡이 · 시연 25','기존 보정 조건에서 609.20 N이 기록된 시연입니다. 같은 명령으로 새 패드에서 기록한 최댓값은 34.20 N입니다.'],
@@ -482,13 +482,15 @@ function details(code){
  $('geometries').hidden=insertion||extra(code);
  const ms=insertion?22:50, step=live?2:10;
  $('note').textContent=(live?'':'과거 기록 · ')+'영상 '+ms+' ms · 촉각 '+step+' ms. 영상 사이에는 직전 화면을 유지합니다. 열화상과 소리는 가상 신호입니다.';
- $('jump').textContent=insertion?'삽입 구간':(code==='G2'||code==='K1'||code==='O2')?'닿는 부위':'접촉 순간';
+ $('jump').textContent=insertion?'삽입 구간':code==='R93'?'팩 잡기':(code==='G2'||code==='K1'||code==='O2')?'닿는 부위':'접촉 순간';
  $('geoNote').textContent=(insertion?'M3L · 원본 집게':extra(code)?'LIBERO · 새 패드':live?'시연 00':'이전 기록')+' · '+step+' ms';
  if(live&&ext(code))$('geoNote').textContent='새 시연 · 2 ms';
  if(!live&&['O2','L2','Heat','K1'].includes(code))$('reason').textContent='이전 조건에서 저장한 시연입니다. 같은 명령이라도 물체가 움직이는 경로와 닿는 시점은 달라질 수 있습니다.';
  for(const b of $('geometries').children)b.setAttribute('aria-pressed',String(b.dataset.geo===preGeo));
  $('previous').textContent='−'+step+' ms';
  $('next').textContent='+'+step+' ms';
+ $('previous').setAttribute('aria-label','−'+step+' ms 이전 촉각 표본');
+ $('next').setAttribute('aria-label','+'+step+' ms 다음 촉각 표본');
  $('depth').removeAttribute('title');
 }
 function canPlay(){return ready&&visible&&near&&auto&&!document.hidden&&!preventPlay}
@@ -595,21 +597,39 @@ async function choose(code,opts={}){
   if(!d.pulses.length&&code==='Heat')$('reason').textContent='그릇을 집을 때 손목 영상과 양쪽 패드의 힘을 비교해 보세요.';
   dots.width=1000;dots.height=Math.round(1000*d.height/d.width);
   requested=opts.seconds!=null?clamp(Math.floor(opts.seconds*d.stride/d.dt+.00001),0,d.last):
-   opts.at!=null?clamp(opts.at,0,d.last):['R93','R56','R86'].includes(code)?d.peakTick:code==='G3b'?1515:d.focus*d.stride;
+   opts.at!=null?clamp(opts.at,0,d.last):code==='R93'?2600:['R56','R86'].includes(code)?d.peakTick:code==='G3b'?1515:d.focus*d.stride;
   if(d.live&&(d.pulses.includes(requested)||requested===d.peakTick&&pk>0||code==='G3b'))zoomed=true;
   if(!d.live)zoomed=false;
   drawHistory(requested);
   wanted=Math.floor(requested/d.stride);
   if(opts.at!==null&&opts.at!==undefined&&d.pulses.includes(requested))pulseIndex=d.pulses.indexOf(requested)+1;
-  vid.onerror=()=>{if(request===token)fail('영상을 불러오지 못했습니다. 장면을 다시 선택해 주세요.')};
+  // Only the display cameras have a higher-resolution render. Readouts,
+  // timebase, camera intrinsics and normalized contact locations stay native.
+  const native=(d.live?'media/replay/':'media/sync/')+d.video+'?v=53';
+  const high='media/hd/'+d.video+'?v=531';
+  vid.onerror=()=>{
+   if(request!==token)return;
+   if(vid.getAttribute('src')===high&&!ready){
+    vid.src=native;vid.load();return;
+   }
+   fail('영상을 불러오지 못했습니다. 장면을 다시 선택해 주세요.');
+  };
   vid.onloadedmetadata=()=>{
    if(request!==token)return;
+   if(vid.videoWidth*d.height!==vid.videoHeight*d.width){
+    fail('영상과 센서의 화면 비율이 다릅니다.');return;
+   }
+   vid.dataset.resolution=(vid.videoWidth/2)+'×'+(vid.videoHeight/2);
    if(Math.abs(vid.duration-d.n*d.dt)>.18){fail('영상과 기록의 길이가 다릅니다.');return}
    vid.playbackRate=+$('speed').value;
-   vid.currentTime=(requested+.14)*d.dt/d.stride;
   };
-  vid.onloadeddata=()=>{if(request===token&&!vid.seeking)syncSeek()};
-  vid.src=d.live?'media/replay/'+d.video+'?v=53':'media/sync/'+d.video+'?v=53';vid.preload='auto';vid.load();
+  vid.onloadeddata=()=>{
+   if(request!==token||ready||requested==null)return;
+   // WebKit can discard a seek issued before it has decoded the first image.
+   vid.currentTime=(requested+.14)*d.dt/d.stride;
+   if(!vid.seeking)syncSeek();
+  };
+  vid.preload='auto';vid.src=high;vid.load();
  }catch(e){if(request===token)fail('기록을 불러오지 못했습니다. 최신 브라우저에서 다시 열어 주세요.')}
 }
 function syncSeek(){
@@ -638,7 +658,7 @@ $('play').onclick=()=>{
 };
 $('listen').onclick=()=>{vid.muted=!vid.muted;if(!vid.muted&&vid.paused){auto=true;near=true;playNow()}buttons()};
 $('markers').onchange=markers;
-$('jump').onclick=()=>{if(!ready)return;selected=null;zoomed=false;drawHistory();go(file.focus*file.stride)};
+$('jump').onclick=()=>{if(!ready)return;selected=null;zoomed=false;drawHistory();go(file.code==='R93'?2600:file.focus*file.stride)};
 $('lens').onclick=()=>{if(!ready)return;zoomed=!zoomed;drawHistory();showTouch()};
 function detailAt(t){
  if(!ready)return;
@@ -706,13 +726,22 @@ document.addEventListener('visibilitychange',()=>{
 reduced.addEventListener?.('change',e=>{
  if(e.matches){auto=false;rotations=false;reelState();stop()}
 });
-const raw=query.get('scene')||query.get('case')||'L2';
+const first=!query.has('scene')&&!query.has('case')&&!query.has('geometry')&&!query.has('tick')&&!query.has('rig')&&location.hash!=='#tour';
+const raw=query.get('scene')||query.get('case')||(first?'R93':'L2');
 const key=raw.replace(/^(stock_|m3l_|fitted_)/,'');
 const initial=known(key)?key:'L2';
 preGeo=(raw.startsWith('stock_')||query.get('geometry')==='stock')?'stock':
  (raw.startsWith('fitted_')||query.get('geometry')==='fitted'||(!query.has('geometry')&&query.has('tick')&&key==='Heat'&&+query.get('tick')>=420&&+query.get('tick')<=425))?'fitted':'compliant';
 const at=query.has('tick')&&/^\d+$/.test(query.get('tick'))?+query.get('tick'):null;
-choose(initial,{auto:!query.has('contact')&&at===null&&!query.has('scene'),at});
+choose(initial,{auto:!first&&!query.has('contact')&&at===null&&!query.has('scene'),at:first?2600:at});
 if(['#patches','#sensors','#sync','#contact'].includes(location.hash))$('streams').scrollIntoView();
 if(location.hash==='#install')$('install').open=true;
+// The overview and deep inspector read the same verified packets and scales.
+window.skillbookReplay=Object.freeze({dataFor, temperatures, color, arrow,
+ openFrame(code,tick){
+  if(!known(code))return;
+  preGeo='compliant';choose(code,{auto:false,at:tick});
+  $('streams').scrollIntoView({behavior:reduced.matches?'instant':'smooth'});
+ }
+});
 })();

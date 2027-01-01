@@ -1,0 +1,109 @@
+/* Public task catalogue. Cards expose the selection rationale before opening. */
+.libraryIntro{padding:54px 0 31px;max-width:890px}
+.libraryIntro h1{display:block;line-height:1.25;font-size:clamp(32px,3.9vw,54px);letter-spacing:-.054em;font-weight:755;margin:14px 0 17px}
+.libraryIntro .deck{font-size:18px;line-height:1.72;margin:6px 0}
+.libraryIntro .deck strong{color:#233f68}
+.filterRow,.find,.results,.meta,.dialogHead,.taskLinks{display:flex;align-items:center;gap:12px}
+.filterRow,.results,.dialogHead{justify-content:space-between}
+.filterRow{gap:16px;border-top:1px solid var(--line);padding:23px 0 0}
+.find{gap:9px}
+.find input,.find select{display:block;min-width:0;color:var(--navy);font-size:16px;font-weight:490;border-radius:10px;padding:0 13px;border:1px solid #ccdaef;height:44px;background:#fff}
+.find input{width:238px}
+.find input::placeholder{color:#65789a}
+.results{font-weight:520;font-size:14px;color:var(--text);margin:12px 0}
+.results button{font-size:14px;white-space:nowrap}
+#comparison{background:var(--ice);border-radius:12px;color:#335275;padding:16px 20px;font-size:16px;line-height:1.7;margin-bottom:20px}
+#comparison a{margin-left:6px}
+#taskList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(25px,4.2vw,62px)}
+.taskEntry{display:grid;grid-template-columns:96px 1fr;align-items:center;padding:20px 0;border:0;border-top:1px solid var(--line);border-radius:0;gap:18px;text-align:left;line-height:1.45;transition:background-color .2s}
+.taskEntry:not(.curated){grid-template-columns:82px 1fr}
+.taskEntry:hover:not(:disabled){background:#f7faff}
+.taskEntry img{border-radius:11px;background:#e9f1fc;width:100%;height:auto}
+.cardCopy{display:grid;gap:5px;align-content:center}
+.meta{gap:8px;font-size:13px;color:#536988;font-weight:570;line-height:1.54}
+.key{color:#154fd3;font-weight:750}
+.clipTag{margin-left:auto;margin-right:6px;color:#0d4bbe;font-size:13px;font-weight:630}
+.taskEntry strong{font-size:18px;letter-spacing:-.04em;font-weight:670;text-wrap:pretty}
+.taskEntry .why{color:var(--text);font-size:15px;font-weight:470;letter-spacing:-.025em;line-height:1.58;text-wrap:pretty}
+.noResults{padding:40px 10px;text-align:center;background:var(--ice);border-radius:14px}
+.noResults h2{font-weight:700;letter-spacing:-.045em;font-size:23px}
+.noResults p{margin:8px 0 16px;color:var(--text)}
+.pager{justify-content:center;gap:7px;margin:18px 0 8px}
+.pager button{min-height:40px;min-width:40px}
+.pager [aria-current]{color:#fff!important;background:var(--blue);border-color:var(--blue)}
+.libraryNotes{padding:26px 0 43px;border-top:1px solid var(--line);margin-top:24px}
+.libraryNotes h2{font-size:22px;letter-spacing:-.04em}
+.libraryNotes p{margin-top:7px;font-size:15px;line-height:1.75;max-width:860px;color:#425a7b}
+#detail{position:fixed;width:min(630px,92%);border:0;box-shadow:0 22px 75px #0d214438;border-radius:18px;color:var(--navy);background:white;padding:28px 30px;max-height:88vh;max-height:88dvh;overscroll-behavior:contain}
+#detail::backdrop{background:#051a38a3}
+:root:has(#detail[open]){overflow:hidden}
+.dialogHead span{font-size:14px;font-weight:660;color:var(--blue)}
+.dialogHead button{font-size:14px;white-space:nowrap}
+.heroTask{margin:21px 0;display:grid;grid-template-columns:128px 1fr;gap:20px;align-items:center}
+.heroTask img{border-radius:13px;height:auto}
+.heroTask h2{font-size:22px;line-height:1.45;letter-spacing:-.043em}
+.heroTask p{color:var(--text);margin-top:7px;line-height:1.65;font-size:16px}
+.facts{margin:0;display:block}
+.facts div{display:grid;grid-template-columns:86px 1fr;font-size:15px;border-top:1px solid var(--line);padding:11px 0}
+.facts dt{font-weight:640}
+.facts dd{margin:0;color:#2d4c75}
+.facts dd[lang=en],.facts code{font-size:14px;letter-spacing:-.015em;font-family:var(--mono);overflow-wrap:anywhere;word-break:break-word}
+.hint{color:#4b6283;font-size:14px}
+.taskLinks{margin-top:19px;gap:10px 19px;flex-wrap:wrap}
+.taskLinks a:first-of-type{background:var(--blue);color:white;font-size:15px;border-radius:10px;padding:9px 13px}
+.taskLinks p{color:#184785}
+@media(max-width:1040px){
+ .filterRow .choiceBar button{padding-inline:12px}
+ .find input{width:205px}
+ .taskEntry{gap:15px;grid-template-columns:85px 1fr}
+}
+@media(max-width:900px){
+ .filterRow{flex-direction:column;align-items:flex-start;gap:12px}
+ .filterRow .find{width:100%}
+ .find label{flex:1}
+ .find input{width:100%}
+ #taskList{grid-template-columns:1fr}
+ .taskEntry{grid-template-columns:100px 1fr}
+}
+@media(max-width:800px){
+ .library .bar nav a.source{display:block;font-size:14px}
+}
+@media(max-width:670px){
+ .libraryIntro{padding:34px 0 24px}
+ .libraryIntro .deck{font-size:16px}
+ .libraryIntro h1{font-size:clamp(27px,7.3vw,35px);margin:6px 0 12px}
+ .filterRow{padding-top:17px}
+ .filterRow .choiceBar{width:100%;gap:0}
+ .filterRow .choiceBar button{padding:8px 3px;flex:1;font-size:13px}
+ .find{gap:7px}
+ .find label{min-width:0}
+ .find input,.find select{font-size:16px;height:42px;padding-inline:10px}
+ .find select{max-width:47%}
+ .results,.results button{font-size:13px}
+ .results{margin:10px 0;gap:9px}
+ .taskEntry,.taskEntry:not(.curated){grid-template-columns:80px 1fr;gap:14px;padding:17px 0;align-items:flex-start}
+ .taskEntry strong{font-size:17px}
+ .taskEntry .why{font-size:14px}
+ .taskEntry .meta{font-size:12px}
+ .clipTag{font-size:12px;margin-right:0}
+ .library footer{flex-direction:column;align-items:flex-start}
+ .library .pager{gap:6px}
+ .pager button{padding:6px 8px;min-width:34px;min-height:37px;font-size:14px}
+ #detail{padding:20px 19px}
+ .dialogHead span{font-size:13px}
+ .heroTask{grid-template-columns:76px 1fr;gap:12px;align-items:flex-start;margin:17px 0}
+ .heroTask h2{font-size:18px;line-height:1.45}
+ .heroTask p{font-size:14px}
+ .facts div{grid-template-columns:1fr;gap:3px;padding:10px 0;font-size:14px}
+ .facts dd[lang=en],.facts code{font-size:13px}
+ .taskLinks{gap:10px 16px}
+}
+@media(max-width:370px){
+ .library .bar nav a[href="index.html#streams"]{display:none}
+ .filterRow .choiceBar button{font-size:12px}
+ .pager button{padding:6px;min-width:30px;font-size:13px}
+ .taskEntry,.taskEntry:not(.curated){grid-template-columns:68px 1fr;gap:12px}
+ .taskEntry strong{font-size:16px}
+ .results,.results button{font-size:12px}
+}
+.libraryNotes p a{color:var(--blue);text-decoration:underline;text-underline-offset:.24em}

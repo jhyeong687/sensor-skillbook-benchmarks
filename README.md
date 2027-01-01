@@ -6,6 +6,28 @@
 
 [한국어 프로젝트 페이지](https://jhyeong687.github.io/sensor-skillbook-benchmarks/) · [관련 연구와 설계 근거](benchmark/DESIGN.ko.md) · [실행 키트](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.3.0/Bench-Kit.zip) · [Blender·GLB 원본](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.3.0/Sensor-Scenes.zip)
 
+## 왜 LIBERO에서 시작했나요?
+
+탁자 위의 그릇과 서랍 안의 그릇은 같은 접시로 옮깁니다. 목표는 같아도 손에 가리는 시점과 집게가 들어갈 경로는 달라집니다. LIBERO에는 이런 장면의 시작 상태, 시연과 성공 조건이 공개돼 있어 각 장면에서 관측을 받는 방식만 바꿔 볼 수 있습니다.
+
+[두 시연을 나란히 보기](https://jhyeong687.github.io/sensor-skillbook-benchmarks/#selection) · [선정 기준과 원문](WHY_LIBERO.ko.md) · [전체 130개](https://jhyeong687.github.io/sensor-skillbook-benchmarks/catalog.html) · [대표 12개와 위치 대조 3개](https://jhyeong687.github.io/sensor-skillbook-benchmarks/catalog.html?scope=selected)
+
+[![주스 팩을 드는 로봇과 일곱 입력](docs/figures/overview.jpg)](https://jhyeong687.github.io/sensor-skillbook-benchmarks/)
+
+첫 화면은 [주스 팩을 잡은 5.20초](https://jhyeong687.github.io/sensor-skillbook-benchmarks/?scene=R93&geometry=compliant&tick=2600#streams)부터 시작합니다. 이 추가 시연은 두 패드의 접촉을 함께 보여 주기 위해 골랐습니다. 화면에서 관측을 골라 한 동작 뒤 수신하는 배열의 크기를 확인할 수 있습니다. [프로젝트 페이지를 오프라인으로 받기](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/site-v5.3.1/Project-Page.zip)
+
+### 소개 영상과 실제 입력의 차이
+
+페이지에서는 저장된 명령을 그대로 재생해 외부 두 시점과 손목의 RGB 영상을 고해상도로 다시 그렸습니다. 첫 화면과 확대 보기에서 로봇이 더 선명하게 보입니다. 이 영상은 로봇에 전달되지 않습니다. [영상별 크기와 검증값](docs/readings/presentation.csv)을 원래 관측 파일과 함께 보관합니다.
+
+| 대상 | 화면에 표시하는 RGB 한 시점 | 시연에서 보존한 값 |
+|---|---|---|
+| LIBERO | 기본 768 × 768, 비교 영상 640 × 640 또는 768 × 768 | 기존 물리 설정별 동작, 카메라와 프레임 시각 |
+| 온도 대조와 가상 실험대 | 896 × 672 | 384 × 288 센서 규격과 원래 깊이 기록 |
+| M3L | 640 × 640 | 22 ms 단위의 핀 삽입 동작과 2 ms 촉각 |
+
+기본 시연 27편과 원본·이전 패드 비교 영상 34편에서 각 동작 경계의 상태 기록이 기존 기록과 일치합니다. 기본 27편은 촉각 전체 배열의 일치도 확인했습니다. 깊이는 기존 색상 영상을 같은 위치에 확대해 표시하고 소리는 오디오 트랙을 그대로 복사했습니다. 원래 해상도의 영상은 `docs/media/replay`와 `docs/media/sync`에 남아 있습니다. 깊이의 픽셀별 검산은 원본 규격을 사용합니다.
+
 ## 물체 윤곽에서의 손목 깊이
 
 열화상 대조와 실험대의 손목 카메라가 픽셀 중심에서 가장 가까운 표면의 양쪽을 검사한다. 5.2와 같은 두 명령열을 새 패드, 원본, 보정 형상으로 다시 읽었다. 총 2,250장과 248,832,000개의 픽셀을 개별 광선으로 확인했다. 정수 깊이와 광선 기준값의 차이가 1 mm를 넘은 위치가 7,340곳에서 0곳으로 줄었다. 실물 센서의 정확도는 검증하지 않았다.
@@ -39,7 +61,7 @@ bash benchmark.sh info M3L
 
 [간격을 바꾸며 두 패드 비교](https://jhyeong687.github.io/sensor-skillbook-benchmarks/contact-model.html) · [원인, 수식과 검산 범위](benchmark/CONTACT.ko.md) · [설정 코드](benchmark/kit/compliant_hand.py)
 
-## 무엇을 확인할 수 있나
+## 시연에서 확인할 수 있는 장면
 
 | 확인할 장면 | 설정과 근거 |
 |---|---|
@@ -56,3 +78,8 @@ bash benchmark.sh info M3L
 [웹 시연](docs/) 27편은 새 2 ms 촉각 기록을 사용한다. Panda 대표 17편은 이전 사각 패드와 벤치마크 원본의 10 ms 기록도 선택할 수 있다. 배치도는 설치를 설명하는 Blender 원본 20장면과 집게 상세도 2개다.
 
 5.3.0은 두 확장 환경에서 픽셀 중심의 깊이를 계산한다. [5.2의 기록](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.2.0)과 동일한 40–2,000 mm 범위다. 5.0의 접촉 모델과 5.1의 촉각 시계는 유지했다. [5.1 기록](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.1.0)도 남아 있다.
+
+
+## 프로젝트 페이지 관리
+
+저장소 루트에서 `python3 tools/build_page_data.py --check`를 실행하면 공개 과제 목록, 관측 규격과 보관한 시연에서 다시 읽은 값이 페이지 자료와 일치하는지 확인합니다. 시뮬레이터를 실행하지 않습니다. 웹 배포본은 `docs/index.html`에서 시작합니다.

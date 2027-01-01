@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>LIBERO 과제 둘러보기 · 센서 스킬북</title>
+<meta name="description" content="LIBERO 과제 130개를 한국어와 원본 이름으로 검색하세요. 12개 대표 과제와 3개 위치 대조 과제의 선정 이유, 시작 장면, 사용 가능한 시연과 센서 배치를 확인할 수 있습니다.">
+<link rel="canonical" href="https://jhyeong687.github.io/sensor-skillbook-benchmarks/catalog.html">
+<link rel="stylesheet" href="setup.css?v=5">
+<link rel="stylesheet" href="overview.css?v=531">
+<link rel="stylesheet" href="catalog.css?v=531">
+<script src="data/catalog.js?v=531" defer></script>
+<script src="catalog.js?v=531" defer></script>
+</head>
+<body class="library">
+<a class="skip" href="#filter">과제 검색으로 바로 가기</a>
+<header class="mast"><div class="wrap bar">
+ <a class="brand" href="index.html">Sensor Skillbook</a>
+ <nav aria-label="프로젝트 페이지">
+  <a href="index.html#selection">과제 구성</a><a href="index.html#streams">시연</a><a href="index.html#tour">센서 배치</a>
+  <a href="index.html#protocol">관측 규칙</a><a href="index.html#resources">자료</a>
+  <a class="source" href="index.html">프로젝트 홈 <span aria-hidden="true">↗</span></a>
+ </nav>
+</div></header>
+<main class="wrap">
+ <section class="libraryIntro" aria-labelledby="title">
+  <div class="overline"><a href="index.html#selection">← LIBERO를 고른 이유</a></div>
+  <h1 id="title">LIBERO <em>과제 둘러보기</em></h1>
+  <p class="deck">LIBERO는 지시문과 로봇 조작 환경, 시연을 함께 공개한 벤치마크입니다. 센서 스킬북은 130개 과제에 일곱 입력을 연결했습니다.</p>
+  <p class="deck">그중 가림과 접촉 부위, 동작 순서가 달라지는 <strong>대표 12개</strong>와 똑같이 생긴 그릇을 위치로 고르는 <strong>대조 3개</strong>를 골랐습니다. 핀 삽입, 온도 대조, 가상 실험대는 별도 환경입니다.</p>
+ </section>
+ <section id="filter" aria-label="과제 탐색">
+  <div class="filterRow">
+   <div id="scopes" class="choiceBar" role="group" aria-label="과제 범위">
+    <button data-scope="all" type="button" aria-pressed="true">전체 130</button>
+    <button data-scope="selected" type="button" aria-pressed="false">선정 15</button>
+    <button data-scope="core" type="button" aria-pressed="false">대표 12</button>
+    <button data-scope="control" type="button" aria-pressed="false">위치 대조 3</button>
+   </div>
+   <div class="find">
+    <select id="suite" aria-label="과제군">
+     <option value="all">모든 과제군</option>
+     <option value="libero_spatial">Spatial · 공간</option>
+     <option value="libero_object">Object · 물체</option>
+     <option value="libero_goal">Goal · 목표</option>
+     <option value="libero_10">LIBERO-10</option>
+     <option value="libero_90">LIBERO-90</option>
+    </select>
+    <label><span class="sr">과제명, 코드, 번호 검색</span><input type="search" id="term" placeholder="그릇, G2, soup…" autocomplete="off" spellcheck="false"></label>
+   </div>
+  </div>
+  <div class="results"><output aria-live="polite" id="resultCount"></output><button class="link" id="clear" type="button">필터 초기화</button></div>
+  <aside id="comparison" hidden><strong>앞·가운데·뒤</strong> 중 어느 그릇을 옮길지 위치로 지시합니다. 온도 대조는 같은 시작 배치에서 ‘가장 따뜻한 그릇’으로 지시를 바꿉니다. <a class="blueLink" href="index.html#bowls">온도 조건 바꿔 보기 ↗</a></aside>
+  <div id="taskList"></div>
+  <noscript>모든 과제의 한국어 제목과 원본 이름은 <a href="readings/tasks.ko.csv">CSV 파일</a>에서도 볼 수 있습니다.</noscript>
+  <div class="noResults" id="none" hidden><h2>일치하는 과제가 없습니다.</h2><p>검색어를 줄이거나 과제 범위를 넓혀 보세요.</p><button id="showAll" type="button">모두 보기</button></div>
+  <nav class="pager" id="pager" aria-label="과제 목록 페이지"></nav>
+ </section>
+ <aside class="libraryNotes">
+  <h2>목록을 읽는 법</h2>
+  <p><a href="https://arxiv.org/html/2306.03310#S4.SS2">원 논문</a>은 위치, 물체, 목표, LIBERO-100의 네 묶음으로 설명합니다. 여기서는 공개 코드에 맞춰 LIBERO-100을 짧은 과제 90개와 긴 과제 10개로 나눠 다섯 묶음으로 표시합니다.</p>
+  <p>작은 사진은 원본 과제의 시작 장면입니다. 제목은 로봇에 주어진 지시를 뜻합니다. 과제를 누르면 원본 이름과 실행 키트에 수록한 시연 번호를 볼 수 있습니다. 웹에 공개한 영상이 있는 과제는 해당 시연으로 연결됩니다.</p>
+  <p>0–129는 키트에서 정한 번호입니다. 원본을 찾을 때는 과제군과 원본 이름을 함께 사용하세요. LIBERO 시연 265편은 각 과제의 시연 00과 선정된 15개 과제의 추가 시연 9편씩을 합친 수입니다.</p>
+  <div class="ruleFooter"><a class="blueLink" href="readings/tasks.ko.csv" download>한국어 목록 CSV ↓</a><a class="blueLink" href="readings/catalog.json">원본 식별자 JSON ↗</a><a class="blueLink" href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO 원본 ↗</a><a class="blueLink" href="tasks.html">이전 원본 시연 보관함 ↗</a></div>
+ </aside>
+</main>
+<dialog id="detail" aria-labelledby="taskName">
+ <div class="dialogHead"><span id="taskTag"></span><button id="close" autofocus type="button">닫기</button></div>
+ <div class="heroTask"><img id="taskImage" width="128" height="128" alt=""><div><h2 id="taskName"></h2><p id="taskReason"></p></div></div>
+ <dl class="facts">
+  <div><dt>원본 이름</dt><dd id="taskKey" lang="en"></dd></div>
+  <div><dt>시연 번호</dt><dd id="demoNumbers"></dd></div>
+  <div><dt>설정 확인</dt><dd><code id="taskCommand"></code></dd></div>
+ </dl>
+ <p class="hint">설정 확인 명령은 실행 키트에서 명세만 읽습니다.</p>
+ <div id="taskLinks" class="taskLinks"></div>
+</dialog>
+<footer class="wrap"><span>Sensor Skillbook · 벤치마크 5.3</span><a href="index.html" class="blueLink">프로젝트로 돌아가기 ↗</a></footer>
+</body>
+</html>
