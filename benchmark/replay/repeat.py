@@ -48,8 +48,10 @@ def session(meta, dest, seven):
     key = meta['key']
     if key.startswith('task_'):
         _, number, _, episode = key.split('_')
+        # Reproduce the historical packet hashes at their original size.
+        # New benchmark sessions, including --demo starts, default to 256.
         config = dict(domain='stock', code=str(int(number)), demo=int(episode),
-                      view_b='high_left')
+                      view_b='high_left', resolution=128)
     else:
         assert key in ('heat_0_00', 'lab_321_0')
         config = dict(domain='lab' if key=='lab_321_0' else 'bowls',

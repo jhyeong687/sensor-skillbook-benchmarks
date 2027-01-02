@@ -45,7 +45,7 @@ def panda(B,folder):
     e=Episode.__new__(Episode)
     e.__dict__.update(contract=True,domain=profile['domain'],protocol=B.mode,logs=[],p={},finished=False,
         actions=[],fixed=tuple(B.spec['fixed']),pinned=True,observer=True,geometry=B.spec['geometry'],backend='grid16',
-        view_b='high_left',near_mm=profile['depth_mm'][0],far_mm=profile['depth_mm'][1],view_sources=profile['camera_channels'],prompt='Fixture',
+        view_b='high_left',resolution=profile.get('resolution'),near_mm=profile['depth_mm'][0],far_mm=profile['depth_mm'][1],view_sources=profile['camera_channels'],prompt='Fixture',
         tactile_window=PadWindow(archive=True),directory=folder,touch_format='skillbook77')
     def packet(names):
         assert 'feel_contact' not in names
@@ -112,16 +112,21 @@ def exchange(B,e,req):
     return reply
 
 
-def test(task,make):
+def test(task,make,resolution=None):
     n=0
     for geometry in Benchmark(task).spec['profile']['geometry']:
         for mode,fixed in [('A',None),('B',None),('B',['look_right']),('C',None),('E',None)]:
             with tempfile.TemporaryDirectory() as path:
-                b=Benchmark(task,geometry=geometry,mode=mode,fixed=fixed)
+                b=Benchmark(task,geometry=geometry,mode=mode,fixed=fixed,resolution=resolution)
                 e=make(b,Path(path))
                 e.tactile_window.append(0,np.zeros(SHAPE))
                 reply=exchange(b,e,{'op':'begin'});n+=1
                 assert reply['contract']==CFG['version'] and reply['camera_channels']==b.spec['profile']['camera_channels']
+                if b.spec['name']=='LIBERO':
+                    assert reply['resolution']==(resolution or 256)
+                    try:client(b,{'op':'begin'},dict(reply,resolution=128 if resolution is None else 256))
+                    except ValueError as error:assert 'resolution' in str(error)
+                    else:raise AssertionError('Mismatched camera resolution accepted')
                 if mode=='B':assert reply['kit']==b.spec['fixed']
                 if mode in ('C','E'):
                     for key in CFG['channels']:
@@ -129,12 +134,14 @@ def test(task,make):
                 move=dict(op='move',actions=[[0.]*len(b.spec['profile']['actions'])])
                 for bad in [dict(op='observe',name='feel_contact',move_id=0),dict(op='observe',name='feel_contact',touch={}),
                             dict(op='begin',kit=['look_right']),dict(move,actions=move['actions']*2),
-                            dict(move,touch={'format':'optical'}),dict(move,observe_after=['x'])]:
+                            dict(move,touch={'format':'optical'}),dict(move,resolution=128),dict(move,observe_after=['x'])]:
                     try:e.handle(bad)
                     except ValueError:pass
                     else:raise AssertionError('Contract override accepted')
                 assert e.tactile_window.tick==0
                 first=exchange(b,e,dict(move,observe_after=['feel_contact']) if mode=='E' else move);n+=1
+                if mode=='A' and b.spec['name']=='LIBERO':
+                    assert first['raw_bytes']=={256:794168,128:253496}[reply['resolution']]
                 if mode=='C':assert not first['sensors'] and first['raw_bytes']==0
                 if mode in ('C','E'):
                     for _ in range(2):exchange(b,e,{'op':'observe','name':'feel_contact'});n+=1
@@ -201,7 +208,7 @@ def pin_adapter():
 if __name__=='__main__':
     if sys.argv[1:]==['panda']:
         with patch('kit.bridge.proprio',lambda x:{}):
-            print(sum(test(task,panda) for task in ['G2','Heat','lab']), 'Panda mock packets OK')
+            print(sum(test(task,panda) for task in ['G2','Heat','lab'])+test('G2',panda,128), 'Panda mock packets OK')
     elif sys.argv[1:]==['insertion']:
         sys.path.insert(0,str(ROOT/'extras'))
         pin_adapter()

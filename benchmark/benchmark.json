@@ -1,6 +1,6 @@
 {
   "name": "Sensor Skillbook",
-  "version": "5.3.0",
+  "version": "5.4.0",
   "platform": "simulated",
   "default_mode": "A",
   "default_geometry": "auto",
@@ -159,24 +159,24 @@
       ],
       "rgb_shapes": {
         "look_left": [
-          128,
-          128,
+          256,
+          256,
           3
         ],
         "look_right": [
-          128,
-          128,
+          256,
+          256,
           3
         ],
         "look_wrist": [
-          128,
-          128,
+          256,
+          256,
           3
         ]
       },
       "depth_shape": [
-        128,
-        128
+        256,
+        256
       ],
       "depth_mm": [
         70,
@@ -215,7 +215,7 @@
         "look_right": "high_left",
         "look_wrist": "robot0_eye_in_hand"
       },
-      "camera_basis": "Preserve agentview and wrist. High-left oblique second view. Wrist depth 70 to 2000 mm.",
+      "camera_basis": "Use one native square grid for agentview, high_left, wrist RGB and wrist depth. Same poses, fields of view and 70 to 2000 mm depth range for both resolutions.",
       "fixed_other_view": [
         "look_right",
         "sense_heat",
@@ -231,7 +231,12 @@
         3
       ],
       "touch_bytes": 46200,
-      "default_geometry": "compliant"
+      "default_geometry": "compliant",
+      "resolution": 256,
+      "resolution_options": [
+        256,
+        128
+      ]
     },
     "Heat": {
       "domain": "bowls",
@@ -623,7 +628,8 @@
     "history_lookups": false,
     "diagnostics": "Only the recording host receives contact-raw.npz on close, even for unrequested time spans. Do not share the recording folder with a policy.",
     "cost": "The host counts raw array bytes per response. No automatic cumulative budget or delay penalty. Observing alone does not advance physics.",
-    "interval": "Only the most recently completed native action, or the single reading at reset. Repeated requests are counted again. No out-of-band contact alerts."
+    "interval": "Only the most recently completed native action, or the single reading at reset. Repeated requests are counted again. No out-of-band contact alerts.",
+    "resolution_locked": true
   },
   "panel": {
     "main": [

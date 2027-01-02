@@ -4,6 +4,12 @@ from .optics import orient
 from .mount_inputs import DESIGN
 import numpy as np
 class MountedViews(StockViews):
+    @classmethod
+    def for_profile(cls, model, data, profile, **kw):
+        """Use a single native raster for all four LIBERO camera products."""
+        size = profile['resolution']
+        return cls(model, data, width=size, height=size, **kw)
+
     def __init__(self,*args,view='front',**kw):
         if view not in DESIGN['candidates']:raise ValueError('Unknown camera mode')
         self.selected=view

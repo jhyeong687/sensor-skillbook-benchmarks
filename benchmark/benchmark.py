@@ -1,7 +1,8 @@
 """Explicit entry point for the benchmark. Listing never imports MuJoCo."""
 import json,os,sys,argparse
 from pathlib import Path
-from kit.contracts import spec as read_spec, resolve as resolve_contract, geometry_for, touch_schema
+from kit.contracts import (spec as read_spec, resolve as resolve_contract, geometry_for,
+                           touch_schema, profile_for, LIBERO_RESOLUTIONS)
 root=Path(__file__).resolve().parent
 def load(name):return json.loads((root/name).read_text(encoding='utf-8'))
 def resolve(key):
@@ -19,6 +20,8 @@ def main():
         arg=sub.add_parser(op);arg.add_argument('task')
         arg.add_argument('--demo',type=int);arg.add_argument('--layout',type=int,default=None)
         arg.add_argument('--mode',choices=list('ABCE'),default='A')
+        arg.add_argument('--resolution',type=int,choices=LIBERO_RESOLUTIONS,
+                         help='LIBERO 외부 RGB 2대, 손목 RGB와 깊이의 한 변 (기본 256, 비교 128)')
         arg.add_argument('--geometry',choices=['auto','stock','fitted','compliant'],default='auto')
         arg.add_argument('--seed',type=int);arg.add_argument('--goal',type=int);arg.add_argument('--endpoint',type=int)
         arg.add_argument('--tactile',choices=['auto',*load('benchmark.json')['touch_formats']],default='auto')
@@ -33,8 +36,8 @@ def main():
         return
     group,row=resolve(a.task)
     config=read_spec()
-    profile=config['profiles'][group]
     try:
+        profile=profile_for(config,group,a.resolution)
         a.geometry=geometry_for(config,group,a.geometry)
         a.tactile,fixed=resolve_contract(config,group,a.mode,a.geometry,a.tactile,a.fixed)
     except ValueError as e:parser.error(str(e))
@@ -53,7 +56,7 @@ def main():
         if group=='LIBERO':
             if a.goal is not None or a.endpoint is not None or a.seed is not None:parser.error('LIBERO는 --layout 또는 --demo로 시작합니다.')
             cfg.update(identifier=row['task'],suite=row['suite'],title=ko[row['task']]['ko'],code=row['code'],index=row['index'])
-            args+=['--code',str(row['index']),'--view-b','high_left']
+            args+=['--code',str(row['index']),'--view-b','high_left','--resolution',str(profile['resolution'])]
             if a.demo is not None:
                 if a.layout is not None or a.demo not in (list(range(0,50,5)) if row['code'] else [0]):parser.error('사용할 수 없는 시연 번호 또는 --layout과 중복')
                 if not (root/'reference/stock_contact/traces'/('task_%03d_demo_%02d.npz'%(row['index'],a.demo))).exists():parser.error('시연 파일을 찾을 수 없습니다.')

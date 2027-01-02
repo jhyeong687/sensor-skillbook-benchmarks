@@ -4,20 +4,20 @@ Use reset explicitly to create the selected environment. No policy, training,
 automatic episode sweep or reward loop is launched by this module.
 """
 from pathlib import Path
-from kit.contracts import spec as read_spec, resolve as resolve_contract, geometry_for, touch_schema
+from kit.contracts import spec as read_spec, resolve as resolve_contract, geometry_for, touch_schema, profile_for
 import json, math, os, subprocess
 root=Path(__file__).resolve().parent
 def _read(f):return json.loads((root/f).read_text(encoding='utf-8'))
 def list_tasks(selected=False):
     """Return the ordered LIBERO manifest. The stable key is (suite,task)."""
     return [r for r in _read('catalog.json') if not selected or r['code']]
-def describe(task='O1',*,tactile='auto',mode='A',geometry='auto',fixed=None):
+def describe(task='O1',*,tactile='auto',mode='A',geometry='auto',fixed=None,resolution=None):
     """Return a copy of the specification. Task metadata is not an observation."""
     label=str(task)
     alias={'heat':'Heat','lab':'lab','m3l':'M3L'}
     group=alias.get(label.lower(),'LIBERO')
     spec=read_spec()
-    out={'version':spec['version'],'name':group,'profile':spec['profiles'][group],'channels':spec['sensor_schema']}
+    out={'version':spec['version'],'name':group,'profile':profile_for(spec,group,resolution),'channels':spec['sensor_schema']}
     geometry=geometry_for(spec,group,geometry)
     tactile,selected=resolve_contract(spec,group,mode,geometry,tactile,fixed)
     out.update(mode=mode,geometry=geometry,fixed=list(selected),access=spec['access'])
@@ -31,8 +31,8 @@ class Benchmark:
     """One selected environment, no simulation until reset. The policy consumes
     the returned observations. Keep this object and its constructor arguments host-side.
     """
-    def __init__(self,task='O1',*,mode='A',geometry='auto',layout=None,demo=None,seed=None,goal=None,endpoint=None,output=None,tactile='auto',fixed=None):
-        self.spec=describe(task,tactile=tactile,mode=mode,geometry=geometry,fixed=fixed)
+    def __init__(self,task='O1',*,mode='A',geometry='auto',layout=None,demo=None,seed=None,goal=None,endpoint=None,output=None,tactile='auto',fixed=None,resolution=None):
+        self.spec=describe(task,tactile=tactile,mode=mode,geometry=geometry,fixed=fixed,resolution=resolution)
         geometry=self.spec['geometry']
         tactile=self.spec['channels']['feel_contact']['format']
         self.task=str(task)
@@ -40,6 +40,7 @@ class Benchmark:
         if mode not in ('A','B','C','E'):raise ValueError('mode')
         if geometry not in self.spec['profile']['geometry']:raise ValueError('geometry')
         self.args=['bash',str(root/'benchmark.sh'),'open',self.task,'--mode',mode,'--geometry',geometry,'--tactile',tactile]
+        if self.spec['name']=='LIBERO':self.args+=['--resolution',str(self.spec['profile']['resolution'])]
         if mode=='B':self.args+=['--fixed',','.join(self.spec['fixed'])]
         for k,v in dict(layout=layout,demo=demo,seed=seed,goal=goal,endpoint=endpoint).items():
             if v is not None:
@@ -73,6 +74,8 @@ class Benchmark:
             raise ValueError('Runner configuration does not match the requested benchmark')
         if q['op']=='begin' and self.spec['name']!='M3L' and reply.get('depth_range_mm')!=self.spec['profile']['depth_mm']:
             raise ValueError('Wrist depth range does not match the requested benchmark')
+        if q['op']=='begin' and self.spec['name']=='LIBERO' and reply.get('resolution')!=self.spec['profile']['resolution']:
+            raise ValueError('Camera resolution does not match the requested benchmark')
         if (q['op']=='begin' and self.spec['name'] in ('Heat','lab') and
                 reply.get('depth_method') != self.spec['profile']['depth_method']):
             raise ValueError('Wrist depth method does not match the requested benchmark')
@@ -118,7 +121,7 @@ class Benchmark:
             if set(packet)!=expected:raise ValueError('Unexpected requested channels')
         data={'proprio':reply['proprio'],**packet}
         if 'instruction' in reply:data['instruction']=reply['instruction']
-        meta={k:v for k,v in reply.items() if k in ('id','simulation_s','sensors','raw_bytes','terminated','success','steps','command','depth_range_mm','depth_method')}
+        meta={k:v for k,v in reply.items() if k in ('id','simulation_s','sensors','raw_bytes','terminated','success','steps','command','depth_range_mm','depth_method','resolution')}
         return data,meta
     def step(self,action,*,observe_after=()):
         """Issue one normalized native action row. No reward or hidden task state."""

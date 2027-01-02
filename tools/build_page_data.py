@@ -21,8 +21,8 @@ sys.dont_write_bytecode = True
 from skillbook import describe, list_tasks
 
 
-def packet(task):
-    spec = describe(task, mode="B")
+def packet(task, resolution=None):
+    spec = describe(task, mode="B", resolution=resolution)
     channels = []
     for name, item in spec["channels"].items():
         shape = item["shape"]
@@ -35,6 +35,16 @@ def packet(task):
         channels.append(dict(id=name, shape=shape, dtype=item["dtype"], bytes=n))
     assert len(channels) == 7
     return dict(channels=channels, fixed=spec["fixed"], ms=round(spec["profile"]["control_dt_s"] * 1000))
+
+
+def camera_example():
+    # This is visibility in archived 128-square segmentation masks, not a policy score.
+    views = json.loads((ROOT/"benchmark/reference/setup/views.json").read_text(encoding="utf-8"))
+    rows = [r for r in views if r["split"] == "verification" and r["code"] == "O2"]
+    assert sorted(r["demo"] for r in rows) == [2, 12, 27, 42]
+    values = [sample[r["columns"].index("high_left")] for r in rows for sample in r["pixels"]]
+    assert len(values) == 44 and median(values) == 14
+    return {"frames": len(values), "pixels": int(median(values))}
 
 
 def saved(name):
@@ -96,7 +106,11 @@ def main():
     profile = packet("Heat")
     pulse = saved("replay-windows.js")["L2"]
     assert len(pulse["force_N"]) == 26 and pulse["start"] == 2250 and pulse["tick"] == 2267
-    data = {"packets": {"R93": packet("93"), "Heat": profile}, "paired": paired(),
+    primary, comparison = packet("93"), packet("93", 128)
+    assert primary["channels"][4:] == comparison["channels"][4:]
+    assert [sum(c["bytes"] for c in p["channels"]) for p in (primary, comparison)] == [794168, 253496]
+    data = {"packets": {"R93": primary, "R93_128": comparison, "Heat": profile},
+            "cameraExample": camera_example(), "paired": paired(),
             "pulse": {k: pulse[k] for k in ("start", "tick", "force_N", "side")}}
     tasks = catalogue()
     paired_keys = {"S1", "S2", "O1", "O2", "G1", "G2", "L1", "L2"}
@@ -112,6 +126,14 @@ def main():
         assert (DOC / "media/sync" / rec["video"]).is_file()
         data["origin"][code] = dict(suite=t["suite"], task=t["task"], thumb=t["thumb"], video=rec["video"])
     assert set(data["origin"]) == paired_keys
+    for name in ("benchmark.json", "kit/rig.json"):
+        src = ROOT / "benchmark" / name
+        dest = DOC / "readings" / src.name
+        if opt.check:
+            if dest.read_bytes() != src.read_bytes():
+                raise SystemExit(f"Rebuild {dest.name}")
+        else:
+            dest.write_bytes(src.read_bytes())
     for name, key, obj in (("overview", "SensingExamples", data),
                            ("catalog", "SkillbookCatalog", tasks)):
         path = DOC / "data" / (name + ".js")

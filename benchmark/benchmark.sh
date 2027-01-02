@@ -10,7 +10,8 @@ case "${1:-help}" in
   bash benchmark.sh setup                의존성 설치와 LIBERO 소스 준비
   bash benchmark.sh list                 LIBERO 과제 이름과 번호 130개
   bash benchmark.sh list --selected      대표 과제 15개
-  bash benchmark.sh info O1              양쪽 패드에 각각 77점, 3축 힘, 동작마다 25개 시점
+  bash benchmark.sh info O1              LIBERO 기본 규격. 외부 A·B, 손목 RGB와 깊이 256×256
+  bash benchmark.sh info O1 --resolution 128   같은 카메라의 128×128 비교 규격 확인
   bash benchmark.sh info O1 --geometry stock   원본 충돌 형상으로 설정 확인
   bash benchmark.sh info Heat --mode B    사선 RGB를 쓰는 고정 구성 확인
   bash benchmark.sh info Heat --mode B --fixed look_left,sense_heat,feel_contact,listen

@@ -1,9 +1,15 @@
 # When a Robot Needs to Sense
-## 센서 스킬북 · 시뮬레이션 벤치마크 5.3
+## 센서 스킬북 · 시뮬레이션 벤치마크 5.4
 
 공개 과제에서 같은 시작 상태와 성공 조건을 유지하며 어떤 센서 정보를 받을지 선택한다. 7개 관측은 외부 영상 두 개, 손목 영상, 손목 깊이, 촉각, 열화상, 소리다. 언어 지시와 로봇의 고유 상태는 별도다.
 
 [프로젝트 페이지](https://jhyeong687.github.io/sensor-skillbook-benchmarks/) · [선행 연구와 설계 근거](DESIGN.ko.md) · [한국어 과제 목록](tasks.ko.csv) · [과제별 시작 조건](catalog.json) · [환경 규격](benchmark.json) · [센서 배치](kit/rig.json) · [입출력 설명](INTERFACE.ko.md)
+
+### LIBERO 카메라
+
+외부 A·B와 손목 RGB 세 장, 손목 깊이 한 장을 기본 **256×256**으로 생성한다. 비교용으로 `--resolution 128` 또는 Python의 `resolution=128`을 지정하면 네 배열이 함께 바뀐다. 원본 형상 `--geometry stock`과 해상도 선택은 독립적이다. Heat·lab·M3L에는 이 옵션을 사용하지 않는다.
+
+공개 시연은 이전 규격을 유지한다. 이번 변경은 입력 설정과 전달 규약에 한정했다. [선정 근거와 바이트 계산](RESOLUTION.ko.md) · [웹 비교](https://jhyeong687.github.io/sensor-skillbook-benchmarks/#resolution)
 
 ### 손목 깊이
 
@@ -22,6 +28,7 @@
 ```bash
 bash benchmark.sh list --selected
 bash benchmark.sh info G2
+bash benchmark.sh info G2 --resolution 128
 bash benchmark.sh info G2 --geometry stock
 bash benchmark.sh info S2 --demo 5
 bash benchmark.sh info Heat --mode B --layout 3 --goal 1
@@ -91,6 +98,7 @@ print(info["profile"]["control_dt_s"], list(info["channels"]))
 .venv/bin/python -B tests/check_load_path.py
 .venv/bin/python -B tests/check_compliance.py --quick
 .venv/bin/python -B tests/check_window.py
+python3 -B tests/check_resolution.py
 .venv/bin/python -B tests/check_depth.py
 .venv/bin/python -B replay/depth.py
 .venv/bin/python -B tests/check_touch.py

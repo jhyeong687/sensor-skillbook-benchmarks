@@ -481,7 +481,8 @@ function details(code){
  const live=preGeo==='compliant';
  $('geometries').hidden=insertion||extra(code);
  const ms=insertion?22:50, step=live?2:10;
- $('note').textContent=(live?'':'과거 기록 · ')+'영상 '+ms+' ms · 촉각 '+step+' ms. 영상 사이에는 직전 화면을 유지합니다. 열화상과 소리는 가상 신호입니다.';
+ const archivedSize=insertion?'':ext(code)?'384×288 기록 · ':'128×128 기록 · ';
+ $('note').textContent=(live?'':'이전 설정 · ')+archivedSize+'영상 '+ms+' ms · 촉각 '+step+' ms. 영상 사이에는 직전 화면을 유지합니다. 열화상과 소리는 가상 신호입니다.';
  $('jump').textContent=insertion?'삽입 구간':code==='R93'?'팩 잡기':(code==='G2'||code==='K1'||code==='O2')?'닿는 부위':'접촉 순간';
  $('geoNote').textContent=(insertion?'M3L · 원본 집게':extra(code)?'LIBERO · 새 패드':live?'시연 00':'이전 기록')+' · '+step+' ms';
  if(live&&ext(code))$('geoNote').textContent='새 시연 · 2 ms';

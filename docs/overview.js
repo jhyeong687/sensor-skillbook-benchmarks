@@ -1,4 +1,4 @@
-/* All motion comes from archived frames. Only the displayed channel set changes. */
+/* Playback always uses the archive. Byte counts use the chosen kit profile. */
 'use strict';
 (()=>{
  const $=id=>document.getElementById(id);
@@ -56,12 +56,28 @@
  const cells=[...document.querySelectorAll('[data-sense]')];
  const presets=[...document.querySelectorAll('[data-bundle]')];
  const all=pack.channels.map(c=>c.id);
- let picks=new Set(all),custom=new Set();
- function configure(){
-  pack=examples.packets[code];
-  $('shapeHeading').textContent=filmTitle()+' · 한 동작 뒤';
+ let picks=new Set(all),custom=new Set(),bundle='A';
+ const size=$('liberoSize');
+ const total=items=>items.reduce((n,c)=>n+c.bytes,0);
+ const upper=total(examples.packets.R93.channels);
+ for(const [row,key] of [['mainSize','R93'],['compareSize','R93_128']]){
+  const channels=examples.packets[key].channels;
+  const imaging=total(channels.filter(c=>c.id.startsWith('look_')||c.id==='measure_depth'));
+  const chart=$(row),track=chart.querySelector('.resTrack');
+  chart.querySelector('strong').textContent=fmt(total(channels))+' B';
+  track.firstElementChild.style.width=100*imaging/upper+'%';
+  track.lastElementChild.style.width=100*(total(channels)-imaging)/upper+'%';
+ }
+ $('pixelEvidence').textContent='총 '+examples.cameraExample.pixels+'픽셀';
+ function configure(reset=true){
+  pack=examples.packets[isGrip()&&size.value==='128'?'R93_128':code];
+  size.hidden=!isGrip();$('heatSize').hidden=isGrip();
+  const basis=pack.channels.find(c=>c.id==='measure_depth').shape.slice().reverse().join('×');
+  $('shapeHeading').textContent=filmTitle()+' · '+basis+' · 한 동작 뒤';
+  document.querySelector('.countLink').href=isGrip()?'#resolution':'#packet';
+  $('sizeNote').textContent=isGrip()?'기존 128×128 시연의 RGB를 고화질로 보여 줍니다. 해상도를 고르면 전송량만 바뀝니다.':'그릇 시연의 입력은 384×288입니다. RGB만 고화질로 보여 줍니다.';
   $('byteList').replaceChildren();
-  custom=new Set(isGrip()?['look_left','feel_contact']:['look_right','sense_heat']);
+  if(reset)custom=new Set(isGrip()?['look_left','feel_contact']:['look_right','sense_heat']);
   for(const c of pack.channels){
   const row=document.createElement('div'),name=document.createElement('span'),size=document.createElement('span');
   name.textContent=names[c.id];size.textContent=fmt(c.bytes)+' B';
@@ -70,18 +86,23 @@
   btn.title=names[c.id]+' · '+c.shape.join(' × ')+' · '+fmt(c.bytes)+' B';
   btn.setAttribute('aria-label',btn.querySelector('span').textContent.trim()+' 받기');
  }
-  select('A');
+  select(reset?'A':bundle);
  }
+ size.onchange=()=>configure(false);
+ document.querySelector('.countLink').addEventListener('click',()=>{
+  if(!isGrip())$('packet').open=true;
+ });
  function select(mode){
+  bundle=mode;
   picks=new Set(mode==='A'?all:mode==='B'?pack.fixed:custom);
   for(const c of cells)choice(c,picks.has(c.dataset.sense));
   for(const b of presets)choice(b,mode===b.dataset.bundle);
   const n=pack.channels.reduce((x,y)=>x+(picks.has(y.id)?y.bytes:0),0);
   $('volume').textContent=picks.size+'개 · '+fmt(n)+' B';
   $('volume').dataset.bytes=n;
-  $('guide').textContent=mode==='A'?'화면을 눌러 로봇에게 보낼 입력을 골라 보세요.':
-    mode==='B'?(isGrip()?'외부 A':'외부 B')+'와 촉각, 열화상, 소리를 매번 받습니다.':
-    picks.size?'누른 화면을 이번 동작의 목록에서 빼거나 더합니다.':'입력을 받지 않는 동작입니다. 화면을 눌러 추가하세요.';
+  $('guide').textContent=mode==='A'?'화면을 눌러 받을 입력을 고르세요.':
+    mode==='B'?(isGrip()?'외부 A':'외부 B')+'와 촉각, 열화상, 소리를 받습니다.':
+    picks.size?'화면을 눌러 입력을 빼거나 더하세요.':'선택한 입력이 없습니다.';
  }
  for(const b of presets)b.onclick=()=>select(b.dataset.bundle);
  for(const c of cells)c.onclick=()=>{

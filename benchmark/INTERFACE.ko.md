@@ -18,7 +18,8 @@ v5에서 LIBERO·Heat·lab의 Panda 기본값은 `compliant`다. 물체 보정�
 
 | 환경 | 외부 A | 외부 B | 손목·깊이 | 깊이 유효 범위 | 촉각 시계 |
 |---|---|---|---|---|---|
-| LIBERO | 128×128 | 128×128, 왼쪽 위 | 128×128 | 70~2,000mm | 500 Hz · 25시점 |
+| LIBERO 기본 | 256×256 | 256×256, 왼쪽 위 | 256×256 | 70~2,000mm | 500 Hz · 25시점 |
+| LIBERO 비교 | 128×128 | 128×128, 왼쪽 위 | 128×128 | 70~2,000mm | 500 Hz · 25시점 |
 | Heat | 384×288 | 384×288, 사선 | 384×288 | 40~2,000mm | 500 Hz · 25시점 |
 | lab | 384×288 | 384×288, 오른쪽 | 384×288 | 40~2,000mm | 500 Hz · 25시점 |
 | M3L | 64×64 | 128×128, 반대편 | 128×128 | 70~500mm | 500 Hz · 11시점 |
@@ -28,6 +29,8 @@ Heat와 실험대의 `depth_method`는 `pixel_center_two_sided`다. `reset()`에
 Panda의 `begin` 응답과 Python `reset()`의 메타데이터에는 `depth_range_mm`가 들어 있다. `measure_depth`는 광축 깊이를 미터 단위로 먼저 검사하고 양 끝을 포함한 유효값만 mm로 반올림한다. 하한보다 가깝거나 상한보다 멀거나 유한하지 않은 값은 0이다. [범위 선택과 비교 방법](DEPTH.ko.md)
 
 표의 해상도는 가로×세로다. 배열은 세로, 가로 순이다. 7개 입력은 카메라나 장치 7대를 뜻하지 않는다. 촉각 전체를 하나의 채널로 묶고 손목 RGB와 깊이는 같은 광학 중심을 쓴다. 원본 LIBERO에서 추가 카메라는 외부 A와 손목에서 가리는 영역이 적도록 왼쪽 위에 둔다. 열화상은 위에 고정해 여러 물체의 가림을 줄이고, 마이크는 손에서 떨어진 위치에서 접촉의 일시적인 변화를 읽는다. 위치, 시야각과 주기는 [rig.json](kit/rig.json)을 참조한다.
+
+LIBERO는 세션을 열기 전 `--resolution 256`(기본) 또는 `--resolution 128`(비교)을 고른다. 세 RGB와 손목 깊이에 같은 크기를 적용한다. 카메라가 꺼진 모드도 첫 응답 메타데이터의 `resolution`에 설정한 한 변의 픽셀 수를 기록한다. 이후 채널을 요청할 때마다 각 배열의 실제 크기와 자료형을 검사한다. 모델 전처리는 별도다. [크기별 전송량과 선정 근거](RESOLUTION.ko.md)
 
 ### 한 채널의 시간축
 
@@ -56,6 +59,9 @@ LIBERO 계열은 50 ms마다 이동량·회전량·집게의 7차원 제어 행�
 from skillbook import Benchmark, describe, list_tasks
 
 assert len(list_tasks()) == 130 and len(list_tasks(selected=True)) == 15
+assert describe("G2")["profile"]["rgb_shapes"]["look_left"] == [256, 256, 3]
+assert describe("G2", resolution=128)["profile"]["depth_shape"] == [128, 128]
+assert Benchmark("G2", resolution=128).spec["profile"]["resolution"] == 128
 assert describe("G1")["channels"]["feel_contact"]["shape"] == [25, 2, 77, 3]
 assert describe("Heat", mode="B")["fixed"][0] == "look_right"
 assert describe("M3L")["channels"]["feel_contact"]["shape"] == [11, 2, 77, 3]
@@ -83,6 +89,7 @@ print(env.spec["profile"]["actions"])
 
 ```bash
 bash benchmark.sh info 100 --demo 0
+bash benchmark.sh info G2 --resolution 128
 bash benchmark.sh info G2 --geometry stock
 bash benchmark.sh info O1 --geometry compliant --demo 0
 bash benchmark.sh info O1 --geometry fitted --demo 0

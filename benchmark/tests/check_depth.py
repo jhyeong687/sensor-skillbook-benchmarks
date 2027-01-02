@@ -22,6 +22,28 @@ from check_delivery import panda, client
 
 
 class Depth(unittest.TestCase):
+    def test_native_libero_raster(self):
+        # A fake renderer records the requested dimensions and supplies arrays.
+        # No model, graphics context or simulation is created.
+        for size in (256, 128):
+            p = describe('G2', resolution=size)['profile']
+            with patch('kit.optics.mj.Renderer') as constructor:
+                ren = constructor.return_value
+                views = MountedViews.for_profile(None, None, p, view='high_left', near_mm=70)
+                constructor.assert_called_once_with(None, width=size, height=size)
+                rgb = np.arange(size*size*3, dtype='uint8').reshape(size, size, 3)
+                ren.render.return_value = rgb
+                with patch.object(views, 'pose') as pose:
+                    for key in ('look_left', 'look_right', 'look_wrist'):
+                        np.testing.assert_array_equal(views.read(key), rgb)
+                    pose.assert_called_once_with('high_left')
+                depth = np.arange(size*size, dtype='uint16').reshape(size, size) % 1500 + 100
+                ren.render.return_value = depth.astype('float32')/1000
+                np.testing.assert_array_equal(views.read('measure_depth'), depth)
+                self.assertEqual([q.kwargs['camera'] for q in ren.update_scene.call_args_list],
+                                 ['agentview', 'agentview', 'robot0_eye_in_hand', 'robot0_eye_in_hand'])
+                views.close()
+
     def test_ranges(self):
         config = spec()
         for task, name, bounds in [('O1', 'LIBERO', [70, 2000]), ('Heat', 'Heat', [40, 2000]),

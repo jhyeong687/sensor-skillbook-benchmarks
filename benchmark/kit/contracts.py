@@ -3,7 +3,30 @@ import json
 from pathlib import Path
 
 
-VERSION = "5.3.0"
+VERSION = "5.4.0"
+LIBERO_RESOLUTIONS = (256, 128)
+
+
+def _camera_shapes(size):
+    return {
+        'resolution': size,
+        'rgb_shapes': {n: [size, size, 3] for n in ('look_left', 'look_right', 'look_wrist')},
+        'depth_shape': [size, size],
+    }
+
+
+def profile_for(config, name, resolution=None):
+    """Resolve the four LIBERO arrays together without changing the shared defaults."""
+    profile = config['profiles'][name]
+    if name != 'LIBERO':
+        if resolution is not None:
+            raise ValueError('Only LIBERO supports --resolution')
+        return profile
+    if resolution is None:
+        resolution = profile['resolution']
+    if type(resolution) is not int or resolution not in LIBERO_RESOLUTIONS:
+        raise ValueError('LIBERO resolution must be 256 or 128')
+    return {**profile, **_camera_shapes(resolution)}
 
 
 def spec():
@@ -11,6 +34,17 @@ def spec():
     if config['version'] != VERSION:
         raise ValueError('Configuration does not match this runner')
     rig = json.loads(Path(__file__).with_name('rig.json').read_text(encoding='utf-8'))
+    default, comparison = LIBERO_RESOLUTIONS
+    profile = config['profiles']['LIBERO']
+    mount = rig['profiles']['stock_supplement']
+    if (profile != profile_for(config, 'LIBERO', default) or
+            profile.get('resolution_options') != list(LIBERO_RESOLUTIONS) or
+            mount['size_wh'] != [default, default] or
+            mount.get('comparison_size_wh') != [comparison, comparison] or
+            any(profile[k] != rig['benchmark_profiles']['LIBERO'].get(k)
+                for k in ('resolution', 'resolution_options', 'camera_channels')) or
+            not config['access'].get('resolution_locked')):
+        raise ValueError('LIBERO camera configuration mismatch')
     for name, profile in config['profiles'].items():
         mm = profile['depth_mm']
         if name in ('Heat','lab') and not (
@@ -67,6 +101,8 @@ def resolve(config, name, mode, geometry, tactile=None, fixed=None):
 
 def enforce(request, pinned, allowed):
     """Validate before calling any action handler. Host selects formats at launch."""
+    if 'resolution' in request:
+        raise ValueError('Resolution is fixed before the session starts')
     if 'touch' in request or 'move_id' in request:
         raise ValueError('The benchmark reads the current interval in one preselected representation')
     if 'kit' in request:

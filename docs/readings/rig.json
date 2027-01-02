@@ -1,5 +1,5 @@
 {
-  "schema": "skillbook-mujoco/5.3",
+  "schema": "skillbook-mujoco/5.4",
   "units": "m, second, degree, newton. MuJoCo +z up. +x from robot base toward bench, +y robot left. All optical centres are virtual. No mounts in physics.",
   "table_reference_xyz": [
     0,
@@ -41,20 +41,24 @@
     },
     "stock_supplement": {
       "size_wh": [
-        128,
-        128
+        256,
+        256
       ],
       "look_left": "agentview",
       "look_right": "high_left",
       "look_wrist": "robot0_eye_in_hand",
       "measure_depth": "robot0_eye_in_hand",
-      "activate": "--domain stock --view-b high_left --near-mm 70",
+      "activate": "--domain stock --view-b high_left --near-mm 70 --resolution 256",
       "depth_range_mm": [
         70,
         2000
       ],
       "design": "stock_mount_plan.json",
-      "scope": "LIBERO. All three Panda profiles share this camera choice."
+      "scope": "LIBERO. The host fixes one resolution for the two external RGB views, wrist RGB and wrist depth before opening any geometry. Existing captures use 128.",
+      "comparison_size_wh": [
+        128,
+        128
+      ]
     },
     "paired_bowls": {
       "size_wh": [
@@ -511,7 +515,12 @@
         3
       ],
       "touch_hz": 500,
-      "default_geometry": "compliant"
+      "default_geometry": "compliant",
+      "resolution": 256,
+      "resolution_options": [
+        256,
+        128
+      ]
     },
     "Heat": {
       "camera_channels": {

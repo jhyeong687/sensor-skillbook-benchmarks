@@ -16,7 +16,7 @@
 <nav aria-label="다른 페이지"><a href="index.html#streams">시연</a><a href="index.html#tour">센서 배치</a><a href="replay.html">촉각 검증 ↗</a></nav></div></header>
 <main id="content" class="paper">
 <div class="first">
- <p>벤치마크 5.3 · 설계 근거</p>
+ <p>벤치마크 5.4 · 설계 근거</p>
  <h1>언제 닿았고,<br><em>어디에 힘이 걸렸을까?</em></h1>
  <p>감각을 고르는 시점을 비교하려면 먼저 두 가지를 확인해야 합니다. 영상 사이의 접촉이 기록에 남는지, 그 힘이 물체와 손끝이 만나는 곳에서 나오는지입니다.</p>
  <nav class="jump" aria-label="본문 순서"><a href="#time">시점</a><a href="#geometry">충돌 형상</a><a href="#force">촉각</a><a href="#spike">힘의 급변</a><a href="#scope">비교 조건</a><a href="#camera">카메라</a><a href="#heat">온도와 소리</a><a href="#sources">논문</a></nav>
@@ -127,6 +127,7 @@
  <p><strong>원본 LIBERO의 접시 밀기(G2)</strong>에는 처음부터 사선인 기본 카메라 A와 손목 시점을 유지했습니다. 보조 B는 왼쪽 위에서 비스듬히 봅니다. 반면 <strong>Heat</strong>는 위쪽 A를 배치 확인용으로 남기고, 외부 시점 하나만 쓰는 고정 조합에 앞 사선 B를 넣었습니다. 전체 입력 모드에는 두 화면이 모두 있습니다.</p>
  <details>
   <summary>보조 카메라 후보 10곳과 손목 깊이를 어떻게 골랐나</summary>
+  <p>아래 수치는 보관한 128×128 영상에서 계산했습니다. 현재 LIBERO는 같은 위치와 화각에서 외부 A·B, 손목 RGB와 깊이를 기본 256×256으로 생성합니다. <a href="index.html#resolution">128×128도 남겨 둔 이유와 전송량 비교</a></p>
   <p>15개 과제에서 시연 10개씩, 시연마다 11개 시점을 사용했습니다. 먼저 로봇과 센서 사이의 간격 조건을 확인했습니다. 각 시점의 첫 대상 픽셀 수를 64로 나누고 최댓값을 1로 제한했습니다. 이 값을 과제별로 평균 낸 뒤 후보별 최저 과제 점수가 가장 높은 위치를 골랐습니다. 64픽셀은 가까운 물체의 영향이 지나치게 커지지 않게 정한 기준입니다.</p>
   <p>G2의 110개 시점 중 목표가 64픽셀 미만인 경우는 원래 A에서 0회, 수직 후보에서 27회, 선택한 B에서 2회였습니다. G2만 보면 다른 후보도 좋았습니다. 15개 과제 공통 배치로 고른 뒤 과제당 다른 시연 4개에서 확인한 최저 과제 값은 앞 사선 0.119, 왼쪽 위 0.252였습니다.</p>
   <p>기준을 바꿔 보면 선택도 달라집니다. 후보를 고르는 자료에서 16픽셀과 64픽셀은 왼쪽 위, 256픽셀은 오른쪽 위의 최저 과제 값이 가장 컸습니다. 공개 설정은 처음 정한 64픽셀을 따릅니다.</p>
@@ -200,5 +201,5 @@
  <a href="index.html#streams" class="outro">← 일곱 입력을 나란히 보기</a>
 </section>
 </main>
-<footer class="wrap"><span>Sensor Skillbook · 벤치마크 5.3</span><nav aria-label="자료"><a href="index.html">프로젝트</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.3.0">다운로드</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks">GitHub ↗</a></nav></footer>
+<footer class="wrap"><span>Sensor Skillbook · 벤치마크 5.4</span><nav aria-label="자료"><a href="index.html">프로젝트</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/tag/v5.4.0">다운로드</a><a href="https://github.com/jhyeong687/sensor-skillbook-benchmarks">GitHub ↗</a></nav></footer>
 </body></html>

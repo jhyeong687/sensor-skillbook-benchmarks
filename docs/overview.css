@@ -467,3 +467,54 @@
  .receipt{margin-top:11px;padding-top:10px}
 }
 @media(max-width:370px){.heroChoices i{display:none}}
+
+/* Change only the cost basis. The stored clips and camera framing stay fixed. */
+.costBasis{display:flex;align-items:center;color:#37567c;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.costBasis select{font:inherit;font-weight:610;padding:7px 9px;border-color:#c6d8ef;border-radius:9px}
+.scopeNote #sizeNote{display:inline}
+.resolution{display:grid;grid-template-columns:1.24fr 1fr;gap:clamp(22px,4vw,60px);align-items:center;background:white;padding:clamp(22px,2.7vw,36px);border-radius:18px;border:1px solid #d7e4fa;margin:12px 0 28px}
+.resCopy h3{font-size:clamp(21px,2vw,26px);letter-spacing:-.046em;line-height:1.4}
+.resCopy p,.resMath{font-size:16px;line-height:1.72;color:var(--text);margin-top:12px;text-wrap:pretty;letter-spacing:-.02em}
+.resCopy strong,.resMath b{color:var(--navy);font-weight:680}
+.resCopy small{color:#526985;font-size:13px;white-space:nowrap}
+.resCopy .blueLink{display:inline-flex;margin-top:15px;font-size:15px}
+.resCopy p a,#cameraSources p a{color:#094cc9;text-decoration:underline;text-decoration-color:#a0b9ec;text-underline-offset:.22em}
+.resCopy p a{font-weight:680}
+.resPlot{min-width:0;display:grid;gap:17px;font-variant-numeric:tabular-nums}
+.resPlot figcaption,.resRow p,.resKey,.resKey span{display:flex;align-items:center;gap:7px}
+.resPlot figcaption,.resRow p{justify-content:space-between;flex-wrap:wrap}
+.resPlot figcaption{font-weight:680;font-size:17px;letter-spacing:-.034em}
+.resPlot figcaption span,.resKey{font-size:13px;font-weight:500;color:#486181}
+.resRow p{font-size:15px;line-height:1.4;color:#395675}
+.resRow strong{color:var(--navy);font-size:16px;font-weight:670}
+.resTrack{height:13px;background:#f0f5fc;display:flex;overflow:hidden;border-radius:4px;margin-top:7px}
+.resTrack i:first-child,.resKey span:first-child:before{background:var(--blue)}
+.resTrack i+i,.resKey span+span:before{background:#70c9c8}
+.resKey{flex-wrap:wrap;column-gap:18px}
+.resKey span:before{content:"";width:10px;height:10px;border-radius:3px}
+.resMath{margin:0;border-top:1px solid #e3ebf8;padding-top:13px;font-size:14px}
+@media(max-width:920px){
+ .receipt{grid-template-columns:1fr auto auto}
+ .receipt .costBasis{grid-area:1/2}
+ .receipt .countLink{grid-area:1/3}
+ .receipt #guide{grid-area:2/1/3/-1}
+ .resolution{grid-template-columns:1fr;gap:21px}
+ .resPlot{gap:14px;border-top:1px solid var(--rule);padding-top:19px}
+}
+@media(max-width:670px){
+ .receipt{grid-template-columns:1fr auto;gap:10px 7px}
+ .receipt .countLink{grid-area:1/2}
+ .receipt .costBasis{grid-area:2/2;justify-self:end;font-size:13px}
+ .costBasis select{padding:6px}
+ .receipt #guide{grid-area:2/1}
+ .resolution{padding:19px;border-radius:14px;margin-bottom:17px}
+ .resCopy p{font-size:15px}
+ .resPlot figcaption{font-size:16px}
+ .resRow p,.resRow strong{font-size:14px}
+ .resKey{column-gap:12px}
+}
+@media(max-width:370px){
+ .resolution{padding:15px}
+ .resPlot figcaption,.resKey,.resPlot figcaption span{font-size:12px}
+ .resPlot figcaption{font-size:15px}
+}

@@ -1,10 +1,10 @@
 # When a Robot Needs to Sense
 
-**Sensor Skillbook · 벤치마크 5.3**
+**Sensor Skillbook · 벤치마크 5.4**
 
 같은 동작을 할 때 로봇은 언제 어떤 감각을 요청해야 할까? 공개 조작 환경에 외부 영상 두 개, 손목 영상, 깊이, 촉각, 열화상, 소리를 연결했다. 시작 상태와 목표를 맞추고 관측을 전달하는 조건을 바꿀 수 있다. 정책 성능 평가는 아직 하지 않았다.
 
-[한국어 프로젝트 페이지](https://jhyeong687.github.io/sensor-skillbook-benchmarks/) · [관련 연구와 설계 근거](benchmark/DESIGN.ko.md) · [실행 키트](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.3.0/Bench-Kit.zip) · [Blender·GLB 원본](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.3.0/Sensor-Scenes.zip)
+[한국어 프로젝트 페이지](https://jhyeong687.github.io/sensor-skillbook-benchmarks/) · [관련 연구와 설계 근거](benchmark/DESIGN.ko.md) · [실행 키트](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.4.0/Bench-Kit.zip) · [Blender·GLB 원본](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.4.0/Sensor-Scenes.zip)
 
 ## 왜 LIBERO에서 시작했나요?
 
@@ -14,9 +14,17 @@
 
 [![주스 팩을 드는 로봇과 일곱 입력](docs/figures/overview.jpg)](https://jhyeong687.github.io/sensor-skillbook-benchmarks/)
 
-첫 화면은 [주스 팩을 잡은 5.20초](https://jhyeong687.github.io/sensor-skillbook-benchmarks/?scene=R93&geometry=compliant&tick=2600#streams)부터 시작합니다. 이 추가 시연은 두 패드의 접촉을 함께 보여 주기 위해 골랐습니다. 화면에서 관측을 골라 한 동작 뒤 수신하는 배열의 크기를 확인할 수 있습니다. [프로젝트 페이지를 오프라인으로 받기](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/site-v5.3.1/Project-Page.zip)
+첫 화면은 [주스 팩을 잡은 5.20초](https://jhyeong687.github.io/sensor-skillbook-benchmarks/?scene=R93&geometry=compliant&tick=2600#streams)부터 시작합니다. 이 추가 시연은 두 패드의 접촉을 함께 보여 주기 위해 골랐습니다. 화면에서 관측을 골라 한 동작 뒤 수신하는 배열의 크기를 확인할 수 있습니다. [프로젝트 페이지를 오프라인으로 받기](https://github.com/jhyeong687/sensor-skillbook-benchmarks/releases/download/v5.4.0/Project-Page.zip)
+
+### LIBERO 카메라 해상도
+
+**외부 A·B, 손목 RGB와 손목 깊이는 기본 256×256, 비교용 128×128입니다.** 기존 128×128 시연의 크림치즈 상자(O2)는 외부 B에서 중앙값 기준 총 14픽셀을 차지했습니다. 외부 영상의 세부 정보가 부족하면 손목 영상이나 촉각이 더 유리하게 보일 수 있습니다. 그래서 256으로 직접 그리되 같은 위치와 화각에서 128도 고를 수 있습니다.
+
+[선행 연구와 비교 규칙](benchmark/RESOLUTION.ko.md) · [일곱 입력의 전송량 비교](https://jhyeong687.github.io/sensor-skillbook-benchmarks/#resolution) · [설정 파일](benchmark/benchmark.json)
 
 ### 소개 영상과 실제 입력의 차이
+
+기존 LIBERO 기록의 입력 크기는 128×128입니다. 5.4에서는 새 입력 설정과 모의 패킷을 검사했습니다. 새로 시연을 재생하거나 정책을 실행하지 않았습니다.
 
 페이지에서는 저장된 명령을 그대로 재생해 외부 두 시점과 손목의 RGB 영상을 고해상도로 다시 그렸습니다. 첫 화면과 확대 보기에서 로봇이 더 선명하게 보입니다. 이 영상은 로봇에 전달되지 않습니다. [영상별 크기와 검증값](docs/readings/presentation.csv)을 원래 관측 파일과 함께 보관합니다.
 
@@ -49,6 +57,7 @@
 ```bash
 bash benchmark.sh list --selected
 bash benchmark.sh info G2
+bash benchmark.sh info G2 --resolution 128
 bash benchmark.sh info Heat --mode B
 bash benchmark.sh info M3L
 ```

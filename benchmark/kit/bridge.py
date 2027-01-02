@@ -13,7 +13,7 @@ from .pad_plane import PadPlane,choose
 from .wrench import GripperResultants
 from .pad_window import PhysicalPads, PadWindow
 from .contact_mount import attach_mounted, MountedObserver, prepare_mounted
-from .contracts import resolve,spec,enforce
+from .contracts import resolve,spec,enforce,profile_for,LIBERO_RESOLUTIONS
 from .lab import build,start
 from .lab.camera import LabViews
 from .lab.plant import LabRig
@@ -28,7 +28,7 @@ from collections import deque
 import numpy as np,json,sys,contextlib,argparse
 
 class Episode:
-    def __init__(self,domain='lab',protocol='E',seed=321,goal=0,endpoint=4,layout=0,suite='libero_90',task=None,directory=None,touch_backend='grid16',touch_format='map',code=None,demo=None,view_b='front',near_mm=None,geometry='stock',contract=False,fixed=None):
+    def __init__(self,domain='lab',protocol='E',seed=321,goal=0,endpoint=4,layout=0,suite='libero_90',task=None,directory=None,touch_backend='grid16',touch_format='map',code=None,demo=None,view_b='front',near_mm=None,geometry='stock',contract=False,fixed=None,resolution=None):
         if domain not in ('lab','stock','bowls') or protocol not in 'ABCE' or len(protocol)!=1:raise ValueError('invalid profile')
         if geometry not in ('stock','fitted','compliant'):raise ValueError('geometry')
         if geometry=='compliant' and not contract:raise ValueError('Compliant requires the benchmark contract')
@@ -49,15 +49,17 @@ class Episode:
         self.pinned=fixed is not None
         self.tactile_window=PadWindow(archive=directory is not None) if contract else None
         group={'stock':'LIBERO','bowls':'Heat','lab':'lab'}[domain]
+        config=spec()
+        profile=profile_for(config,group,resolution)
+        self.resolution=profile.get('resolution')
         default_near,self.far_mm=RIG['benchmark_profiles'][group]['depth_mm']
         if near_mm is None:near_mm=default_near
         if contract:
-            config=spec()
-            if [near_mm,self.far_mm]!=config['profiles'][group]['depth_mm']:
+            if [near_mm,self.far_mm]!=profile['depth_mm']:
                 raise ValueError('The benchmark locks the wrist depth range')
             touch_format,chosen=resolve(config,group,protocol,geometry,touch_format,fixed)
             if protocol=='B':self.fixed=chosen
-            self.view_sources=config['profiles'][group]['camera_channels']
+            self.view_sources=profile['camera_channels']
             if domain=='stock' and view_b!='high_left':
                 raise ValueError('The benchmark locks the stock side view')
             if touch_backend!='grid16':raise ValueError('Unexpected acquisition backend')
@@ -137,7 +139,7 @@ class Episode:
             m,d=self.e.sim.model._model,self.e.sim.data._data
             if domain=='stock':
                 from .mounted import MountedViews
-                self.v=MountedViews(m,d,128,128,view=view_b,near_mm=near_mm);values={}
+                self.v=MountedViews.for_profile(m,d,profile,view=view_b,near_mm=near_mm);values={}
                 import re
                 from .bench import ROOT
                 text=(ROOT/'bddl_files'/suite/(task+'.bddl')).read_text()
@@ -195,7 +197,7 @@ class Episode:
             public['depth_range_mm']=[self.near_mm,self.far_mm]
             if self.domain in ('bowls', 'lab') and self.near_mm != 195:
                 public['depth_method'] = 'pixel_center_two_sided'
-            if self.domain=='stock':public.update(view_B=self.view_b)
+            if self.domain=='stock':public.update(view_B=self.view_b,resolution=self.resolution)
             if self.protocol=='B':public['kit']=list(self.fixed)
             if self.contract:
                 public.update(camera_channels=self.view_sources,contract=spec()['version'])
@@ -352,6 +354,7 @@ def main():
     p.add_argument('--code');p.add_argument('--demo',type=int)
     p.add_argument('--task');p.add_argument('--suite',default='libero_90');p.add_argument('--out',default='packets')
     p.add_argument('--view-b',choices=['front','high_left'],default='front')
+    p.add_argument('--resolution',type=int,choices=LIBERO_RESOLUTIONS,help='Native square RGB and depth size for LIBERO only')
     p.add_argument('--near-mm',type=int,default=None,help='Locked by the benchmark profile. 195 is for legacy captures outside the contract.')
     p.add_argument('--verify')
     p.add_argument('--contract',action='store_true');p.add_argument('--fixed')
@@ -363,5 +366,5 @@ def main():
     if a.verify:
         if a.geometry!='stock':p.error('Reference packets use stock geometry. Use fit_replay to check fitted.')
         print(json.dumps(replay(a.verify,a.mode,a.touch,a.format)));return
-    stdio(lambda: Episode(a.domain,a.mode,a.seed,a.goal,a.endpoint,a.layout,a.suite,a.task,a.out,a.touch,a.format,a.code,a.demo,a.view_b,a.near_mm,a.geometry,a.contract,a.fixed),a.out)
+    stdio(lambda: Episode(a.domain,a.mode,a.seed,a.goal,a.endpoint,a.layout,a.suite,a.task,a.out,a.touch,a.format,a.code,a.demo,a.view_b,a.near_mm,a.geometry,a.contract,a.fixed,resolution=a.resolution),a.out)
 if __name__=='__main__':main()
